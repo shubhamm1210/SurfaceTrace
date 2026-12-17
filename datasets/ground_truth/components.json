@@ -1,0 +1,22 @@
+{
+ "order": "ascending CVE identifier within package",
+ "legend": {"A":"Affected","U":"Unaffected","P":"Potentially affected","I":"Insufficient evidence"},
+ "cases": {
+  "c01":["pkg:pypi/requests","AAAA"],
+  "c02":["pkg:pypi/requests","UUAA"],
+  "c03":["pkg:pypi/requests","UUUU"],
+  "c04":["pkg:pypi/jinja2","UUAA"],
+  "c05":["pkg:pypi/jinja2","PPPP"],
+  "c06":["pkg:pypi/jinja2","IIII"],
+  "c07":["pkg:pypi/pillow","UUUA"],
+  "c08":["pkg:pypi/pillow","IIII"],
+  "c09":["pkg:pypi/pillow","UUUU"],
+  "c10":["pkg:npm/lodash","AAAA"],
+  "c11":["pkg:npm/lodash","UUUA"],
+  "c12":["pkg:npm/lodash","UUUU"],
+  "c13":["pkg:npm/axios","UUAU"],
+  "c14":["pkg:npm/axios","UUUP"],
+  "c15":["pkg:npm/axios","UUUU"],
+  "c16":[null,""],"c17":[null,""],"c18":[null,""],"c19":[null,""],"c20":[null,""]
+ }
+}

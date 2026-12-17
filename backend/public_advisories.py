@@ -32,10 +32,10 @@ def require(condition):
         raise ValueError("Unexpected provider data")
 
 
-def nvd(data):
+def nvd(data, identifier=CVE):
     row, = data["vulnerabilities"]
     cve = row["cve"]
-    require(cve["id"] == CVE and isinstance(cve["vulnStatus"], str))
+    require(cve["id"] == identifier and isinstance(cve["vulnStatus"], str))
     metric = next((r for kind in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30")
                    for r in cve.get("metrics", {}).get(kind, [])), None)
     cvss = None
@@ -44,7 +44,7 @@ def nvd(data):
         require(0 <= values["baseScore"] <= 10 and values["vectorString"].startswith("CVSS:"))
         cvss = dict(score=values["baseScore"], severity=values["baseSeverity"],
                     version=values["version"], vector=values["vectorString"], source=metric["source"])
-    return dict(id=CVE, status=cve["vulnStatus"], cvss=cvss,
+    return dict(id=identifier, status=cve["vulnStatus"], cvss=cvss,
                 has_configuration=bool(cve.get("configurations")), modified=cve["lastModified"])
 
 
@@ -59,18 +59,18 @@ def osv(data):
                 supplier=SUPPLIER if any(r["url"] == SUPPLIER for r in data["references"]) else None)
 
 
-def epss(data):
+def epss(data, identifier=CVE):
     row, = data["data"]
-    require(data["status"] == "OK" and row["cve"] == CVE)
+    require(data["status"] == "OK" and row["cve"] == identifier)
     p, q = float(row["epss"]), float(row["percentile"])
     require(0 <= p <= 1 and 0 <= q <= 1)
     return dict(probability=p, percentile=q, date=date.fromisoformat(row["date"]).isoformat())
 
 
-def kev(data):
+def kev(data, identifier=CVE):
     rows = data["vulnerabilities"]
     require(len(rows) == data["count"] > 0 and all(isinstance(r["cveID"], str) for r in rows))
-    match = next((r for r in rows if r["cveID"] == CVE), None)
+    match = next((r for r in rows if r["cveID"] == identifier), None)
     return dict(listed=bool(match), released=datetime.fromisoformat(data["dateReleased"]).isoformat(),
                 added=match["dateAdded"] if match else None, catalogue=data["catalogVersion"])
 

@@ -17,6 +17,7 @@ from models import (Asset, Product, Technology, Evidence, Advisory, AdvisorySnap
 from observations import ROOT
 from public_advisories import CVE, ALIAS, URLS, read_cache, digest, LIVE
 from software_review import parse_row, review, assigned
+from component_lab import PIN, catalogue, exercise
 
 router = APIRouter(prefix="/intelligence", tags=["Synthetic software review"])
 FIXTURE = ROOT / "datasets/synthetic/technology.jsonl"
@@ -24,7 +25,7 @@ FIXTURE = ROOT / "datasets/synthetic/technology.jsonl"
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    fixture: Literal["software-lab-v1"]
+    fixture: Literal["software-lab-v1","components-v1"]
 
 
 class Run(BaseModel):
@@ -38,6 +39,7 @@ class Run(BaseModel):
 
 
 class Tech(BaseModel):
+    relationships: list[str] = []
     id: UUID
     asset_id: UUID
     host: str
@@ -153,10 +155,55 @@ def import_lab(db, bundle):
     return run
 
 
+def import_components(db):
+    bundle = catalogue()
+    components, results = exercise("demo")
+    snapshot = ensure(db, AdvisorySnapshot, dict(digest=PIN), synthetic=False, sources=bundle)
+    entries = {}
+    for record in bundle["records"]:
+        advisory = ensure(db, Advisory, dict(identifier=record["id"]),
+                          synthetic=False, aliases=[record["alias"]])
+        entries[record["id"]] = advisory
+    ids, decisions, errors = [], [], []
+    for key,(row,info) in components.items():
+        asset = db.scalar(select(Asset).filter_by(hostname=row["host"], synthetic=True))
+        if asset is None:
+            errors.append(f"{key}: seed the original fictional assets first")
+            continue
+        evidence = ensure(db, Evidence, dict(source="lab-"+row["source"],
+            provenance="components.jsonl:"+digest(row)), synthetic=True, asset_id=asset.id,
+            observation=row, observed_at=datetime.fromisoformat(row["observed"]), evidence_type="component")
+        product = None
+        if info["purl"]:
+            product = db.scalar(select(Product).where(Product.identity_data["purl"].astext==info["purl"]))
+            if not product:
+                product = ensure(db, Product, dict(canonical=info["purl"]), synthetic=True,
+                    identity_data={k:info[k] for k in ("product","category","purl")})
+        tech = ensure(db, Technology, dict(evidence_id=evidence.id), synthetic=True,
+                      product_id=product.id if product else None, metadata_record=info)
+        ids.append(str(tech.id))
+        for (component,identifier),reason in results.items():
+            if component != key:
+                continue
+            rationale = dict(reason,ids=[str(tech.id)])
+            finding = ensure(db, Finding, dict(evidence_id=evidence.id,
+                summary=f"Fictional package review · {identifier} · {reason['state']}"),
+                synthetic=True, verified=False)
+            decision = ensure(db, Applicability, dict(digest=digest([identifier,PIN,rationale])),
+                synthetic=True, technology_id=tech.id, advisory_id=entries[identifier].id,
+                finding_id=finding.id, snapshot_id=snapshot.id, rationale=rationale)
+            decisions.append(str(decision.id))
+    run = IntelligenceRun(synthetic=True, snapshot_id=snapshot.id, technology_ids=ids,
+                          decision_ids=decisions, errors=errors)
+    db.add(run)
+    db.flush()
+    return run
+
+
 @router.post("/runs", response_model=Run)
 def start(body: Input, db: Session = Depends(session)):
     db.execute(text("SELECT pg_advisory_xact_lock(70012026)"))
-    run = import_lab(db, cache())
+    run = import_components(db) if body.fixture=="components-v1" else import_lab(db, cache())
     db.commit()
     return run
 
@@ -171,12 +218,18 @@ def latest(db):
 
 
 def technologies(db, ids):
+    links = defaultdict(set)
+    for tech_id, cve in db.execute(select(Applicability.technology_id, Advisory.identifier)
+            .join(Advisory, Advisory.id==Applicability.advisory_id)
+            .where(Applicability.technology_id.in_([UUID(i) for i in ids]))):
+        links[tech_id].add(cve)
     stmt = (select(Technology, Evidence, Asset).join(Evidence, Technology.evidence_id==Evidence.id)
             .join(Asset, Evidence.asset_id==Asset.id).where(Technology.id.in_([UUID(i) for i in ids]))
             .order_by(Asset.hostname, Evidence.source))
     return [Tech(id=t.id, asset_id=a.id, host=a.hostname, synthetic=e.synthetic,
                  **t.metadata_record, source=e.source, evidence_id=e.id, observed=e.observed_at,
-                 provenance=e.provenance, original=e.observation) for t,e,a in db.execute(stmt)]
+                 relationships=sorted(links[t.id]), provenance=e.provenance,
+                 original=e.observation) for t,e,a in db.execute(stmt)]
 
 
 @router.get("/technologies")
@@ -195,8 +248,18 @@ def detail(tech_id: UUID, db: Session = Depends(session)) -> Tech:
     return rows[0]
 
 
-def decision_view(db, item):
-    sources = db.get(AdvisorySnapshot,item.snapshot_id).sources
+def decision_view(db, item, indexed=None, snapshot=None):
+    snapshot = snapshot or db.get(AdvisorySnapshot,item.snapshot_id)
+    sources = snapshot.sources
+    if snapshot.digest==PIN:
+        identifier = db.get(Advisory,item.advisory_id).identifier
+        record = next(r for r in sources["records"] if r["id"]==identifier)
+        return Decision(id=item.id,advisory=identifier,aliases=[record["alias"]],
+            decided=item.created_at,snapshot_id=item.snapshot_id,**item.rationale,
+            evidence=[indexed[item.technology_id]] if indexed else technologies(db,item.rationale["ids"]),
+            public={**{k:record.get(k) for k in ("nvd","epss","kev")},
+                    "osv":{"modified":record["modified"],"ranges":record["ranges"]},
+                    "retrieved":sources["sources"][record["source"]]["retrieved"]})
     return Decision(id=item.id, advisory=CVE, aliases=[ALIAS] if "osv" in sources else [],
         decided=item.created_at, snapshot_id=item.snapshot_id, **item.rationale,
         evidence=technologies(db,item.rationale["ids"]),
@@ -211,7 +274,10 @@ def reviews(state: State | None = None, offset: int = Query(0,ge=0), limit: int 
         return []
     items = db.scalars(select(Applicability).where(
         Applicability.id.in_([UUID(i) for i in run.decision_ids])).order_by(Applicability.id))
-    return [decision_view(db,d) for d in items if not state or d.rationale["state"]==state][offset:offset+limit]
+    snapshot = db.get(AdvisorySnapshot,run.snapshot_id)
+    indexed = {t.id:t for t in technologies(db,run.technology_ids)} if snapshot.digest==PIN else None
+    page = [d for d in items if not state or d.rationale["state"]==state][offset:offset+limit]
+    return [decision_view(db,d,indexed,snapshot) for d in page]
 
 
 @router.get("/vulnerabilities/{decision_id}")
@@ -224,10 +290,18 @@ def explain(decision_id: UUID, db: Session = Depends(session)) -> Decision:
 
 @router.get("/advisories/{identifier}")
 def advisory_detail(identifier: str) -> dict:
+    for row in catalogue()["records"]:
+        if identifier in (row["id"],row["alias"]):
+            return dict(identifier=row["id"],record=row,snapshot=PIN)
     sources = cache()["sources"]
     if identifier != CVE and not (identifier == ALIAS and "osv" in sources):
         raise HTTPException(404,"Unknown advisory")
     return dict(identifier=CVE, sources=sources)
+
+
+@router.get("/catalogue")
+def catalogue_metadata() -> dict:
+    return dict(**catalogue(),checksum=PIN)
 
 
 @router.get("/status")

@@ -1,0 +1,9 @@
+{"id":"d01","synthetic":true,"host":"www.violet.example","source":"python","observed":"2026-06-01T12:00:00Z","data":{"requirement":"requests==2.32.0"}}
+{"id":"d02","synthetic":true,"host":"uat.violet.example","source":"cyclonedx","observed":"2026-06-01T12:00:00Z","data":{"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"components":[{"type":"library","name":"jinja2","version":"2.8.0","purl":"pkg:pypi/jinja2"}]}}
+{"id":"d03","synthetic":true,"host":"legacy.violet.example","source":"container","observed":"2026-06-01T12:00:00Z","data":{"image":"training-image","packages":[{"purl":"pkg:pypi/pillow","version":"2.4.0"}]},"otherVersion":"2.5.3"}
+{"id":"d04","synthetic":true,"host":"api-dev.violet.example","source":"npm","observed":"2026-06-01T12:00:00Z","data":{"dependencies":{"axios":{"version":"1.7.4"}}}}
+{"id":"d05","synthetic":true,"host":"excluded.violet.example","source":"npm","observed":"2026-06-01T12:00:00Z","data":{"dependencies":{"lodash":{"version":"4.17.10"}}},"deployment":"unconfirmed"}
+{"id":"d06","synthetic":true,"host":"unknown.violet.example","source":"http","observed":"2026-06-01T12:00:00Z","data":{"headers":{"Server":"Example proxy"}}}
+{"id":"d07","synthetic":true,"host":"legacy.violet.example","source":"os","observed":"2026-06-01T12:00:00Z","data":{"distribution":"Debian demo","package":"python3-requests","revision":"2.28.1-1+demo1"}}
+{"id":"d08","synthetic":true,"host":"uat.violet.example","source":"python","observed":"2026-06-01T12:00:00Z","data":{"requirement":"requests"}}
+{"id":"d09","synthetic":true,"host":"api-dev.violet.example","source":"container","observed":"2026-06-01T12:00:00Z","data":{"image":"training-image","packages":[{"purl":"pkg:npm/axios","version":"0.20.0"}]}}

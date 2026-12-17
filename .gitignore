@@ -41,3 +41,4 @@ secrets/
 test-results/
 playwright-report/
 datasets/reference/public-advisories.local.*
+datasets/reference/catalogue.local.*

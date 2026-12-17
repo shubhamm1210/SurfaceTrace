@@ -1,0 +1,503 @@
+{
+  "snapshot": "5a2a6770f673424be2b960dce99446bc6550ae445283a6dc6cd87679591d1e5a",
+  "components": 20,
+  "possible_pairs": 400,
+  "candidate_cases": 60,
+  "distribution": {
+    "Affected": 15,
+    "Unaffected": 32,
+    "Potentially affected": 5,
+    "Insufficient evidence": 8
+  },
+  "A": {
+    "candidate": {
+      "support": 60,
+      "fp": 16,
+      "fn": 0,
+      "precision": 0.7894736842105263,
+      "recall": 1.0,
+      "f1": 0.8823529411764706
+    },
+    "affected": {
+      "support": 15,
+      "fp": 61,
+      "fn": 0,
+      "precision": 0.19736842105263158,
+      "recall": 1.0,
+      "f1": 0.32967032967032966
+    },
+    "false_positive_rate": 0.15844155844155844,
+    "false_negative_rate": 0.0,
+    "per_class": {
+      "Affected": {
+        "support": 15,
+        "fp": 45,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "Unaffected": {
+        "support": 32,
+        "fp": 0,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Potentially affected": {
+        "support": 5,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Insufficient evidence": {
+        "support": 8,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "macro_f1": 0.1,
+    "abstentions": 0,
+    "abstention_rate": 0.0,
+    "definitive_coverage": 1.0,
+    "definitive_accuracy": 0.25,
+    "evidence_completeness": 1.0,
+    "incorrect": [
+      {
+        "component": "c02",
+        "advisory": "CVE-2014-1829",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c02",
+        "advisory": "CVE-2014-1830",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c03",
+        "advisory": "CVE-2014-1829",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c03",
+        "advisory": "CVE-2014-1830",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c03",
+        "advisory": "CVE-2015-2296",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c03",
+        "advisory": "CVE-2018-18074",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c04",
+        "advisory": "CVE-2014-0012",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c04",
+        "advisory": "CVE-2014-1402",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c05",
+        "advisory": "CVE-2014-0012",
+        "expected": "Potentially affected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c05",
+        "advisory": "CVE-2014-1402",
+        "expected": "Potentially affected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c05",
+        "advisory": "CVE-2016-10745",
+        "expected": "Potentially affected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c05",
+        "advisory": "CVE-2019-10906",
+        "expected": "Potentially affected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c06",
+        "advisory": "CVE-2014-0012",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c06",
+        "advisory": "CVE-2014-1402",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c06",
+        "advisory": "CVE-2016-10745",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c06",
+        "advisory": "CVE-2019-10906",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c07",
+        "advisory": "CVE-2014-1932",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c07",
+        "advisory": "CVE-2014-1933",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c07",
+        "advisory": "CVE-2014-3007",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c08",
+        "advisory": "CVE-2014-1932",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c08",
+        "advisory": "CVE-2014-1933",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c08",
+        "advisory": "CVE-2014-3007",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c08",
+        "advisory": "CVE-2014-3598",
+        "expected": "Insufficient evidence",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c09",
+        "advisory": "CVE-2014-1932",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c09",
+        "advisory": "CVE-2014-1933",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c09",
+        "advisory": "CVE-2014-3007",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c09",
+        "advisory": "CVE-2014-3598",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c11",
+        "advisory": "CVE-2018-16487",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c11",
+        "advisory": "CVE-2018-3721",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c11",
+        "advisory": "CVE-2019-1010266",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c12",
+        "advisory": "CVE-2018-16487",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c12",
+        "advisory": "CVE-2018-3721",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c12",
+        "advisory": "CVE-2019-1010266",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c12",
+        "advisory": "CVE-2019-10744",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c13",
+        "advisory": "CVE-2019-10742",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c13",
+        "advisory": "CVE-2020-28168",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c13",
+        "advisory": "CVE-2024-39338",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c14",
+        "advisory": "CVE-2019-10742",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c14",
+        "advisory": "CVE-2020-28168",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c14",
+        "advisory": "CVE-2021-3749",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c14",
+        "advisory": "CVE-2024-39338",
+        "expected": "Potentially affected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c15",
+        "advisory": "CVE-2019-10742",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c15",
+        "advisory": "CVE-2020-28168",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c15",
+        "advisory": "CVE-2021-3749",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c15",
+        "advisory": "CVE-2024-39338",
+        "expected": "Unaffected",
+        "predicted": "Affected"
+      },
+      {
+        "component": "c16",
+        "advisory": "CVE-2014-1829",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c16",
+        "advisory": "CVE-2014-1830",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c16",
+        "advisory": "CVE-2015-2296",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c16",
+        "advisory": "CVE-2018-18074",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c17",
+        "advisory": "CVE-2014-1829",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c17",
+        "advisory": "CVE-2014-1830",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c17",
+        "advisory": "CVE-2015-2296",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c17",
+        "advisory": "CVE-2018-18074",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c18",
+        "advisory": "CVE-2018-16487",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c18",
+        "advisory": "CVE-2018-3721",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c18",
+        "advisory": "CVE-2019-1010266",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c18",
+        "advisory": "CVE-2019-10744",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c19",
+        "advisory": "CVE-2014-1829",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c19",
+        "advisory": "CVE-2014-1830",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c19",
+        "advisory": "CVE-2015-2296",
+        "expected": null,
+        "predicted": "Affected"
+      },
+      {
+        "component": "c19",
+        "advisory": "CVE-2018-18074",
+        "expected": null,
+        "predicted": "Affected"
+      }
+    ],
+    "median_ms": 0.7352
+  },
+  "B": {
+    "candidate": {
+      "support": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "affected": {
+      "support": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "per_class": {
+      "Affected": {
+        "support": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Unaffected": {
+        "support": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Potentially affected": {
+        "support": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Insufficient evidence": {
+        "support": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "macro_f1": 1.0,
+    "abstentions": 13,
+    "abstention_rate": 0.21666666666666667,
+    "definitive_coverage": 0.7833333333333333,
+    "definitive_accuracy": 1.0,
+    "evidence_completeness": 1.0,
+    "incorrect": [],
+    "median_ms": 1.0515
+  }
+}
