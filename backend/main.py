@@ -1,0 +1,113 @@
+from typing import Literal
+from uuid import UUID
+
+from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import AwareDatetime, BaseModel, ConfigDict, field_validator
+from sqlalchemy import select, text, func
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, joinedload
+
+from db import config, session
+from models import Asset, AuthorisedScope, Evidence
+from seed import fixtures, ingest
+
+app = FastAPI(title="SurfaceTrace", version="0.1.0")
+app.add_middleware(CORSMiddleware, allow_origins=[
+    str(origin) for origin in config.frontend_origins if origin != "*"
+], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+
+@app.exception_handler(SQLAlchemyError)
+async def unavailable(request, exc):
+    return JSONResponse({"detail": "Database unavailable"}, status_code=503)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/health/db", responses={503: {"description": "Database unavailable"}})
+def database(db: Session = Depends(session)) -> dict[str, str]:
+    db.execute(text("SELECT 1"))
+    return {"status": "connected"}
+
+
+class AssetView(BaseModel):
+    id: UUID
+    hostname: str
+    owner_id: UUID | None
+    owner: str | None
+    environment: str
+    tracked: bool
+    synthetic: bool
+
+
+@app.get("/assets")
+def inventory(db: Session = Depends(session)) -> list[AssetView]:
+    rows = db.scalars(select(Asset).options(joinedload(Asset.owner)).order_by(Asset.hostname))
+    return [AssetView(id=a.id, hostname=a.hostname, owner_id=a.owner_id,
+                      owner=a.owner.name if a.owner else None, environment=a.environment,
+                      tracked=a.tracked, synthetic=a.synthetic) for a in rows]
+
+
+class ImportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    asset_id: UUID
+    synthetic: Literal[True]
+    fixture: Literal["bank-v1"]
+
+    @field_validator("synthetic", mode="before")
+    @classmethod
+    def require_true(cls, value):
+        if value is not True:
+            raise ValueError("Expected JSON true")
+        return value
+
+
+class EvidenceView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    asset_id: UUID
+    evidence_type: str
+    observed_at: AwareDatetime
+    created_at: AwareDatetime
+    source: str
+    provenance: str
+    observation: dict
+    synthetic: bool
+
+
+@app.post("/evidence")
+def import_fixture(body: ImportRequest, db: Session = Depends(session)) -> EvidenceView:
+    asset = db.get(Asset, body.asset_id)
+    if not asset:
+        raise HTTPException(404, "Unknown asset")
+    if not asset.synthetic or asset.hostname not in fixtures:
+        raise HTTPException(403, "Asset outside synthetic catalogue")
+    result = EvidenceView.model_validate(ingest(db, asset))
+    db.commit()
+    return result
+
+
+@app.get("/evidence", response_model=list[EvidenceView])
+def evidence(asset_id: UUID | None = None, limit: int = Query(100, ge=1, le=500),
+             offset: int = Query(0, ge=0), db: Session = Depends(session)):
+    stmt = select(Evidence)
+    if asset_id is not None:
+        stmt = stmt.where(Evidence.asset_id == asset_id)
+    return db.scalars(stmt.order_by(Evidence.created_at, Evidence.id).limit(limit).offset(offset)).all()
+
+
+def in_scope(db, organisation_id, asset_id):
+    return db.scalar(select(AuthorisedScope.id).filter_by(
+        organisation_id=organisation_id, asset_id=asset_id, synthetic=True, revoked=False
+    ).where(AuthorisedScope.starts_at <= func.now(), AuthorisedScope.expires_at > func.now(),
+            AuthorisedScope.asset_id == Asset.id, Asset.synthetic.is_(True))) is not None
+
+
+@app.get("/scope/check")
+def check(organisation_id: UUID, asset_id: UUID, db: Session = Depends(session)) -> dict[str, bool]:
+    return {"in_scope": in_scope(db, organisation_id, asset_id), "active_allowed": False}

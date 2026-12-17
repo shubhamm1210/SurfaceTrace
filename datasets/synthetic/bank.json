@@ -1,0 +1,51 @@
+[
+  {
+    "hostname": "www.violet.example",
+    "owner": "Synthetic Violet Bank",
+    "environment": "production",
+    "tracked": true,
+    "synthetic": true
+  },
+  {
+    "hostname": "uat.violet.example",
+    "owner": "Synthetic Violet Bank",
+    "environment": "uat",
+    "tracked": true,
+    "synthetic": true
+  },
+  {
+    "hostname": "api-dev.violet.example",
+    "owner": "Synthetic Violet Bank",
+    "environment": "development",
+    "tracked": true,
+    "synthetic": true
+  },
+  {
+    "hostname": "payments.vendor.example",
+    "owner": "Synthetic Vendor",
+    "environment": "third-party",
+    "tracked": true,
+    "synthetic": true
+  },
+  {
+    "hostname": "legacy.violet.example",
+    "owner": "Synthetic Violet Bank",
+    "environment": "legacy",
+    "tracked": false,
+    "synthetic": true
+  },
+  {
+    "hostname": "unknown.violet.example",
+    "owner": null,
+    "environment": "unknown",
+    "tracked": true,
+    "synthetic": true
+  },
+  {
+    "hostname": "excluded.violet.example",
+    "owner": "Synthetic Violet Bank",
+    "environment": "out-of-scope",
+    "tracked": true,
+    "synthetic": true
+  }
+]
