@@ -10,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, joinedload
 
 from db import config, session
-from models import Asset, AuthorisedScope, Evidence
+from models import Asset, AuthorisedScope, Evidence, Organisation
 from seed import fixtures, ingest
 
 app = FastAPI(title="SurfaceTrace", version="0.1.0")
@@ -41,6 +41,8 @@ class AssetView(BaseModel):
     owner_id: UUID | None
     owner: str | None
     environment: str
+    lifecycle: str
+    ownership: str
     tracked: bool
     synthetic: bool
 
@@ -49,8 +51,19 @@ class AssetView(BaseModel):
 def inventory(db: Session = Depends(session)) -> list[AssetView]:
     rows = db.scalars(select(Asset).options(joinedload(Asset.owner)).order_by(Asset.hostname))
     return [AssetView(id=a.id, hostname=a.hostname, owner_id=a.owner_id,
-                      owner=a.owner.name if a.owner else None, environment=a.environment,
+                      owner=a.owner.name if a.owner else None,
+                      environment=a.environment if a.environment in
+                      {"production", "development", "uat", "staging", "test"} else "unknown",
+                      ownership=ownership(a),
+                      lifecycle="legacy" if a.environment == "legacy" else "unknown",
                       tracked=a.tracked, synthetic=a.synthetic) for a in rows]
+
+
+def ownership(asset):
+    if not asset.owner or not asset.synthetic or not asset.owner.synthetic:
+        return "unknown"
+    return {"Synthetic Violet Bank": "owned", "Synthetic Vendor": "third-party"}.get(
+        asset.owner.name, "unknown")
 
 
 class ImportRequest(BaseModel):
@@ -105,7 +118,9 @@ def in_scope(db, organisation_id, asset_id):
     return db.scalar(select(AuthorisedScope.id).filter_by(
         organisation_id=organisation_id, asset_id=asset_id, synthetic=True, revoked=False
     ).where(AuthorisedScope.starts_at <= func.now(), AuthorisedScope.expires_at > func.now(),
-            AuthorisedScope.asset_id == Asset.id, Asset.synthetic.is_(True))) is not None
+            AuthorisedScope.asset_id == Asset.id, Asset.synthetic.is_(True),
+            AuthorisedScope.organisation_id == Organisation.id,
+            Organisation.synthetic.is_(True))) is not None
 
 
 @app.get("/scope/check")

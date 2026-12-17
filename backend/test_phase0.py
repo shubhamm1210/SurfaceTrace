@@ -53,6 +53,13 @@ def test_seed(db, client):
     assert len(first) == len(client.get("/evidence").json()) == 7
     assert all(a["synthetic"] for a in first)
     assert any(a["owner"] is None for a in first)
+    assert {a["environment"] for a in first} == {"production", "uat", "development", "unknown"}
+    assert sum(a["ownership"] == "owned" for a in first) == 5
+    vendor = next(a for a in first if a["ownership"] == "third-party")
+    assert vendor["environment"] == "unknown"
+    original = client.get("/evidence", params={"asset_id": vendor["id"]}).json()[0]
+    assert original["observation"]["environment"] == "third-party"
+    assert next(a for a in first if not a["tracked"])["lifecycle"] == "legacy"
 
 
 def payload(asset_id):

@@ -11,6 +11,9 @@ from models import Asset, Dependency, Evidence, Organisation
 
 path = Path(__file__).resolve().parents[1] / "datasets/synthetic/bank.json"
 fixtures = {row["hostname"]: row for row in json.loads(path.read_text())}
+if any(not host.endswith(".example") or row["synthetic"] is not True
+       for host, row in fixtures.items()):
+    raise ValueError("Expected synthetic fixture")
 
 
 def ingest(db, asset):
@@ -30,8 +33,6 @@ def ingest(db, asset):
 def seed(db):
     assets = {}
     for host, row in fixtures.items():
-        if not host.endswith(".example") or row["synthetic"] is not True:
-            raise ValueError("Expected synthetic fixture")
         owner = row["owner"]
         owner_id = None
         if owner:
