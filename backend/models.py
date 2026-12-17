@@ -140,6 +140,26 @@ class AdvisorySnapshot(Base):
     sources: Mapped[dict] = mapped_column(JSONB)
 
 
+class MonitorSchedule(Base):
+    __tablename__ = "monitor_schedule"
+    name: Mapped[str] = mapped_column(String(20),unique=True)
+    settings: Mapped[dict] = mapped_column(JSONB)
+
+
+class MonitorRun(Base):
+    __tablename__ = "monitor_run"
+    details: Mapped[dict] = mapped_column(JSONB)
+    snapshot: Mapped[dict] = mapped_column(JSONB)
+
+
+class MonitorEvent(Base):
+    __tablename__ = "monitor_event"
+    fingerprint: Mapped[str] = mapped_column(String(64),unique=True)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("monitor_run.id"))
+    details: Mapped[dict] = mapped_column(JSONB)
+    status: Mapped[str] = mapped_column(String(24))
+
+
 class PriorityFinding(Base):
     __tablename__ = "priority_finding"
     identity: Mapped[str] = mapped_column(String(64),unique=True)

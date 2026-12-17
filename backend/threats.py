@@ -50,6 +50,12 @@ def save(db,data,previous,sequence):
 
 @router.post("/runs")
 def process(body:Command,db:Session=Depends(session)):
+    series=refresh(body,db)
+    db.commit()
+    return dict(series=series)
+
+
+def refresh(body,db):
     if not db.scalar(text("SELECT pg_try_advisory_xact_lock(602606)")):
         raise HTTPException(409,"Refresh already running")
     synthetic=body.action=="Controlled replay"
@@ -63,8 +69,7 @@ def process(body:Command,db:Session=Depends(session)):
     if body.action=="Sync providers":
         previous=history[-1].sources["feed"]
         save(db,collect(previous),previous,len(history))
-    db.commit()
-    return dict(series=series)
+    return series
 
 
 @router.get("")

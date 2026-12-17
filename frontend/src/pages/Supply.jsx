@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import cytoscape from "cytoscape";
+import { Link } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
 import { Fields } from "../components/Details";
@@ -17,6 +18,12 @@ const colors = {
   Component: "#475973",
   Advisory: "#9d451b",
   Missing: "#757785",
+  Domain: "#524070",
+  Infrastructure: "#576270",
+  Website: "#286183",
+  API: "#036f83",
+  Decision: "#814264",
+  Finding: "#984229",
 };
 const cols = (items) =>
   Object.entries(items).map(([accessorKey, header]) => ({
@@ -45,7 +52,7 @@ function Evidence({ data, edge }) {
   );
 }
 
-function Graph({ data, path, focus, setFocus }) {
+export function Graph({ data, path, focus, setFocus }) {
   const holder = useRef(),
     instance = useRef();
   const [query, search] = useState(""),
@@ -212,17 +219,11 @@ function Graph({ data, path, focus, setFocus }) {
           onChange={(e) => change(e.target.value)}
         >
           <option value="">All relationships</option>
-          {[
-            "Confirmed",
-            "Inferred",
-            "Unknown",
-            "Includes",
-            "Uses",
-            "Advisory",
-            "Supports",
-          ].map((f) => (
-            <option key={f}>{f}</option>
-          ))}
+          {[...new Set(data.edges.flatMap((e) => [e.state, e.relation]))]
+            .sort()
+            .map((f) => (
+              <option key={f}>{f}</option>
+            ))}
         </select>
         <button onClick={() => instance.current.fit(undefined, 42)}>Fit</button>
         {path.length > 0 && (
@@ -262,6 +263,16 @@ function Graph({ data, path, focus, setFocus }) {
             {active.gaps?.join(" · ")} {active.alias}
           </p>
           <button onClick={() => go(selected)}>Focus connections</button>
+          {active.kind === "Finding" && (
+            <Link to={"/priorities?record=" + active.id.slice(5)}>
+              Open risk record
+            </Link>
+          )}
+          {active.kind === "Asset" && active.asset_id && (
+            <Link to={"/assets?record=" + active.asset_id}>
+              Open asset record
+            </Link>
+          )}
           <h3>Relationship evidence</h3>
           {adjacent.map((e) => (
             <Evidence key={e.id} data={data} edge={e} />
@@ -269,19 +280,21 @@ function Graph({ data, path, focus, setFocus }) {
           {!adjacent.length && <p>No matching links.</p>}
           {active.observation && (
             <details>
-              <summary>Original component</summary>
+              <summary>Record evidence</summary>
               <pre>{JSON.stringify(active.observation, null, 2)}</pre>
             </details>
           )}
         </section>
       </div>
       <div className="chainBar">
-        {Object.entries(colors).map(([k, v]) => (
-          <span key={k}>
-            <i style={{ background: v }} />
-            {k}
-          </span>
-        ))}
+        {Object.entries(colors)
+          .filter(([k]) => data.nodes.some((n) => n.kind === k))
+          .map(([k, v]) => (
+            <span key={k}>
+              <i style={{ background: v }} />
+              {k}
+            </span>
+          ))}
       </div>
       <p>
         Drag to pan · Scroll to zoom · Dashed links are inferred, dotted links

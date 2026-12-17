@@ -1,0 +1,50 @@
+.monitorTools {
+  padding: 18px;
+  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.monitorTools .chainBar {
+  gap: 14px;
+  width: 100%;
+}
+.monitorTools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.monitorTools input[type="number"] {
+  width: 112px;
+  height: 34px;
+}
+.monitorTools input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #663bc1;
+}
+.monitorTools p {
+  margin: 0;
+}
+.monitorActions span {
+  color: var(--muted);
+  margin-left: auto;
+}
+.drawer[aria-label="Event evidence"] h2 {
+  margin-top: 18px;
+}
+.drawer[aria-label="Event evidence"] pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 700px) {
+  .monitorActions span {
+    margin-left: 0;
+  }
+  .monitorTools {
+    padding: 12px;
+  }
+  .monitorTools select {
+    width: 100%;
+  }
+}

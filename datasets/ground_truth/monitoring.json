@@ -1,0 +1,107 @@
+{
+  "events": [
+    "API:accounts",
+    "Advisory:DEMO-1",
+    "Applicability:demo-lib",
+    "New asset:new.violet.example",
+    "Asset:portal.violet.example",
+    "Component:demo-lib",
+    "Dependency:checkout",
+    "EPSS:DEMO-1",
+    "Environment:portal.violet.example",
+    "Infrastructure:mirror",
+    "KEV:DEMO-1",
+    "Priority:demo-lib",
+    "Missing observation:archive.violet.example",
+    "Stale:Component:unchanged"
+  ],
+  "informational": [
+    "Infrastructure:mirror"
+  ],
+  "relationships": [
+    [
+      "org",
+      "checkout",
+      "Supports",
+      true
+    ],
+    [
+      "checkout",
+      "web",
+      "Uses",
+      true
+    ],
+    [
+      "web",
+      "cdn",
+      "Uses",
+      true
+    ],
+    [
+      "web",
+      "d01",
+      "Technology",
+      true
+    ],
+    [
+      "uat",
+      "d02",
+      "Technology",
+      true
+    ],
+    [
+      "d02",
+      "d02-CVE-2016-10745",
+      "Applicability",
+      true
+    ],
+    [
+      "d02-CVE-2016-10745",
+      "CVE-2016-10745",
+      "Advisory",
+      true
+    ],
+    [
+      "cloud",
+      "dns",
+      "Uses",
+      true
+    ],
+    [
+      "domain-violet.example",
+      "web",
+      "Name association",
+      true
+    ],
+    [
+      "web",
+      "org",
+      "Registered asset",
+      false
+    ],
+    [
+      "d01",
+      "d02-CVE-2016-10745",
+      "Applicability",
+      false
+    ],
+    [
+      "cdn",
+      "web",
+      "Uses",
+      false
+    ],
+    [
+      "cloud",
+      "web",
+      "Registered asset",
+      false
+    ],
+    [
+      "payment",
+      "checkout",
+      "Uses",
+      false
+    ]
+  ]
+}

@@ -1,8 +1,12 @@
-# SurfaceTrace · Phase 7 explainable remediation priorities
+# SurfaceTrace · Phase 8 monitoring and relationships
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Monitoring and relationships
+
+Seed the workspace and process the earlier local inventories first. In [Continuous Monitoring](http://127.0.0.1:5173/monitoring), choose **Run locally** to save a baseline. **Controlled replay** is an isolated exercise. Scheduling and public synchronisation default to off. Open [Attack Surface Graph](http://127.0.0.1:5173/graph) to inspect evidence and service paths. See [operation, verification and limitations](docs/monitoring.md).
 
 ## Risk prioritisation
 

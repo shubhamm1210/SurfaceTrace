@@ -1,0 +1,25 @@
+# Phase 8 · Local monitoring
+
+[Timeline](screenshots/monitor-timeline.png) · [Run history](screenshots/monitor-runs.png) · [Event evidence](screenshots/monitor-event.png) · [Service path](screenshots/monitor-graph.png) · [Mobile graph](screenshots/monitor-graph-mobile.png)
+
+## Operation
+
+Use the existing seed, discovery, service, package, dependency and public cache exercises. **Run locally** compares the fictional data already in the workspace. No target entry or live discovery exists. The initial baseline flags stale evidence only. Infrastructure, website, API and component observations older than 180 days are flagged for verification. Missing observations retain the previous evidence. Neither absence nor age proves removal, remediation or reduced exposure.
+
+POST /monitoring/settings accepts enabled, external and seconds (10 through 604800). Both switches default to false. Save settings or enable the schedule explicitly. Disabling stops future executions. The optional public feed is restricted to the Phase 6 allowlist and attempted at most once per hour on scheduled runs. Manual runs and controlled replay never request external data. Provider failures retain cached observations. No schedule changes assessment permissions.
+
+The local scheduler checks every two seconds. Only a worker holding the PostgreSQL transaction lock can execute. It checks the deadline again under the lock. Missed intervals coalesce into one pass. The next deadline is calculated from completion. On shutdown the worker stops polling and gets up to eight seconds to finish. If the process terminates mid-transaction PostgreSQL rolls back the run and releases the lock. The persisted due time permits retry. A recoverable engine exception rolls back the work to a savepoint, records a failed run and permits the next interval. No exactly-once guarantee applies to interrupted public reads.
+
+POST /monitoring/runs accepts Manual or Controlled replay as mode. GET /monitoring exposes settings, the last 50 runs and the timeline. Use Refresh for the latest saved state. POST /monitoring/events/{id} supports Open, Acknowledged and Reviewed. Existing public alerts share their Phase 6 review state. Public field deltas are informational to avoid a second actionable alert. Replay is separately labelled and deduplicated by event content. Local changes are compared to the latest completed non-replay snapshot, preserving repeated real transitions. An unchanged pass skips priority recalculation. A changed observation triggers a complete priority refresh. Source views and package checks are still read each pass.
+
+GET /relationships returns local typed nodes and evidence edges. Search a node, filter a relationship, select a neighbour or follow a saved dependency path to an applicability decision and finding. Paths permit up to six dependency hops plus two decision links, with no repeated nodes. Paths indicate possible associations only. Asset and finding links open the original drawers. No graph action initiates a scan.
+
+## Verification
+
+On 17 December 2026 a 12-second local schedule completed at 12:53:06 and 12:53:19 UTC, spanning a Docker API restart. Each pass compared 302 records, skipped priority recalculation and emitted zero new events. The initial development pass mistakenly included its unfinished snapshot as a predecessor. The corrected query excludes unfinished runs. The 248 spurious initial events were removed from that run and its 54 legitimate stale observations retained. A regression test verifies first-run behaviour. Both scheduling and public sync were left disabled.
+
+From backend with the host environment, local development PostgreSQL and populated fixtures, run `python evaluate_monitoring.py`. It reads actual scheduled run history, checks contention from another database session and rolls back an isolated replay schema. The [fixture](../backend/monitor_delta.py), [labels](../datasets/ground_truth/monitoring.json) and [report](../evaluation/monitoring-results.json) are reviewable. Without scheduled history the execution rate is undefined.
+
+The two replay snapshots contained 13 and 14 entries. All 14 expected changes and 13 relevant alerts matched exactly by type and entity. An infrastructure association was informational. All 14 had source and observation-time evidence. Repeating the replay inserted zero duplicate events. Median in-memory diff time was 0.00785 ms over 100 iterations, excluding database and engine reads. Ten simulated failed requests retained cached records and produced zero false public changes. The graph had 173 nodes, 202 evidence-bearing edges and 20 highlighted paths. Fourteen selected positive and negative relationship assertions passed. No incorrect cases were observed on this limited fixture.
+
+These results cover a short local demonstration. They do not establish long-term reliability, independent graph validation or suitability for production. The local console has no user authentication, retention policy or multi-tenant isolation. Snapshot history grows with every run.

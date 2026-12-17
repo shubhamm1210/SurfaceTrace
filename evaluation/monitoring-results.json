@@ -1,0 +1,60 @@
+{
+  "before": 13,
+  "after": 14,
+  "detection": {
+    "expected": 14,
+    "predicted": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missed": [],
+    "extra": []
+  },
+  "alerts": {
+    "expected": 13,
+    "predicted": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missed": [],
+    "extra": []
+  },
+  "evidence_complete": 14,
+  "first_events": 14,
+  "duplicate_events": 0,
+  "prevention": 1.0,
+  "median_diff_ms": 0.00785,
+  "overlap_rejected": true,
+  "provider_failures": 10,
+  "retained": true,
+  "false_provider_changes": 0,
+  "graph": {
+    "nodes": 173,
+    "edges": 202,
+    "paths": 20,
+    "cases": 14,
+    "accuracy": 1.0,
+    "incorrect": [],
+    "evidenced_edges": 202
+  },
+  "scheduled": {
+    "executions": 2,
+    "success_rate": 1.0,
+    "runs": [
+      {
+        "started": "2026-12-17T12:53:05.917649+00:00",
+        "finished": "2026-12-17T12:53:06.001505+00:00",
+        "status": "Completed",
+        "records": 302,
+        "events": 0,
+        "recalculated": false
+      },
+      {
+        "started": "2026-12-17T12:53:19.404203+00:00",
+        "finished": "2026-12-17T12:53:19.512596+00:00",
+        "status": "Completed",
+        "records": 302,
+        "events": 0,
+        "recalculated": false
+      }
+    ]
+  }
+}

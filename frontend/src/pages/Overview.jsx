@@ -62,6 +62,7 @@ function Distribution({ rows, field, title }) {
 }
 export default function Overview({ rows, records }) {
   const { data } = useResource("/priorities/summary");
+  const monitor = useResource("/monitoring");
   const names = new Map(rows.map((a) => [a.id, a.hostname]));
   return (
     <>
@@ -74,10 +75,20 @@ export default function Overview({ rows, records }) {
             ["Providers", "providers", "vendors"],
             ["Public advisories", "advisories", "threats"],
             ["Pending reviews", "open_reviews", "priorities"],
+            ...(monitor.data ? [["Open events", "events", "monitoring"]] : []),
           ].map(([label, key, to]) => (
             <Link key={key} to={"/" + to}>
               {label}
-              <strong>{data[key]}</strong>
+              <strong>
+                {key === "events"
+                  ? monitor.data.events.filter(
+                      (e) =>
+                        e.status === "Open" &&
+                        e.relevant &&
+                        e.origin !== "Controlled replay",
+                    ).length
+                  : data[key]}
+              </strong>
             </Link>
           ))}
         </div>

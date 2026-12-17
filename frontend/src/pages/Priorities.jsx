@@ -163,7 +163,9 @@ function Detail({ id, close, change, busy }) {
 }
 export default function Priorities({ version, refresh }) {
   const { data, error } = useResource("/priorities", version);
-  const [selected, pick] = useState(null),
+  const [selected, pick] = useState(() =>
+      new URLSearchParams(location.search).get("record"),
+    ),
     [msg, notify] = useState(""),
     [busy, wait] = useState(false);
   async function change(key, body) {
@@ -246,7 +248,7 @@ export default function Priorities({ version, refresh }) {
       ) : (
         <State>Calculate priorities to create the local evidence queue.</State>
       )}
-      {selected && (
+      {rows.some((r) => r.id === selected) && (
         <Detail
           id={selected}
           busy={busy}

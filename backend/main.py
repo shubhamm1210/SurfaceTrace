@@ -20,8 +20,12 @@ import assistance
 import supply_api
 import threats
 import priorities
+import monitoring
+import relationships
 
-app = FastAPI(title="SurfaceTrace", version="0.4.0")
+app = FastAPI(title="SurfaceTrace", version="0.8.0",lifespan=monitoring.lifespan)
+app.include_router(monitoring.router)
+app.include_router(relationships.router)
 app.include_router(intelligence.router)
 app.include_router(assistance.router)
 app.include_router(supply_api.router)

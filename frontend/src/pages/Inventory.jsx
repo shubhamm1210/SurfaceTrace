@@ -59,7 +59,7 @@ const evidence = [
   kind,
 ];
 export default function Inventory({ rows, records, discovered = false }) {
-  const [selected, select] = useState(null);
+  const [selection, select] = useState(undefined);
   const asset = !records;
   const names = new Map(rows.map((a) => [a.id, a.hostname]));
   const data = asset
@@ -87,6 +87,12 @@ export default function Inventory({ rows, records, discovered = false }) {
         kind: dataKind(r),
       }));
   const values = (key) => [...new Set(data.map((r) => r[key]))].sort();
+  const selected =
+    selection === undefined && asset
+      ? data.find(
+          (r) => r.id === new URLSearchParams(location.search).get("record"),
+        )
+      : selection;
   return (
     <>
       {asset && <Metrics rows={rows} />}

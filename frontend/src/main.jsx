@@ -14,6 +14,7 @@ import Intelligence from "./pages/Intelligence";
 import Supply from "./pages/Supply";
 import Threats from "./pages/Threats";
 import Priorities from "./pages/Priorities";
+import Monitoring, { Relationships } from "./pages/Monitoring";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -41,6 +42,10 @@ function WithEvidence({ assets, path, version, refresh }) {
   return <Page rows={assets.data} records={records.data} />;
 }
 const descriptions = {
+  "/monitoring":
+    "Compare saved observations, review changes and manage the local schedule.",
+  "/graph":
+    "Inspect fictional relationships and public advisory links. Paths do not establish exploitation.",
   "/priorities":
     "Review fictional findings against public advisories and declared service importance.",
   "/threats":
@@ -78,7 +83,11 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    {path === "/priorities" ? (
+                    {path === "/monitoring" ? (
+                      <Monitoring refresh={refresh} version={version} />
+                    ) : path === "/graph" ? (
+                      <Relationships version={version} />
+                    ) : path === "/priorities" ? (
                       <Priorities version={version} refresh={refresh} />
                     ) : path === "/threats" ? (
                       <Threats version={version} refresh={refresh} />
