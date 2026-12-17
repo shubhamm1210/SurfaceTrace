@@ -1,5 +1,7 @@
 # Schema and decisions
 
+Phase 3B adds a [closed component comparison](components.md) alongside the original review. Both exercises reuse the Phase 3 tables. A pinned public catalogue occupies one AdvisorySnapshot, each unique CVE maps to an Advisory, and a component declaration links Evidence to Technology. The package URL identifies the ecosystem. Only matching component and advisory pairs receive an Applicability record and unverified review Finding. Selecting either workflow creates run history without changing authorisation or erasing earlier decisions.
+
 Phase 3 adds a [bounded offline software review](software-review.md). The sync utility has no database dependency. Only the native utility initiates provider requests. The API reads the reference mount and stores public snapshots independently from synthetic observations. No review modifies authorised scope.
 
 Phase 2 adds the [offline website and service catalogue](services.md). It joins the existing synthetic assets, stores immutable source observations in evidence and recalculates service and environment projections in a single transaction. It does not change ownership, tracking, lifecycle, assessment scopes or findings.

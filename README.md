@@ -1,10 +1,23 @@
-# SurfaceTrace · Phase 3 teaching console
+# SurfaceTrace · Phase 3B teaching console
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. There is no network discovery, active assessment, AI or paid service.
 
-## Offline software review
+## Offline inventory comparison
+
+After seeding the original assets, select **Compare inventory** in [Technology Inventory](http://127.0.0.1:5173/technologies) or [Vulnerabilities](http://127.0.0.1:5173/vulnerabilities). This processes nine fictional component records against a pinned catalogue of 20 historical public advisories. No asset data leaves the application. Both pages show the most recent run. **Run local review** switches back to the original single-advisory exercise.
+
+~~~powershell
+$api = 'http://127.0.0.1:8000/intelligence'
+Invoke-RestMethod "$api/runs" -Method Post -ContentType application/json -Body '{"fixture":"components-v1"}'
+Invoke-RestMethod "$api/catalogue"
+Invoke-RestMethod "$api/vulnerabilities"
+~~~
+
+See [Phase 3B formats, scoring and reproduction](docs/components.md) and the [new measured report](evaluation/components-results.json). The earlier reports remain separate.
+
+## Original offline software review
 
 After the Compose setup and seed below, open [Technology Inventory](http://127.0.0.1:5173/technologies) or [Vulnerabilities](http://127.0.0.1:5173/vulnerabilities) and select **Run local review**. The exercise processes a pinned fixture and one assigned public advisory. It never scans assets or discovers CVEs against an arbitrary inventory. All decisions relate to fictional systems.
 
@@ -98,6 +111,7 @@ See [.env.example](.env.example). POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_
 | GET | /health | Process liveness |
 | GET | /health/db | SQL probe, returns 503 if unavailable |
 | POST | /intelligence/runs | Process the fixed local exercise |
+| GET | /intelligence/catalogue | Pinned Phase 3B records, aliases and retrieval metadata |
 | GET | /intelligence/runs | Run history and decision references |
 | GET | /intelligence/technologies | Latest inventory with product, offset and limit |
 | GET | /intelligence/technologies/{tech_id} | Declaration, canonical identity and evidence |

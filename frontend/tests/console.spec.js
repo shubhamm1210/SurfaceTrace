@@ -43,7 +43,9 @@ test("seeded console workflow", async ({ page: p }) => {
   await button("Previous page").click();
   await p.getByLabel("Search records").fill("payments");
   await button("payments.vendor.example").click();
-  await expect(p.locator("pre").filter({ hasText: "Synthetic Vendor" })).toContainText("third-party");
+  await expect(
+    p.locator("pre").filter({ hasText: "Synthetic Vendor" }),
+  ).toContainText("third-party");
   await capture("asset-detail");
   await p.keyboard.press("Escape");
   await button("Refresh").click();

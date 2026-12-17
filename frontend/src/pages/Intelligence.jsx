@@ -9,7 +9,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useResource } from "../hooks/useResource";
-import { startReview } from "../services/api";
+import { startReview, compareInventory } from "../services/api";
 import { utc, label } from "../utils/data";
 import { Fields } from "../components/Details";
 import { Modal, State } from "../components/Common";
@@ -41,7 +41,7 @@ const techCols = [
   col("verification", "Evidence"),
   col("category", "Category"),
   col("origin", "Source"),
-  col("confidence", "Confidence"),
+  col("candidateCount", "Candidates"),
 ];
 const reviewCols = [
   col("host", "Asset"),
@@ -63,13 +63,40 @@ const providerNames = {
   kev: "CISA KEV",
   cpe: "NVD CPE",
 };
-function SourceStatus({ result }) {
+function SourceStatus({ expanded, version }) {
+  const result = useResource(
+    expanded ? "/intelligence/catalogue" : "/intelligence/status",
+    version,
+  );
   if (!result.data)
     return (
       <p role="status">
         {result.error ? "Public cache unavailable" : "Checking local cache…"}
       </p>
     );
+  if (expanded) {
+    const { records, sources, created } = result.data;
+    const stale = Date.now() - Date.parse(created) > 7 * 86400000;
+    return (
+      <details className="panel sourceStatus">
+        <summary>
+          Public catalogue · {records.length} advisories ·{" "}
+          {new Set(records.map((r) => r.purl)).size} packages · {utc(created)}{" "}
+          {stale ? " · Stale" : ""}
+        </summary>
+        {Object.entries(sources).map(([name, source]) => (
+          <p key={name}>
+            <b>{name.toUpperCase()}</b> · {source.status} ·{" "}
+            {utc(source.retrieved)}
+          </p>
+        ))}
+        <p>
+          Historical OSV package releases with NVD, FIRST EPSS and CISA KEV
+          metadata. All asset declarations are fictional.
+        </p>
+      </details>
+    );
+  }
   return (
     <details className="panel sourceStatus">
       <summary>
@@ -159,6 +186,7 @@ function Inspector({ row: r, software, close }) {
             r.release === "Conflicting" ? "Review required" : t.verification,
           Confidence: t.confidence,
           Gaps: t.gaps.join(" · ") || "None recorded",
+          Candidates: t.relationships?.join(", ") || "None",
         }}
       />
       {!software && (
@@ -178,6 +206,9 @@ function Inspector({ row: r, software, close }) {
               KEV: r.listing,
               Catalogue: kev?.catalogue || "Unavailable",
               "Published fix": r.fixed || "Review required",
+              ...(r.public.retrieved
+                ? { "OSV retrieved": utc(r.public.retrieved) }
+                : {}),
             }}
           />
           <h2>Remediation guidance</h2>
@@ -253,18 +284,26 @@ export default function Intelligence({ software, version, refresh }) {
     "/intelligence/" + (software ? "technologies" : "vulnerabilities"),
     version,
   );
-  const status = useResource("/intelligence/status", version);
+  const expanded = Boolean(
+    data?.some((r) =>
+      software
+        ? r.provenance.startsWith("components.jsonl:")
+        : r.public.retrieved,
+    ),
+  );
   const [selected, select] = useState(null),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
-  async function run() {
+  async function run(compare) {
     setBusy(true);
     try {
-      const result = await startReview();
+      const result = await (compare ? compareInventory() : startReview());
       setMessage(
         result.errors.length
           ? result.errors.join(" · ")
-          : "Local review complete",
+          : compare
+            ? "Inventory comparison complete"
+            : "Local review complete",
       );
       refresh();
     } catch {
@@ -279,6 +318,9 @@ export default function Intelligence({ software, version, refresh }) {
         return {
           ...r,
           release: r.version || "Unknown",
+          candidateCount: r.relationships.length,
+          ecosystem: r.purl?.split("/")[0].slice(4) ?? "Unknown",
+          related: r.relationships.join(" "),
           origin: ["lab-os", "lab-http"].includes(r.source)
             ? r.source.slice(4).toUpperCase()
             : label(r.source.replace("lab-", "")),
@@ -289,6 +331,8 @@ export default function Intelligence({ software, version, refresh }) {
         ...r,
         host: r.evidence[0].host,
         product: r.evidence[0].product,
+        aliasesText: r.aliases.join(" "),
+        sourceType: r.evidence[0].source.replace("lab-", ""),
         release:
           versions.size > 1 ? "Conflicting" : [...versions][0] || "Unknown",
         severity: cvss
@@ -307,17 +351,24 @@ export default function Intelligence({ software, version, refresh }) {
     <>
       <section className="panel sectionTitle discovery">
         <span className="badge">Synthetic assets</span>
-        <strong>Offline review</strong>
+        <strong>{expanded ? "Package comparison" : "Offline review"}</strong>
         <Link to={software ? "/vulnerabilities" : "/technologies"}>
           {software ? "Vulnerabilities" : "Technology inventory"}
         </Link>
-        <button className="primary" disabled={busy} onClick={run}>
+        <button disabled={busy} onClick={() => run(false)}>
+          Run local review
+        </button>
+        <button className="primary" disabled={busy} onClick={() => run(true)}>
           <Play />
-          {busy ? "Reviewing…" : "Run local review"}
+          {busy ? "Processing…" : "Compare inventory"}
         </button>
       </section>
       {message && <p role="status">{message}</p>}
-      <SourceStatus result={status} />
+      <SourceStatus
+        key={String(expanded)}
+        version={version}
+        expanded={expanded}
+      />
       {!data ? (
         <State error={error} loading retry={refresh} />
       ) : !data.length ? (
@@ -326,6 +377,7 @@ export default function Intelligence({ software, version, refresh }) {
         <>
           {!software && <ReviewMetrics data={data} />}
           <Table
+            key={String(expanded)}
             rows={rows}
             columns={software ? techCols : reviewCols}
             inspect={select}
@@ -335,11 +387,13 @@ export default function Intelligence({ software, version, refresh }) {
                     category: filter("category", "Category"),
                     verification: filter("verification", "Verification"),
                     origin: filter("origin", "Source"),
+                    ecosystem: filter("ecosystem", "Ecosystem"),
                   }
                 : {
                     state: filter("state", "Applicability"),
                     product: filter("product", "Technology"),
                     severity: filter("severity", "Severity"),
+                    sourceType: filter("sourceType", "Source"),
                   }
             }
           />
