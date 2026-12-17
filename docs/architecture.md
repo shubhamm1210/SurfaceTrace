@@ -1,10 +1,12 @@
 # Schema and decisions
 
+Phase 1 adds the independent discovery_run table and [offline observation pipeline](discovery.md). The initial schema and original seed projections below remain applicable to Phase 0 records. For discovered records the API calculates attribution from preserved fixture observations. Discovery never inserts assessment runs or authorisation grants.
+
 ## Console and classification
 
 The API projects the existing synthetic records into separate inventory fields. For the fixed Synthetic Violet Bank workspace, that organisation is the first party and Synthetic Vendor is the third party. Unrecognised and absent owners remain unknown. Tracking is independent. The old legacy value is presented as lifecycle. Unrecognised environment values, including legacy, third-party and out-of-scope, appear as unknown. The original JSON remains unchanged. No schema migration was needed. The active assessment column reflects the unconditional Phase 0 denial, independent of scope membership.
 
-The React shell owns navigation and health checks. Page components consume an abortable resource hook backed by the API service. Shared components handle tables, filtering, pagination, states, modal dialogs and evidence inspection. The confirmation component is reserved for future actions. All current views are read-only.
+The React shell owns navigation and health checks. Page components consume an abortable resource hook backed by the API service. Shared components handle tables, filtering, pagination, states, modal dialogs and evidence inspection. Starting a controlled import is the console's only write operation.
 
 ## Persistence
 

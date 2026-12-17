@@ -8,6 +8,7 @@ import { PageHeader, State } from "./components/Common";
 import { useResource } from "./hooks/useResource";
 import Overview from "./pages/Overview";
 import Inventory from "./pages/Inventory";
+import Discovery from "./pages/Discovery";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -37,6 +38,8 @@ function WithEvidence({ assets, path, version, refresh }) {
 const descriptions = {
   "/": "Asset coverage and original observations across the workspace.",
   "/assets": "Inspect assets, ownership and tracking status.",
+  "/infrastructure": "Identities found in controlled synthetic observations.",
+  "/discovery": "Processing history for the local synthetic catalogue.",
   "/evidence": "Inspect original observations and their source provenance.",
 };
 function App() {
@@ -58,17 +61,26 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    <Content
-                      key={path}
-                      path={path}
-                      version={version}
-                      refresh={refresh}
-                    />
+                    {["/infrastructure", "/discovery"].includes(path) ? (
+                      <Discovery
+                        key={path}
+                        history={path === "/discovery"}
+                        version={version}
+                        refresh={refresh}
+                      />
+                    ) : (
+                      <Content
+                        key={path}
+                        path={path}
+                        version={version}
+                        refresh={refresh}
+                      />
+                    )}
                   </>
                 ) : (
                   <PageHeader
                     title={name}
-                    subtitle="Not implemented in Phase 0."
+                    subtitle="Not implemented in Phase 1."
                   />
                 )
               }

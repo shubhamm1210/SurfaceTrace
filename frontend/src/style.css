@@ -1,3 +1,28 @@
+.discovery {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.discovery strong {
+  margin-right: auto;
+}
+.primary:hover {
+  background: #4e2995;
+}
+.primary:disabled {
+  opacity: 0.75;
+}
+progress {
+  width: 100%;
+  accent-color: var(--purple);
+}
+.unrelated {
+  --series: #378b91;
+}
+td:has(+ td:last-child) {
+  max-width: 340px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 :root {
   font:
     13px "Inter Variable",

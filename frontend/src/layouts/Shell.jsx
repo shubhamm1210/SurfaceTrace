@@ -11,6 +11,7 @@ import {
   Network,
   RadioTower,
   Activity,
+  History,
   Files,
   Settings2,
   PanelLeft,
@@ -46,12 +47,19 @@ export const groups = [
     "Operations",
     [
       ["Continuous Monitoring", "/monitoring", Activity],
+      ["Discovery History", "/discovery", History],
       ["Evidence Explorer", "/evidence", Files],
       ["Scope & Settings", "/scope", Settings2],
     ],
   ],
 ];
-export const implemented = ["/", "/assets", "/evidence"];
+export const implemented = [
+  "/",
+  "/assets",
+  "/evidence",
+  "/infrastructure",
+  "/discovery",
+];
 function Sidebar({ compact, toggle, close }) {
   return (
     <aside>

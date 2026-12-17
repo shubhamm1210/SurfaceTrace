@@ -20,6 +20,7 @@ function Original({ record: r }) {
       <Fields
         items={{
           Source: r.source,
+          "Evidence ID": r.id,
           Provenance: r.provenance,
           Type: r.evidence_type,
           Observed: utc(r.observed_at),
@@ -57,7 +58,7 @@ export function Details({ row: r, close, asset }) {
             items={{
               Environment: r.env,
               Ownership: r.relation,
-              Owner: r.owner || "Unknown",
+              "Recorded owner": r.owner || "Unknown",
               Lifecycle: r.life,
               Tracking: r.tracking,
               "Active assessment": "Denied",
@@ -65,6 +66,25 @@ export function Details({ row: r, close, asset }) {
               "Asset ID": r.id,
             }}
           />
+          {r.attribution && (
+            <>
+              <h2>Attribution rationale</h2>
+              <p>{r.attribution.reason}</p>
+              <Fields
+                items={{
+                  Confidence: r.attribution.confidence,
+                  Verification: r.attribution.verification,
+                  Review: r.review,
+                  "Missing / disputed": r.attribution.gaps.join(", ") || "None",
+                  "First seen": utc(r.attribution.first_seen),
+                  "Last seen": utc(r.attribution.last_seen),
+                  Sources: r.sources,
+                  "Supporting IDs":
+                    r.attribution.supporting.join(", ") || "None",
+                }}
+              />
+            </>
+          )}
           <h2>Associated evidence</h2>
           <Associated id={r.id} />
         </>

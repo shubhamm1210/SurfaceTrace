@@ -1,8 +1,17 @@
-# SurfaceTrace · Phase 0
+# SurfaceTrace · Phase 1
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
-A local inventory and evidence foundation for a future external attack surface intelligence platform. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. No discovery, active assessment, inference, cloud accounts or paid services are involved.
+A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All imports use fictional local observations. No network discovery, active assessment, AI or paid services are involved.
+
+## Controlled import
+
+After setup, open [Infrastructure](http://127.0.0.1:5173/infrastructure) and select **Run discovery**. Inspect [Discovery History](http://127.0.0.1:5173/discovery). The demonstration deliberately includes a missing value on line 23, so a partial result is expected. Replaying it records a new run without duplicating evidence. Open a row to compare classifications with original evidence. See [formats, rules and evaluation](docs/discovery.md).
+
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/discovery/runs -Method Post -ContentType application/json -Body '{"fixture":"violet-v1"}'
+Invoke-RestMethod 'http://127.0.0.1:8000/assets?shadow=true'
+~~~
 
 ## Console
 
@@ -68,7 +77,11 @@ See [.env.example](.env.example). POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_
 |---|---|---|
 | GET | /health | Process liveness |
 | GET | /health/db | SQL probe, returns 503 if unavailable |
-| GET | /assets | Inventory with optional owner |
+| GET | /assets | Filter by discovered, attribution, tracked and shadow |
+| POST | /discovery/runs | Import violet-v1 synchronously |
+| GET | /discovery/runs | Run history, newest first |
+| GET | /discovery/runs/{run_id} | Outcome, evidence references and row errors |
+| GET | /discovery/assets/{asset_id}/attribution | Explanation and supporting evidence IDs |
 | GET | /evidence | Optional asset_id, limit (1–500) and offset |
 | POST | /evidence | Import one fixed fixture by asset UUID, returning the original on repeat |
 | GET | /scope/check | Evaluate organisation_id and asset_id without executing anything |
@@ -76,14 +89,14 @@ See [.env.example](.env.example). POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_
 
 ~~~powershell
 $api = 'http://127.0.0.1:8000'
-$assets = Invoke-RestMethod "$api/assets"
+$assets = Invoke-RestMethod "$api/assets?discovered=false"
 $body = @{asset_id=$assets[0].id; fixture='bank-v1'; synthetic=$true} | ConvertTo-Json
 Invoke-RestMethod "$api/evidence" -Method Post -ContentType application/json -Body $body
 ~~~
 
 ### Browser checks
 
-With the seven seeded assets, running Compose services, and Google Chrome installed, run these commands from the repository root. The tests refresh the screenshots under docs/screenshots. The recovery test deliberately blocks one local request.
+With the seven original assets seeded, running Compose services, and Google Chrome installed, run these commands from the repository root. The tests import the demo twice and refresh the screenshots under docs/screenshots. The recovery test deliberately blocks one local request.
 
 ~~~powershell
 Set-Location frontend

@@ -13,11 +13,28 @@ const badge = ({ getValue }) => (
   <span className={"badge " + getValue()}>{getValue()}</span>
 );
 const kind = col("kind", "Data", badge);
+const review = col("review", "Review", ({ getValue }) =>
+  getValue() === "—" ? (
+    "—"
+  ) : (
+    <span className="badge Untracked">{getValue()}</span>
+  ),
+);
+const infrastructure = [
+  col("hostname", "Identity"),
+  review,
+  col("relation", "Ownership"),
+  col("tracking", "Tracking", badge),
+  col("first", "First seen"),
+  col("last", "Last seen"),
+  col("sources", "Sources"),
+];
 const assets = [
   col("hostname", "Hostname"),
   col("env", "Environment"),
   col("relation", "Ownership"),
   col("tracking", "Tracking", badge),
+  review,
   col("assessment", "Active assessment", () => (
     <span className="denied">
       <ShieldOff />
@@ -30,11 +47,18 @@ const evidence = [
   col("hostname", "Asset"),
   col("source", "Source"),
   col("evidence_type", "Type"),
-  col("provenance", "Provenance"),
+  col("provenance", "Provenance", ({ getValue }) => {
+    const value = getValue();
+    return (
+      <span title={value}>
+        {value.length > 35 ? value.slice(0, 29) + "…" : value}
+      </span>
+    );
+  }),
   col("time", "Observed"),
   kind,
 ];
-export default function Inventory({ rows, records }) {
+export default function Inventory({ rows, records, discovered = false }) {
   const [selected, select] = useState(null);
   const asset = !records;
   const names = new Map(rows.map((a) => [a.id, a.hostname]));
@@ -47,6 +71,14 @@ export default function Inventory({ rows, records }) {
         tracking: tracking(a),
         assessment: "Denied",
         kind: dataKind(a),
+        review: a.attribution?.shadow
+          ? "Possible shadow"
+          : a.attribution?.confidence === "conflicting"
+            ? "Conflict"
+            : "—",
+        first: a.attribution && utc(a.attribution.first_seen).slice(0, 10),
+        last: a.attribution && utc(a.attribution.last_seen).slice(0, 10),
+        sources: a.attribution?.sources.join(", "),
       }))
     : records.map((r) => ({
         ...r,
@@ -60,7 +92,7 @@ export default function Inventory({ rows, records }) {
       {asset && <Metrics rows={rows} />}
       <Table
         rows={data}
-        columns={asset ? assets : evidence}
+        columns={discovered ? infrastructure : asset ? assets : evidence}
         inspect={select}
         options={
           asset
@@ -68,6 +100,7 @@ export default function Inventory({ rows, records }) {
                 env: ["Environment", values("env")],
                 relation: ["Ownership", values("relation")],
                 tracking: ["Tracking", values("tracking")],
+                review: ["Review", values("review")],
               }
             : {
                 source: ["Source", values("source")],
