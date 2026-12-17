@@ -9,6 +9,7 @@ import { useResource } from "./hooks/useResource";
 import Overview from "./pages/Overview";
 import Inventory from "./pages/Inventory";
 import Discovery from "./pages/Discovery";
+import Catalog from "./pages/Catalog";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -36,6 +37,8 @@ function WithEvidence({ assets, path, version, refresh }) {
   return <Page rows={assets.data} records={records.data} />;
 }
 const descriptions = {
+  "/apis": "Compare documented operations with the synthetic gateway export.",
+  "/websites": "Review service environments and recorded exposure separately.",
   "/": "Asset coverage and original observations across the workspace.",
   "/assets": "Inspect assets, ownership and tracking status.",
   "/infrastructure": "Identities found in controlled synthetic observations.",
@@ -61,7 +64,14 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    {["/infrastructure", "/discovery"].includes(path) ? (
+                    {["/websites", "/apis"].includes(path) ? (
+                      <Catalog
+                        key={path}
+                        sites={path === "/websites"}
+                        version={version}
+                        refresh={refresh}
+                      />
+                    ) : ["/infrastructure", "/discovery"].includes(path) ? (
                       <Discovery
                         key={path}
                         history={path === "/discovery"}
@@ -80,7 +90,7 @@ function App() {
                 ) : (
                   <PageHeader
                     title={name}
-                    subtitle="Not implemented in Phase 1."
+                    subtitle="Not implemented in Phase 2."
                   />
                 )
               }

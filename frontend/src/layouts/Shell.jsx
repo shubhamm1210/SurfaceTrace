@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Boxes,
   Braces,
+  Globe,
   Server,
   ShieldAlert,
   Handshake,
@@ -30,6 +31,7 @@ export const groups = [
     [
       ["Overview", "/", LayoutDashboard],
       ["Asset Inventory", "/assets", Boxes],
+      ["Website Inventory", "/websites", Globe],
       ["API Inventory", "/apis", Braces],
       ["Infrastructure", "/infrastructure", Server],
     ],
@@ -54,6 +56,8 @@ export const groups = [
   ],
 ];
 export const implemented = [
+  "/websites",
+  "/apis",
   "/",
   "/assets",
   "/evidence",

@@ -1,3 +1,19 @@
+.reviewFlag {
+  color: #904512;
+  font-size: 12px;
+}
+.qa {
+  --series: #426996;
+}
+.testing {
+  --series: #a2527d;
+}
+.sandbox {
+  --series: #698946;
+}
+.drawer h2 {
+  overflow-wrap: anywhere;
+}
 .discovery {
   flex-wrap: wrap;
   gap: 14px;

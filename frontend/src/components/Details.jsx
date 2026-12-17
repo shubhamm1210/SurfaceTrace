@@ -2,7 +2,7 @@ import React from "react";
 import { Modal, State } from "./Common";
 import { utc, dataKind } from "../utils/data";
 import { useResource } from "../hooks/useResource";
-function Fields({ items }) {
+export function Fields({ items }) {
   return (
     <dl>
       {Object.entries(items).map(([k, v]) => (
@@ -14,7 +14,7 @@ function Fields({ items }) {
     </dl>
   );
 }
-function Original({ record: r }) {
+export function Original({ record: r }) {
   return (
     <section>
       <Fields
@@ -43,6 +43,29 @@ function Associated({ id }) {
       </State>
     );
   return data.map((r) => <Original record={r} key={r.id} />);
+}
+export function Environment({ decision: d }) {
+  if (!d) return null;
+  return (
+    <section>
+      <h2>Environment rationale</h2>
+      <p>{d.reason}</p>
+      <Fields
+        items={{
+          Confidence: d.confidence,
+          ...Object.fromEntries(
+            Object.entries(d.signals).map(([key, values]) => [
+              key.charAt(0).toUpperCase() + key.slice(1),
+              values.join(", ") || "—",
+            ]),
+          ),
+          Conflicts: d.conflicts.join(", ") || "None",
+          Missing: d.missing.join(", ") || "None",
+          "Evidence IDs": d.evidence.join(", ") || "No declarations",
+        }}
+      />
+    </section>
+  );
 }
 export function Details({ row: r, close, asset }) {
   return (
@@ -85,6 +108,7 @@ export function Details({ row: r, close, asset }) {
               />
             </>
           )}
+          <Environment decision={r.environment_result} />
           <h2>Associated evidence</h2>
           <Associated id={r.id} />
         </>

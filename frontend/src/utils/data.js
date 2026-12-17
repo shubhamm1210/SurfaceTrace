@@ -1,5 +1,7 @@
 export const label = (s) =>
-  s === "uat" ? "UAT" : s.charAt(0).toUpperCase() + s.slice(1);
+  ["uat", "qa"].includes(s)
+    ? s.toUpperCase()
+    : s.charAt(0).toUpperCase() + s.slice(1);
 export const utc = (s) =>
   new Date(s).toISOString().slice(0, 19).replace("T", " ") + " UTC";
 export const dataKind = (a) => (a.synthetic ? "Synthetic" : "Real");

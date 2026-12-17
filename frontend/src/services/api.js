@@ -1,14 +1,17 @@
 const base = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-export async function startDiscovery() {
-  const res = await fetch(base + "/discovery/runs", {
+async function startRun(path, fixture) {
+  const res = await fetch(base + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ fixture: "violet-v1" }),
+    body: JSON.stringify({ fixture }),
     signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw Error("Import unavailable");
   return res.json();
 }
+export const startDiscovery = () => startRun("/discovery/runs", "violet-v1");
+export const processInventory = () =>
+  startRun("/inventory/runs", "services-v1");
 async function get(path, signal) {
   const res = await fetch(base + path, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
@@ -17,13 +20,14 @@ async function get(path, signal) {
   return res.json();
 }
 export async function load(path, signal) {
-  if (!path.startsWith("/evidence")) return get(path, signal);
+  if (!path.startsWith("/evidence") && path !== "/inventory/operations")
+    return get(path, signal);
   const records = [];
   for (;;) {
     const params = new URLSearchParams(path.split("?")[1]);
     params.set("limit", 500);
     params.set("offset", records.length);
-    const page = await get("/evidence?" + params, signal);
+    const page = await get(path.split("?")[0] + "?" + params, signal);
     records.push(...page);
     if (page.length < 500) return records;
   }

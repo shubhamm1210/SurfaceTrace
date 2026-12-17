@@ -54,12 +54,12 @@ test("seeded console workflow", async ({ page: p }) => {
   await button("Toggle sidebar").click();
   await capture("evidence");
   await p.getByLabel("Search records").fill("www.violet.example");
-  await button("www.violet.example").click();
+  await button("www.violet.example").first().click();
   await expect(p.locator("pre")).toContainText("www.violet.example");
   await capture("evidence-detail");
   await button("Close").click();
   await nav("Vulnerabilities").click();
-  await expect(p.getByText("Not implemented in Phase 1.")).toBeVisible();
+  await expect(p.getByText("Not implemented in Phase 2.")).toBeVisible();
   await p.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/", "/assets", "/evidence"]) {
     await p.goto(path);

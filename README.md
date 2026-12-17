@@ -1,10 +1,19 @@
-# SurfaceTrace · Phase 1
+# SurfaceTrace · Phase 2
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All imports use fictional local observations. No network discovery, active assessment, AI or paid services are involved.
 
-## Controlled import
+## Website and API inventory
+
+After seeding the original assets, open [Website Inventory](http://127.0.0.1:5173/websites) or [API Inventory](http://127.0.0.1:5173/apis) and select **Process inventory**. Run it again after adding assets to refresh environment explanations. The service catalogue has its own import and evaluation. No endpoint is contacted. See [formats, decisions and measured results](docs/services.md).
+
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/inventory/runs -Method Post -ContentType application/json -Body '{"fixture":"services-v1"}'
+Invoke-RestMethod 'http://127.0.0.1:8000/inventory/operations?protocol=REST'
+~~~
+
+## Controlled discovery import
 
 After setup, open [Infrastructure](http://127.0.0.1:5173/infrastructure) and select **Run discovery**. Inspect [Discovery History](http://127.0.0.1:5173/discovery). The demonstration deliberately includes a missing value on line 23, so a partial result is expected. Replaying it records a new run without duplicating evidence. Open a row to compare classifications with original evidence. See [formats, rules and evaluation](docs/discovery.md).
 
@@ -78,6 +87,16 @@ See [.env.example](.env.example). POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_
 | GET | /health | Process liveness |
 | GET | /health/db | SQL probe, returns 503 if unavailable |
 | GET | /assets | Filter by discovered, attribution, tracked and shadow |
+| POST | /inventory/runs | Process services-v1 synchronously |
+| GET | /inventory/runs | Catalogue import counts and errors |
+| GET | /inventory/websites | Website summary, optional environment |
+| GET | /inventory/environments | Asset environment decisions |
+| GET | /inventory/environments/{asset_id} | Rationale, conflicts, gaps and references |
+| GET | /inventory/apis | Services, optional protocol |
+| GET | /inventory/apis/{api_id} | API identity and base URL |
+| GET | /inventory/apis/{api_id}/operations | Operations for one service |
+| GET | /inventory/operations | Filter by protocol, environment and status, with sort, offset and limit |
+| GET | /inventory/findings | Documentation review items and evidence |
 | POST | /discovery/runs | Import violet-v1 synchronously |
 | GET | /discovery/runs | Run history, newest first |
 | GET | /discovery/runs/{run_id} | Outcome, evidence references and row errors |
@@ -101,7 +120,7 @@ With the seven original assets seeded, running Compose services, and Google Chro
 ~~~powershell
 Set-Location frontend
 npm.cmd ci
-npx.cmd playwright test
+npx.cmd playwright test --workers=1
 ~~~
 
 ### Boundaries
