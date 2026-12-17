@@ -1,0 +1,56 @@
+.drawer[aria-label="Finding review"] h2:not(:first-child) {
+  margin-top: 20px;
+}
+.drawer[aria-label="Finding review"] .chainBar {
+  margin-bottom: 8px;
+}
+.drawer[aria-label="Finding review"] pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.priorityCounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  padding: 18px;
+  gap: 16px;
+}
+.priorityCounts > * {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.priorityCounts strong {
+  display: block;
+  font-size: 23px;
+  color: #222944;
+  margin-top: 6px;
+}
+.priorityCounts a:hover strong {
+  color: #6341bd;
+}
+.factorLine {
+  display: grid;
+  grid-template-columns: 1fr minmax(60px, 1fr) 86px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.factorLine strong {
+  text-align: right;
+}
+.factorLine progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #6741bd;
+}
+@media (max-width: 600px) {
+  .priorityCounts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .factorLine {
+    font-size: 12px;
+    gap: 5px;
+  }
+}

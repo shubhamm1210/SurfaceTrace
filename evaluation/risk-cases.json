@@ -1,0 +1,134 @@
+{
+  "columns": [
+    "severity",
+    "epss",
+    "kev",
+    "exposure",
+    "importance",
+    "confirmed services"
+  ],
+  "development": {
+    "vault": [
+      9.8,
+      0.01,
+      false,
+      "internal",
+      "Low",
+      1
+    ],
+    "checkout": [
+      6.5,
+      0.3,
+      false,
+      "external",
+      "Critical",
+      3
+    ],
+    "identity": [
+      7.5,
+      0.04,
+      true,
+      "external",
+      "High",
+      2
+    ],
+    "report": [
+      5,
+      0.02,
+      false,
+      "internal",
+      "Medium",
+      1
+    ],
+    "portal": [
+      8,
+      0.1,
+      false,
+      "external",
+      "Medium",
+      1
+    ],
+    "batch": [
+      8.8,
+      0.65,
+      false,
+      "internal",
+      "High",
+      2
+    ]
+  },
+  "held": {
+    "payroll": [
+      9.3,
+      0.01,
+      false,
+      "internal",
+      "Medium",
+      1
+    ],
+    "transfer": [
+      6.8,
+      0.08,
+      false,
+      "external",
+      "Critical",
+      2
+    ],
+    "gateway": [
+      7,
+      0.03,
+      true,
+      "external",
+      "High",
+      3
+    ],
+    "ledger": [
+      8.2,
+      0.6,
+      false,
+      "internal",
+      "Critical",
+      2
+    ],
+    "training": [
+      9.9,
+      0.01,
+      false,
+      "internal",
+      "Low",
+      1
+    ],
+    "support": [
+      6,
+      0.5,
+      false,
+      "external",
+      "Medium",
+      1
+    ],
+    "shared": [
+      5.5,
+      0.2,
+      false,
+      "external",
+      "High",
+      3
+    ],
+    "archive": [
+      4,
+      0.02,
+      false,
+      "internal",
+      "Low",
+      1
+    ]
+  },
+  "controls": {
+    "patched": "Unaffected",
+    "missing_version": "Insufficient evidence",
+    "conflict": "Insufficient evidence",
+    "unconfirmed": "Potentially affected",
+    "unknown_exposure": "unknown",
+    "unknown_business": "Unknown"
+  }
+}

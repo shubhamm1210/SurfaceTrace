@@ -1,0 +1,10 @@
+{
+  "version": "ST-7.0",
+  "weights": {
+    "Severity": 25,
+    "Likelihood": 20,
+    "Exposure": 20,
+    "Criticality": 20,
+    "Dependencies": 15
+  }
+}

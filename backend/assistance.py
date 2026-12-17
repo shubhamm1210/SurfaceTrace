@@ -15,7 +15,7 @@ import discovery
 import intelligence
 import local_ai as ai
 from db import session
-from models import Asset, Evidence, IntelligenceAlert
+from models import Asset, Evidence, IntelligenceAlert, PriorityFinding
 
 router = APIRouter(prefix="/assistance")
 
@@ -27,7 +27,7 @@ class Query(BaseModel):
 
 class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    kind: Literal["ownership","environment","technology","advisory","change"]
+    kind: Literal["ownership","environment","technology","advisory","change","priority"]
     id: UUID
     explain: bool = False
 
@@ -67,6 +67,17 @@ def search(body: Query, db: Session = Depends(session)):
 def context(body, db):
     key, kind = body.id, body.kind
     missing, conflicts, extra = [], [], []
+    if kind=="priority":
+        finding=db.get(PriorityFinding,key)
+        if not finding or not finding.synthetic or not finding.active:
+            raise HTTPException(404)
+        item=finding.history[-1]
+        summary=f"{item['category']} · {item['applicability']} · {item['service']} ({item['importance']}). {item['remediation']}"
+        docs=[ai.document(item["hash"],"Calculated evidence",item["calculated"],summary),
+              ai.document(str(key),"Policy "+item["policy"]["version"],item["calculated"],
+                          json.dumps([item["band"],item["factors"],item["gaps"]]))]
+        return dict(classification=item["band"],explanation=summary,missing=item["gaps"],
+                    conflicts=item["evidence"].get("decision",{}).get("conflicts",[])),docs
     if kind=="change":
         alert=db.get(IntelligenceAlert,key)
         if not alert:

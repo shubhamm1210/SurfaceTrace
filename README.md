@@ -1,8 +1,12 @@
-# SurfaceTrace · Phase 6 advisory change review
+# SurfaceTrace · Phase 7 explainable remediation priorities
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Risk prioritisation
+
+After seeding the original inventory, process discovery, service inventory, supply chain and public advisory history for full context. Open [Risk Prioritisation](http://127.0.0.1:5173/priorities) and select **Calculate priorities**. Repeat after changing local evidence. Inspect a row for the policy inputs, service paths, evidence gaps, remediation and analyst workflow. See [policy and benchmark](docs/priorities.md).
 
 ## Threat intelligence
 

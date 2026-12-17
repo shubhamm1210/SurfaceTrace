@@ -13,6 +13,7 @@ import Catalog from "./pages/Catalog";
 import Intelligence from "./pages/Intelligence";
 import Supply from "./pages/Supply";
 import Threats from "./pages/Threats";
+import Priorities from "./pages/Priorities";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -40,6 +41,8 @@ function WithEvidence({ assets, path, version, refresh }) {
   return <Page rows={assets.data} records={records.data} />;
 }
 const descriptions = {
+  "/priorities":
+    "Review fictional findings against public advisories and declared service importance.",
   "/threats":
     "Compare public advisory snapshots and review links to fictional inventory.",
   "/vendors":
@@ -75,7 +78,9 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    {path === "/threats" ? (
+                    {path === "/priorities" ? (
+                      <Priorities version={version} refresh={refresh} />
+                    ) : path === "/threats" ? (
                       <Threats version={version} refresh={refresh} />
                     ) : path === "/vendors" ? (
                       <Supply version={version} refresh={refresh} />

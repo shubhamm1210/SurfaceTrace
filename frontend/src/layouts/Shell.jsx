@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Layers,
+  ListChecks,
   LayoutDashboard,
   Boxes,
   Braces,
@@ -45,6 +46,7 @@ export const groups = [
       ["Third-Party Risks", "/vendors", Handshake],
       ["Attack Surface Graph", "/graph", Network],
       ["Threat Intelligence", "/threats", RadioTower],
+      ["Risk Prioritisation", "/priorities", ListChecks],
     ],
   ],
   [
@@ -58,6 +60,7 @@ export const groups = [
   ],
 ];
 export const implemented = [
+  "/priorities",
   "/threats",
   "/vendors",
   "/technologies",

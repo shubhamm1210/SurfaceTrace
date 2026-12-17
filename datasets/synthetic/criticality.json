@@ -1,0 +1,18 @@
+{
+  "source": "Fictional service owner register",
+  "observed": "2026-09-01T00:00:00Z",
+  "services": {
+    "checkout": "Critical",
+    "accounts": "High",
+    "staff": "Medium",
+    "insights": "Low"
+  },
+  "sites": {
+    "Banking": "Critical",
+    "Validation": "Medium",
+    "Integration": "Unknown",
+    "Quality": "Low",
+    "Records": "High",
+    "Training": "Low"
+  }
+}

@@ -140,6 +140,14 @@ class AdvisorySnapshot(Base):
     sources: Mapped[dict] = mapped_column(JSONB)
 
 
+class PriorityFinding(Base):
+    __tablename__ = "priority_finding"
+    identity: Mapped[str] = mapped_column(String(64),unique=True)
+    status: Mapped[str] = mapped_column(String(24))
+    active: Mapped[bool]
+    history: Mapped[list] = mapped_column(JSONB)
+
+
 class IntelligenceAlert(Base):
     __tablename__ = "intelligence_alert"
     fingerprint: Mapped[str] = mapped_column(String(64),unique=True)

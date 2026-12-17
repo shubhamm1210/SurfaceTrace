@@ -1,0 +1,21 @@
+{
+  "basis": "Fictional continuity exercise. Address externally exposed KEV first, then customer money movement, then shared or likely disrupted operations. Prefer production continuity over isolated training systems. These are judgement calls, not observed losses.",
+  "development": [
+    "identity",
+    "checkout",
+    "batch",
+    "portal",
+    "vault",
+    "report"
+  ],
+  "held": [
+    "gateway",
+    "transfer",
+    "ledger",
+    "shared",
+    "support",
+    "payroll",
+    "training",
+    "archive"
+  ]
+}

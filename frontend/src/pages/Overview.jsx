@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldOff } from "lucide-react";
 import { Metrics, State } from "../components/Common";
+import { useResource } from "../hooks/useResource";
 import { count, label, utc } from "../utils/data";
 function Distribution({ rows, field, title }) {
   const items = [...new Set(rows.map((a) => a[field]))]
@@ -60,10 +61,27 @@ function Distribution({ rows, field, title }) {
   );
 }
 export default function Overview({ rows, records }) {
+  const { data } = useResource("/priorities/summary");
   const names = new Map(rows.map((a) => [a.id, a.hostname]));
   return (
     <>
       <Metrics rows={rows} />
+      {data && (
+        <div className="panel priorityCounts">
+          {[
+            ["Websites", "websites", "websites"],
+            ["API operations", "operations", "apis"],
+            ["Providers", "providers", "vendors"],
+            ["Public advisories", "advisories", "threats"],
+            ["Pending reviews", "open_reviews", "priorities"],
+          ].map(([label, key, to]) => (
+            <Link key={key} to={"/" + to}>
+              {label}
+              <strong>{data[key]}</strong>
+            </Link>
+          ))}
+        </div>
+      )}
       {rows.length ? (
         <div className="charts">
           <Distribution

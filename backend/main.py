@@ -19,12 +19,14 @@ import intelligence
 import assistance
 import supply_api
 import threats
+import priorities
 
 app = FastAPI(title="SurfaceTrace", version="0.4.0")
 app.include_router(intelligence.router)
 app.include_router(assistance.router)
 app.include_router(supply_api.router)
 app.include_router(threats.router)
+app.include_router(priorities.router)
 app.include_router(catalog_api.router)
 app.include_router(router)
 app.add_middleware(CORSMiddleware, allow_origins=[

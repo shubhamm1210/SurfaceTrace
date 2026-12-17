@@ -1,4 +1,14 @@
 const base = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+export async function priorityPost(key, body) {
+  const res = await fetch(base + "/priorities/" + key, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!res.ok) throw Error();
+  return res.json();
+}
 export async function threatPost(path, body) {
   const res = await fetch(base + "/threats/" + path, {
     method: "POST",
