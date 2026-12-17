@@ -38,3 +38,5 @@ secrets/
 .npmrc
 *.p12
 *.token
+test-results/
+playwright-report/

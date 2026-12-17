@@ -1,5 +1,13 @@
 # Schema and decisions
 
+## Console and classification
+
+The API projects the existing synthetic records into separate inventory fields. For the fixed Synthetic Violet Bank workspace, that organisation is the first party and Synthetic Vendor is the third party. Unrecognised and absent owners remain unknown. Tracking is independent. The old legacy value is presented as lifecycle. Unrecognised environment values, including legacy, third-party and out-of-scope, appear as unknown. The original JSON remains unchanged. No schema migration was needed. The active assessment column reflects the unconditional Phase 0 denial, independent of scope membership.
+
+The React shell owns navigation and health checks. Page components consume an abortable resource hook backed by the API service. Shared components handle tables, filtering, pagination, states, modal dialogs and evidence inspection. The confirmation component is reserved for future actions. All current views are read-only.
+
+## Persistence
+
 A single API owns persistence. Migration 13b6cb1560b0 creates seven tables. Each has an application-generated UUID primary key, a database creation timestamp with time zone and a required synthetic flag. Connections use UTC. PostgreSQL enforces foreign keys and unique constraints.
 
 | Table | Meaning and constraints |

@@ -4,6 +4,12 @@ AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local inventory and evidence foundation for a future external attack surface intelligence platform. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. No discovery, active assessment, inference, cloud accounts or paid services are involved.
 
+## Console
+
+Open the [overview](http://127.0.0.1:5173/), [asset inventory](http://127.0.0.1:5173/assets) or [evidence explorer](http://127.0.0.1:5173/evidence). Select a hostname to inspect the record. The asset summary covers the whole workspace even when filters narrow the table. At phone widths, select a record to see fields omitted from the compact table.
+
+See [desktop and mobile captures](docs/screenshots). React Router handles navigation, TanStack Table manages sorting and pagination, and Lucide supplies the icons. The font is served locally. Later modules have informational routes only.
+
 ## Windows PowerShell 5.1
 
 Run from the repository root with Docker Desktop running in Linux container mode. On first setup only, generate an ignored .env with a random password. The script refuses to overwrite an existing file.
@@ -75,6 +81,16 @@ $body = @{asset_id=$assets[0].id; fixture='bank-v1'; synthetic=$true} | ConvertT
 Invoke-RestMethod "$api/evidence" -Method Post -ContentType application/json -Body $body
 ~~~
 
+### Browser checks
+
+With the seven seeded assets, running Compose services, and Google Chrome installed, run these commands from the repository root. The tests refresh the screenshots under docs/screenshots. The recovery test deliberately blocks one local request.
+
+~~~powershell
+Set-Location frontend
+npm.cmd ci
+npx.cmd playwright test
+~~~
+
 ### Boundaries
 
-Local demo only. There is no user authentication, tenant isolation, production secret management or real-data ingestion. CORS controls browser access only. The database role needs schema creation rights for integration tests. Use a disposable development database. The inventory is unpaginated and the UI refreshes manually. See [schema and decisions](docs/architecture.md).
+Local demo only. There is no user authentication, tenant isolation, production secret management or real-data ingestion. CORS controls browser access only. The database role needs schema creation rights for integration tests. Use a disposable development database. The assets API returns all rows. The UI loads evidence in batches and paginates locally. Refresh data manually. See [schema and decisions](docs/architecture.md).

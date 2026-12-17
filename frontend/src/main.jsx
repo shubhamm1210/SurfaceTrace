@@ -1,0 +1,87 @@
+﻿import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "@fontsource-variable/inter/index.css";
+import "./style.css";
+import Shell, { groups, implemented } from "./layouts/Shell";
+import { PageHeader, State } from "./components/Common";
+import { useResource } from "./hooks/useResource";
+import Overview from "./pages/Overview";
+import Inventory from "./pages/Inventory";
+function Content({ path, version, refresh }) {
+  const assets = useResource("/assets", version);
+  if (path === "/assets")
+    return assets.data ? (
+      <Inventory rows={assets.data} />
+    ) : (
+      <State error={assets.error} loading retry={refresh} />
+    );
+  return (
+    <WithEvidence
+      assets={assets}
+      path={path}
+      version={version}
+      refresh={refresh}
+    />
+  );
+}
+function WithEvidence({ assets, path, version, refresh }) {
+  const records = useResource("/evidence", version);
+  if (!assets.data || !records.data)
+    return (
+      <State error={assets.error || records.error} loading retry={refresh} />
+    );
+  const Page = path === "/" ? Overview : Inventory;
+  return <Page rows={assets.data} records={records.data} />;
+}
+const descriptions = {
+  "/": "Asset coverage and original observations across the workspace.",
+  "/assets": "Inspect assets, ownership and tracking status.",
+  "/evidence": "Inspect original observations and their source provenance.",
+};
+function App() {
+  const [version, set] = useState(0);
+  const refresh = () => set((v) => v + 1);
+  return (
+    <Shell version={version}>
+      <Routes>
+        {groups.flatMap(([, items]) =>
+          items.map(([name, path]) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                implemented.includes(path) ? (
+                  <>
+                    <PageHeader
+                      title={name}
+                      subtitle={descriptions[path]}
+                      refresh={refresh}
+                    />
+                    <Content
+                      key={path}
+                      path={path}
+                      version={version}
+                      refresh={refresh}
+                    />
+                  </>
+                ) : (
+                  <PageHeader
+                    title={name}
+                    subtitle="Not implemented in Phase 0."
+                  />
+                )
+              }
+            />
+          )),
+        )}
+        <Route path="*" element={<State>Page not found.</State>} />
+      </Routes>
+    </Shell>
+  );
+}
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>,
+);
