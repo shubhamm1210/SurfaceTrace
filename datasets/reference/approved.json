@@ -1,0 +1,10 @@
+[
+  "www.violet.example",
+  "uat.violet.example",
+  "api-dev.violet.example",
+  "payments.vendor.example",
+  "excluded.violet.example",
+  "unknown.violet.example",
+  "portal.violet.example",
+  "edge.orchid.example"
+]

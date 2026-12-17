@@ -1,0 +1,23 @@
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"Portal.Violet.Example.","rr":"A","value":"192.0.2.8"}
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"Portal.Violet.Example.","rr":"A","value":"192.0.2.8"}
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"portal.violet.example","rr":"AAAA","value":"2001:db8::8"}
+{"synthetic":true,"source":"dns","at":"2026-03-12T12:00:00Z","name":"portal.violet.example","rr":"CNAME","value":"edge.orchid.example"}
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"violet.example","rr":"MX","value":"mail.violet.example"}
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"violet.example","rr":"NS","value":"ns.orchid.example"}
+{"synthetic":true,"source":"historical","at":"2025-01-05T12:00:00Z","name":"archive.violet.example","rr":"A","value":"192.0.2.8"}
+{"synthetic":true,"source":"certificate","at":"2026-02-01T12:00:00Z","issuer":"Demo CA","sans":["archive.violet.example","mirror.violet.example","portal.violet.example"]}
+{"synthetic":true,"source":"network","at":"2026-02-01T12:00:00Z","subject":"192.0.2.8","asn":64496}
+{"synthetic":true,"source":"hosting","at":"2026-02-01T12:00:00Z","subject":"edge.orchid.example","service":"cdn","shared":true}
+{"synthetic":true,"source":"hosting","at":"2026-02-01T12:00:00Z","subject":"mirror.violet.example","service":"cloud","shared":true}
+{"synthetic":true,"source":"hosting","at":"2026-02-01T12:00:00Z","subject":"192.0.2.8","service":"hosting","shared":true}
+{"synthetic":true,"source":"rdap","at":"2026-02-01T12:00:00Z","subject":"portal.violet.example","registrant":"violet"}
+{"synthetic":true,"source":"inventory","at":"2026-02-01T12:00:00Z","subject":"portal.violet.example","custodian":"violet"}
+{"synthetic":true,"source":"rdap","at":"2026-02-01T12:00:00Z","subject":"archive.violet.example","registrant":"violet"}
+{"synthetic":true,"source":"inventory","at":"2026-02-01T12:00:00Z","subject":"archive.violet.example","custodian":"violet"}
+{"synthetic":true,"source":"rdap","at":"2026-02-01T12:00:00Z","subject":"edge.orchid.example","registrant":"partner"}
+{"synthetic":true,"source":"inventory","at":"2026-02-01T12:00:00Z","subject":"edge.orchid.example","custodian":"partner"}
+{"synthetic":true,"source":"rdap","at":"2026-02-01T12:00:00Z","subject":"mail.violet.example","registrant":"partner"}
+{"synthetic":true,"source":"inventory","at":"2026-02-01T12:00:00Z","subject":"mail.violet.example","custodian":"violet"}
+{"synthetic":true,"source":"rdap","at":"2026-02-01T12:00:00Z","subject":"ns.orchid.example","registrant":"other"}
+{"synthetic":true,"source":"inventory","at":"2026-02-01T12:00:00Z","subject":"ns.orchid.example","custodian":"other"}
+{"synthetic":true,"source":"dns","at":"2026-02-01T12:00:00Z","name":"incomplete.example","rr":"A"}

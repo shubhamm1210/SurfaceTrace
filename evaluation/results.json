@@ -1,0 +1,55 @@
+{
+  "rows": 16,
+  "rejected": 1,
+  "identities": 7,
+  "discovery_precision": 1.0,
+  "discovery_recall": 1.0,
+  "discovery_fp": 0,
+  "discovery_fn": 0,
+  "attribution": {
+    "owned": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "fp": 0,
+      "fn": 1
+    },
+    "third-party": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    "unrelated": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    "unknown": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "fp": 1,
+      "fn": 0
+    }
+  },
+  "macro": {
+    "precision": 0.9375,
+    "recall": 0.875,
+    "f1": 0.8809523809523809
+  },
+  "mismatches": [
+    "solo.lotus.example"
+  ],
+  "shadow_mismatches": [],
+  "evidence_links": 19,
+  "expected_links": 19,
+  "completeness": 1.0,
+  "duplicates": 2,
+  "replay_new_assets": 0,
+  "replay_new_evidence": 0,
+  "milliseconds": 140.47
+}

@@ -20,7 +20,9 @@ services:
       POSTGRES_PORT: 5432
     depends_on:
       db: {condition: service_healthy}
-    volumes: ["./datasets/synthetic:/datasets/synthetic:ro"]
+    volumes:
+      - ./datasets/synthetic:/datasets/synthetic:ro
+      - ./datasets/reference:/datasets/reference:ro
     ports: ["127.0.0.1:8000:8000"]
   web:
     build: ./frontend

@@ -72,3 +72,16 @@ class Finding(Base):
     scan_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("scan_run.id"), index=True)
     summary: Mapped[str] = mapped_column(String(500))
     verified: Mapped[bool] = mapped_column(default=False)
+
+
+class DiscoveryRun(Base):
+    __tablename__ = "discovery_run"
+    __table_args__ = (CheckConstraint("status IN ('running','completed','partial','failed')"),)
+    status: Mapped[str]
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    processed: Mapped[int] = mapped_column(default=0)
+    new_assets: Mapped[int] = mapped_column(default=0)
+    new_evidence: Mapped[int] = mapped_column(default=0)
+    duplicates: Mapped[int] = mapped_column(default=0)
+    errors: Mapped[list] = mapped_column(JSONB, default=list)
+    evidence_ids: Mapped[list] = mapped_column(JSONB, default=list)

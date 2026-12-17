@@ -12,8 +12,11 @@ from sqlalchemy.orm import Session, joinedload
 from db import config, session
 from models import Asset, AuthorisedScope, Evidence, Organisation
 from seed import fixtures, ingest
+from discovery import router, decisions
+from attribution import Decision, Classification
 
-app = FastAPI(title="SurfaceTrace", version="0.1.0")
+app = FastAPI(title="SurfaceTrace", version="0.2.0")
+app.include_router(router)
 app.add_middleware(CORSMiddleware, allow_origins=[
     str(origin) for origin in config.frontend_origins if origin != "*"
 ], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -36,6 +39,7 @@ def database(db: Session = Depends(session)) -> dict[str, str]:
 
 
 class AssetView(BaseModel):
+    attribution: Decision | None = None
     id: UUID
     hostname: str
     owner_id: UUID | None
@@ -48,15 +52,23 @@ class AssetView(BaseModel):
 
 
 @app.get("/assets")
-def inventory(db: Session = Depends(session)) -> list[AssetView]:
+def inventory(attribution: Classification | None = None, tracked: bool | None = None,
+              discovered: bool | None = None, shadow: bool | None = None,
+              db: Session = Depends(session)) -> list[AssetView]:
+    results = decisions(db)
     rows = db.scalars(select(Asset).options(joinedload(Asset.owner)).order_by(Asset.hostname))
     return [AssetView(id=a.id, hostname=a.hostname, owner_id=a.owner_id,
                       owner=a.owner.name if a.owner else None,
                       environment=a.environment if a.environment in
                       {"production", "development", "uat", "staging", "test"} else "unknown",
-                      ownership=ownership(a),
+                      attribution=results.get(a.id),
+                      ownership=results[a.id].classification if a.id in results else ownership(a),
                       lifecycle="legacy" if a.environment == "legacy" else "unknown",
-                      tracked=a.tracked, synthetic=a.synthetic) for a in rows]
+                      tracked=a.tracked, synthetic=a.synthetic) for a in rows
+            if (tracked is None or tracked == a.tracked)
+            and (discovered is None or discovered == (a.id in results))
+            and (shadow is None or shadow == bool(a.id in results and results[a.id].shadow))
+            and (attribution is None or (a.id in results and results[a.id].classification == attribution))]
 
 
 def ownership(asset):

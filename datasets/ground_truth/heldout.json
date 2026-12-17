@@ -1,0 +1,9 @@
+{
+ "old.lotus.example": ["owned", 5, true],
+ "203.0.113.9": ["unknown", 4, false],
+ "lookalike.lotus.example": ["unrelated", 3, false],
+ "pay.cedar.example": ["third-party", 3, false],
+ "blank.lotus.example": ["unknown", 1, false],
+ "mixed.lotus.example": ["unknown", 2, false],
+ "solo.lotus.example": ["owned", 1, false]
+}
