@@ -13,12 +13,14 @@ from db import config, session
 from models import Asset, AuthorisedScope, Evidence, Organisation
 from seed import fixtures, ingest
 from discovery import router, decisions
-from attribution import Decision, Classification
+from attribution import Decision, Classification, ownership
 import catalog_api
 import intelligence
+import assistance
 
 app = FastAPI(title="SurfaceTrace", version="0.4.0")
 app.include_router(intelligence.router)
+app.include_router(assistance.router)
 app.include_router(catalog_api.router)
 app.include_router(router)
 app.add_middleware(CORSMiddleware, allow_origins=[
@@ -76,13 +78,6 @@ def inventory(attribution: Classification | None = None, tracked: bool | None = 
             and (discovered is None or discovered == (a.id in results))
             and (shadow is None or shadow == bool(a.id in results and results[a.id].shadow))
             and (attribution is None or (a.id in results and results[a.id].classification == attribution))]
-
-
-def ownership(asset):
-    if not asset.owner or not asset.synthetic or not asset.owner.synthetic:
-        return "unknown"
-    return {"Synthetic Violet Bank": "owned", "Synthetic Vendor": "third-party"}.get(
-        asset.owner.name, "unknown")
 
 
 class ImportRequest(BaseModel):

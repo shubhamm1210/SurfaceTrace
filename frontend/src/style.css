@@ -802,3 +802,33 @@ pre {
     padding: 0 5px;
   }
 }
+.localReview {
+  overflow-wrap: anywhere;
+}
+.drawer .localReview {
+  background: #f7f6ff;
+  padding: 16px;
+  border-left: 3px solid #6644c6;
+  border-radius: 6px;
+  margin: 16px 0;
+}
+.localReview form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.localReview input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cbd3e1;
+  padding: 9px;
+  border-radius: 5px;
+}
+.localReview article {
+  padding: 14px 0;
+  border-top: 1px solid #dfe4ec;
+  margin-top: 14px;
+}
+.localReview small {
+  color: #586982;
+}

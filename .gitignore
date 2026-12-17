@@ -25,6 +25,10 @@ pgdata/
 *.dump
 *.sql.gz
 .local/
+*.gguf
+*.safetensors
+*.onnx
+*.npy
 
 *.sql
 *.backup

@@ -1,4 +1,5 @@
 import React from "react";
+import { Assistance } from "./Assistance";
 import { Modal, State } from "./Common";
 import { utc, dataKind } from "../utils/data";
 import { useResource } from "../hooks/useResource";
@@ -89,6 +90,7 @@ export function Details({ row: r, close, asset }) {
               "Asset ID": r.id,
             }}
           />
+          <Assistance key={r.id} kind="ownership" id={r.id} />
           {r.attribution && (
             <>
               <h2>Attribution rationale</h2>
@@ -109,6 +111,7 @@ export function Details({ row: r, close, asset }) {
             </>
           )}
           <Environment decision={r.environment_result} />
+          <Assistance key={"env" + r.id} kind="environment" id={r.id} />
           <h2>Associated evidence</h2>
           <Associated id={r.id} />
         </>

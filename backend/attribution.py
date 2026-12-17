@@ -43,3 +43,9 @@ def decide(records, tracked):
                     sources=sorted({r.source for r in records}),
                     first_seen=min(times), last_seen=max(times),
                     shadow=classification == "owned" and not tracked)
+
+def ownership(asset):
+    if not asset.owner or not asset.synthetic or not asset.owner.synthetic:
+        return "unknown"
+    return {"Synthetic Violet Bank": "owned", "Synthetic Vendor": "third-party"}.get(
+        asset.owner.name, "unknown")

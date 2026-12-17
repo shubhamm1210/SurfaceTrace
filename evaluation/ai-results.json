@@ -1,0 +1,967 @@
+{
+  "versions": {
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "all-minilm:22m": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+  },
+  "cache_trials": [
+    {
+      "latency_ms": 2490.4,
+      "cached": false,
+      "input_tokens": 173,
+      "output_tokens": 30
+    },
+    {
+      "latency_ms": 0.03,
+      "cached": true,
+      "input_tokens": 173,
+      "output_tokens": 30
+    }
+  ],
+  "embedding_cache": {
+    "hits": 9,
+    "misses": 3,
+    "maxsize": 256,
+    "currsize": 3
+  },
+  "methods": {
+    "engine": {
+      "confusion": {
+        "owned": {
+          "owned": 2,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "third-party": {
+          "owned": 0,
+          "third-party": 1,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "unrelated": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 1,
+          "unknown": 0
+        },
+        "unknown": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 6
+        }
+      },
+      "per_class": {
+        "owned": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "third-party": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unrelated": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "incorrect": [],
+      "coverage": 0.4,
+      "abstention": 0.6,
+      "citation_exact": 1.0,
+      "unsupported_rate": 0.0,
+      "definitive_count": 4,
+      "invocation_rate": 0.0,
+      "median_ms": 0.3375,
+      "invoked_median_ms": null,
+      "max_sampled_rss_mib": 2319.9,
+      "rows": {
+        "p1": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "13",
+            "14"
+          ],
+          "expected_sources": [
+            "13",
+            "14"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.518,
+          "rss_mib": 2319.9
+        },
+        "p2": {
+          "prediction": "third-party",
+          "proposed": null,
+          "citations": [
+            "17",
+            "18"
+          ],
+          "expected_sources": [
+            "17",
+            "18"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.226,
+          "rss_mib": 2319.9
+        },
+        "p3": {
+          "prediction": "unrelated",
+          "proposed": null,
+          "citations": [
+            "21",
+            "22"
+          ],
+          "expected_sources": [
+            "21",
+            "22"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.205,
+          "rss_mib": 2319.9
+        },
+        "p4": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.337,
+          "rss_mib": 2319.9
+        },
+        "p5": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "15"
+          ],
+          "expected_sources": [
+            "15"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.257,
+          "rss_mib": 2319.9
+        },
+        "p6": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "18"
+          ],
+          "expected_sources": [
+            "18"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.57,
+          "rss_mib": 2319.9
+        },
+        "p7": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "11"
+          ],
+          "expected_sources": [
+            "11"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.529,
+          "rss_mib": 2319.9
+        },
+        "p8": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "15",
+            "16"
+          ],
+          "expected_sources": [
+            "15",
+            "16"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.988,
+          "rss_mib": 2319.9
+        },
+        "p9": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.316,
+          "rss_mib": 2319.9
+        },
+        "p10": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "22"
+          ],
+          "expected_sources": [
+            "22"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.338,
+          "rss_mib": 2319.9
+        }
+      }
+    },
+    "alone": {
+      "confusion": {
+        "owned": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 2
+        },
+        "third-party": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 1
+        },
+        "unrelated": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 1
+        },
+        "unknown": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 6
+        }
+      },
+      "per_class": {
+        "owned": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp": 0,
+          "fn": 2
+        },
+        "third-party": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp": 0,
+          "fn": 1
+        },
+        "unrelated": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp": 0,
+          "fn": 1
+        },
+        "unknown": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "fp": 4,
+          "fn": 0
+        }
+      },
+      "macro_f1": 0.1875,
+      "incorrect": [
+        "p1",
+        "p2",
+        "p3",
+        "p8"
+      ],
+      "coverage": 0.0,
+      "abstention": 1.0,
+      "citation_exact": 0.8,
+      "unsupported_rate": null,
+      "definitive_count": 0,
+      "invocation_rate": 1.0,
+      "median_ms": 4481.2654999999995,
+      "invoked_median_ms": 4481.2654999999995,
+      "max_sampled_rss_mib": 2337.5,
+      "rows": {
+        "p1": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "13",
+            "14"
+          ],
+          "expected_sources": [
+            "13",
+            "14"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 5061.867,
+          "rss_mib": 2318.7
+        },
+        "p2": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "17",
+            "18"
+          ],
+          "expected_sources": [
+            "17",
+            "18"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 8477.924,
+          "rss_mib": 2335.3
+        },
+        "p3": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "21",
+            "22"
+          ],
+          "expected_sources": [
+            "21",
+            "22"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 24,
+          "ms": 4202.431,
+          "rss_mib": 2337.2
+        },
+        "p4": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 4772.735,
+          "rss_mib": 2337.5
+        },
+        "p5": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "15"
+          ],
+          "expected_sources": [
+            "15"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 30,
+          "ms": 2942.443,
+          "rss_mib": 2329.7
+        },
+        "p6": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "10",
+            "18"
+          ],
+          "expected_sources": [
+            "18"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 3819.809,
+          "rss_mib": 2333.0
+        },
+        "p7": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "11"
+          ],
+          "expected_sources": [
+            "11"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 30,
+          "ms": 2919.35,
+          "rss_mib": 2332.6
+        },
+        "p8": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "15",
+            "16"
+          ],
+          "expected_sources": [
+            "15",
+            "16"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 4269.048,
+          "rss_mib": 2330.6
+        },
+        "p9": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 5618.349,
+          "rss_mib": 2333.0
+        },
+        "p10": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "6",
+            "22"
+          ],
+          "expected_sources": [
+            "22"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 4693.483,
+          "rss_mib": 2334.0
+        }
+      }
+    },
+    "hybrid_plain": {
+      "confusion": {
+        "owned": {
+          "owned": 2,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "third-party": {
+          "owned": 0,
+          "third-party": 1,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "unrelated": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 1,
+          "unknown": 0
+        },
+        "unknown": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 6
+        }
+      },
+      "per_class": {
+        "owned": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "third-party": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unrelated": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "incorrect": [],
+      "coverage": 0.4,
+      "abstention": 0.6,
+      "citation_exact": 1.0,
+      "unsupported_rate": 0.0,
+      "definitive_count": 4,
+      "invocation_rate": 0.6,
+      "median_ms": 2464.303,
+      "invoked_median_ms": 3146.8745,
+      "max_sampled_rss_mib": 2343.3,
+      "rows": {
+        "p1": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "13",
+            "14"
+          ],
+          "expected_sources": [
+            "13",
+            "14"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.279,
+          "rss_mib": 2334.0
+        },
+        "p2": {
+          "prediction": "third-party",
+          "proposed": null,
+          "citations": [
+            "17",
+            "18"
+          ],
+          "expected_sources": [
+            "17",
+            "18"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.183,
+          "rss_mib": 2334.0
+        },
+        "p3": {
+          "prediction": "unrelated",
+          "proposed": null,
+          "citations": [
+            "21",
+            "22"
+          ],
+          "expected_sources": [
+            "21",
+            "22"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.154,
+          "rss_mib": 2334.0
+        },
+        "p4": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 2679.405,
+          "rss_mib": 2331.9
+        },
+        "p5": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "15"
+          ],
+          "expected_sources": [
+            "15"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 33,
+          "ms": 5959.883,
+          "rss_mib": 2333.1
+        },
+        "p6": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "18"
+          ],
+          "expected_sources": [
+            "18"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 34,
+          "ms": 5597.39,
+          "rss_mib": 2343.3
+        },
+        "p7": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "11"
+          ],
+          "expected_sources": [
+            "11"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 21,
+          "ms": 2482.63,
+          "rss_mib": 2343.1
+        },
+        "p8": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "15",
+            "16"
+          ],
+          "expected_sources": [
+            "15",
+            "16"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.343,
+          "rss_mib": 2343.1
+        },
+        "p9": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 30,
+          "ms": 2445.976,
+          "rss_mib": 2332.6
+        },
+        "p10": {
+          "prediction": "unknown",
+          "proposed": "unknown",
+          "citations": [
+            "22"
+          ],
+          "expected_sources": [
+            "22"
+          ],
+          "invoked": true,
+          "guide": null,
+          "tokens": 37,
+          "ms": 3614.344,
+          "rss_mib": 2339.1
+        }
+      }
+    },
+    "hybrid_semantic": {
+      "confusion": {
+        "owned": {
+          "owned": 2,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "third-party": {
+          "owned": 0,
+          "third-party": 1,
+          "unrelated": 0,
+          "unknown": 0
+        },
+        "unrelated": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 1,
+          "unknown": 0
+        },
+        "unknown": {
+          "owned": 0,
+          "third-party": 0,
+          "unrelated": 0,
+          "unknown": 6
+        }
+      },
+      "per_class": {
+        "owned": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "third-party": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unrelated": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "incorrect": [],
+      "coverage": 0.4,
+      "abstention": 0.6,
+      "citation_exact": 1.0,
+      "unsupported_rate": 0.0,
+      "definitive_count": 4,
+      "invocation_rate": 0.6,
+      "median_ms": 3186.408,
+      "invoked_median_ms": 3442.8914999999997,
+      "max_sampled_rss_mib": 2344.2,
+      "rows": {
+        "p1": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "13",
+            "14"
+          ],
+          "expected_sources": [
+            "13",
+            "14"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.191,
+          "rss_mib": 2339.1
+        },
+        "p2": {
+          "prediction": "third-party",
+          "proposed": null,
+          "citations": [
+            "17",
+            "18"
+          ],
+          "expected_sources": [
+            "17",
+            "18"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.199,
+          "rss_mib": 2339.1
+        },
+        "p3": {
+          "prediction": "unrelated",
+          "proposed": null,
+          "citations": [
+            "21",
+            "22"
+          ],
+          "expected_sources": [
+            "21",
+            "22"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.277,
+          "rss_mib": 2339.1
+        },
+        "p4": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 3542.288,
+          "rss_mib": 2338.8
+        },
+        "p5": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "15"
+          ],
+          "expected_sources": [
+            "15"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 3528.861,
+          "rss_mib": 2340.3
+        },
+        "p6": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "18"
+          ],
+          "expected_sources": [
+            "18"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 5037.129,
+          "rss_mib": 2344.1
+        },
+        "p7": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "11"
+          ],
+          "expected_sources": [
+            "11"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 3125.537,
+          "rss_mib": 2344.2
+        },
+        "p8": {
+          "prediction": "owned",
+          "proposed": null,
+          "citations": [
+            "15",
+            "16"
+          ],
+          "expected_sources": [
+            "15",
+            "16"
+          ],
+          "invoked": false,
+          "guide": null,
+          "tokens": null,
+          "ms": 0.356,
+          "rss_mib": 2344.2
+        },
+        "p9": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "19",
+            "20"
+          ],
+          "expected_sources": [
+            "19",
+            "20"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 3356.922,
+          "rss_mib": 2333.0
+        },
+        "p10": {
+          "prediction": "unknown",
+          "proposed": null,
+          "citations": [
+            "22"
+          ],
+          "expected_sources": [
+            "22"
+          ],
+          "invoked": true,
+          "guide": "guide-ownership",
+          "tokens": null,
+          "ms": 3247.279,
+          "rss_mib": 2342.9
+        }
+      }
+    }
+  }
+}

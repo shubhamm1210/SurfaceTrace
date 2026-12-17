@@ -20,10 +20,14 @@ test("pinned multi-format inventory and public advisory evidence", async ({
   await p.goto("/vulnerabilities");
   await button("Compare inventory").click();
   await expect(p.getByText("Inventory comparison complete")).toBeVisible();
-  await expect(p.locator("summary")).toContainText("20 advisories");
+  await expect(
+    p.locator("details.sourceStatus:not(.localReview) > summary"),
+  ).toContainText("20 advisories");
   await expect(p.locator("tbody tr")).toHaveCount(10);
   await p.reload();
-  await expect(p.locator("summary")).toContainText("20 advisories");
+  await expect(
+    p.locator("details.sourceStatus:not(.localReview) > summary"),
+  ).toContainText("20 advisories");
   await capture("package-reviews");
   await p.getByLabel("Technology", { exact: true }).selectOption("pillow");
   await expect(p.locator("tbody tr")).toHaveCount(4);
@@ -44,14 +48,18 @@ test("pinned multi-format inventory and public advisory evidence", async ({
   await button("Close").click();
   await p.goto("/technologies");
   await expect(p.locator("tbody tr")).toHaveCount(9);
-  await expect(p.locator("summary")).toContainText("20 advisories");
+  await expect(
+    p.locator("details.sourceStatus:not(.localReview) > summary"),
+  ).toContainText("20 advisories");
   await capture("components");
   await p.getByLabel("Ecosystem", { exact: true }).selectOption("npm");
   await expect(p.locator("tbody tr")).toHaveCount(3);
   await p.setViewportSize({ width: 390, height: 844 });
   for (const path of ["technologies", "vulnerabilities"]) {
     await p.goto("/" + path);
-    await expect(p.locator("summary")).toContainText("20 advisories");
+    await expect(
+      p.locator("details.sourceStatus:not(.localReview) > summary"),
+    ).toContainText("20 advisories");
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);

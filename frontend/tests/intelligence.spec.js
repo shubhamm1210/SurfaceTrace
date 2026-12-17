@@ -22,9 +22,9 @@ test("cached advisory and synthetic declaration review", async ({
   await p.reload();
   await expect(p.locator("tbody tr")).toHaveCount(6);
   await capture("vulnerabilities");
-  await p.locator("summary").click();
+  await p.locator("details.sourceStatus:not(.localReview) > summary").click();
   await expect(p.getByText("CISA KEV", { exact: true })).toBeVisible();
-  await p.locator("summary").click();
+  await p.locator("details.sourceStatus:not(.localReview) > summary").click();
   await p.getByLabel("Applicability", { exact: true }).selectOption("Affected");
   await expect(p.locator("tbody tr")).toHaveCount(1);
   await click("uat.violet.example");

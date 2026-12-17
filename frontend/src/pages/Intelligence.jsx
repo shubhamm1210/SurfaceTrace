@@ -12,6 +12,7 @@ import { useResource } from "../hooks/useResource";
 import { startReview, compareInventory } from "../services/api";
 import { utc, label } from "../utils/data";
 import { Fields } from "../components/Details";
+import { Assistance, EvidenceSearch } from "../components/Assistance";
 import { Modal, State } from "../components/Common";
 import { Table } from "../components/Table";
 
@@ -151,6 +152,11 @@ function Inspector({ row: r, software, close }) {
       title={software ? "Technology details" : "Applicability review"}
     >
       <h2>{r.host}</h2>
+      <Assistance
+        key={r.id}
+        kind={software ? "technology" : "advisory"}
+        id={r.id}
+      />
       <p>Fictional asset · Local exercise</p>
       {!software && (
         <>
@@ -364,6 +370,7 @@ export default function Intelligence({ software, version, refresh }) {
         </button>
       </section>
       {message && <p role="status">{message}</p>}
+      <EvidenceSearch />
       <SourceStatus
         key={String(expanded)}
         version={version}

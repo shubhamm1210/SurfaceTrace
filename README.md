@@ -1,8 +1,12 @@
-# SurfaceTrace · Phase 3B teaching console
+# SurfaceTrace · Phase 4 local evidence review
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
-A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. There is no network discovery, active assessment, AI or paid service.
+A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Local AI assistance
+
+Follow [Windows setup and evaluation](docs/local-ai.md) to start Ollama. With Compose running and fixtures loaded, open an asset, website, technology or advisory and choose **Explain** for the relevant decision. Use **Search local evidence** on Technologies or Vulnerabilities for semantic retrieval. Engine decisions remain available without Ollama. See the [separate Phase 4 results](evaluation/ai-results.json).
 
 ## Offline inventory comparison
 

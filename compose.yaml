@@ -17,6 +17,11 @@ services:
     env_file: .env
     environment:
       POSTGRES_HOST: db
+      AI_DOCKER: "1"
+      AI_MODEL: ${AI_MODEL:-qwen2.5:3b-instruct-q4_K_M}
+      AI_TIMEOUT: ${AI_TIMEOUT:-90}
+      AI_CONTEXT: ${AI_CONTEXT:-2048}
+      AI_CONCURRENCY: ${AI_CONCURRENCY:-1}
       POSTGRES_PORT: 5432
     depends_on:
       db: {condition: service_healthy}

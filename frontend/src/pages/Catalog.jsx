@@ -14,6 +14,7 @@ import { processInventory } from "../services/api";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
 import { Environment, Fields, Original } from "../components/Details";
+import { Assistance } from "../components/Assistance";
 import { label, utc } from "../utils/data";
 
 const column = (accessorKey, header, cell) => ({
@@ -116,6 +117,7 @@ function Inspector({ row: r, sites, close }) {
       close={close}
     >
       <h2>{r.name}</h2>
+      <Assistance key={r.asset_id} kind="environment" id={r.asset_id} />
       <Fields
         items={{
           Asset: r.hostname,
