@@ -1,4 +1,14 @@
 const base = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+export async function threatPost(path, body) {
+  const res = await fetch(base + "/threats/" + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(420000),
+  });
+  if (!res.ok) throw Error();
+  return res.json();
+}
 async function startRun(path, fixture) {
   const res = await fetch(base + path, {
     method: "POST",

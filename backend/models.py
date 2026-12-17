@@ -140,6 +140,14 @@ class AdvisorySnapshot(Base):
     sources: Mapped[dict] = mapped_column(JSONB)
 
 
+class IntelligenceAlert(Base):
+    __tablename__ = "intelligence_alert"
+    fingerprint: Mapped[str] = mapped_column(String(64),unique=True)
+    snapshot_id: Mapped[UUID] = mapped_column(ForeignKey("advisory_snapshot.id"))
+    event: Mapped[dict] = mapped_column(JSONB)
+    status: Mapped[str] = mapped_column(String(24))
+
+
 class Advisory(Base):
     __tablename__ = "advisory"
     identifier: Mapped[str] = mapped_column(String(32), unique=True)

@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "expected": [
+    [
+      "CVE-2016-10745",
+      "CVSS",
+      true
+    ],
+    [
+      "CVE-2019-10906",
+      "Affected versions",
+      true
+    ],
+    [
+      "CVE-2014-1932",
+      "Withdrawal",
+      true
+    ],
+    [
+      "CVE-2018-16487",
+      "Remediation",
+      true
+    ],
+    [
+      "CVE-2019-10742",
+      "Status correction",
+      false
+    ],
+    [
+      "CVE-2020-28168",
+      "EPSS",
+      true
+    ],
+    [
+      "CVE-2021-3749",
+      "KEV",
+      true
+    ],
+    [
+      "CVE-2024-35195",
+      "Added to catalogue",
+      true
+    ]
+  ]
+}

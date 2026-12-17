@@ -1,0 +1,1157 @@
+{
+  "series": "public-v1",
+  "origin": "Manual sync",
+  "created": "2026-12-17T11:40:42.275779+00:00",
+  "records": [
+    {
+      "id": "CVE-2014-1829",
+      "alias": "GHSA-cfj3-7x9c-4p3h",
+      "purl": "pkg:pypi/requests",
+      "modified": "2024-10-26T22:51:23.384075Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.0"
+            }
+          ]
+        }
+      ],
+      "source": "osv:requests",
+      "nvd": {
+        "id": "CVE-2014-1829",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:05:37.393"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02218,
+        "percentile": 0.83548,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:requests",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-1830",
+      "alias": "GHSA-652x-xj99-gmcc",
+      "purl": "pkg:pypi/requests",
+      "modified": "2024-10-21T22:22:54.104555Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.0"
+            }
+          ]
+        }
+      ],
+      "source": "osv:requests",
+      "nvd": {
+        "id": "CVE-2014-1830",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:05:37.510"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02036,
+        "percentile": 0.82064,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:requests",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2015-2296",
+      "alias": "GHSA-pg2w-x9wp-vw92",
+      "purl": "pkg:pypi/requests",
+      "modified": "2024-12-01T05:57:02.796059Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.1.0"
+            },
+            {
+              "fixed": "2.6.0"
+            }
+          ]
+        }
+      ],
+      "source": "osv:requests",
+      "nvd": {
+        "id": "CVE-2015-2296",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:23:53.003"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.03182,
+        "percentile": 0.88691,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:requests",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2018-18074",
+      "alias": "GHSA-x84v-xcm2-53pg",
+      "purl": "pkg:pypi/requests",
+      "modified": "2024-10-21T21:42:55.896669Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.20.0"
+            }
+          ]
+        }
+      ],
+      "source": "osv:requests",
+      "nvd": {
+        "id": "CVE-2018-18074",
+        "status": "Modified",
+        "cvss": {
+          "score": 7.5,
+          "severity": "HIGH",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T01:46:44.620"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.06925,
+        "percentile": 0.94366,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:requests",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-0012",
+      "alias": "GHSA-fqh9-2qgg-h84h",
+      "purl": "pkg:pypi/jinja2",
+      "modified": "2024-09-23T20:03:14.751414Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.7.2"
+            }
+          ]
+        }
+      ],
+      "source": "osv:jinja2",
+      "nvd": {
+        "id": "CVE-2014-0012",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:02:05.190"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.00434,
+        "percentile": 0.3935,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:jinja2",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-1402",
+      "alias": "GHSA-8r7q-cvjq-x353",
+      "purl": "pkg:pypi/jinja2",
+      "modified": "2024-09-24T18:48:44.375484Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.7.2"
+            }
+          ]
+        }
+      ],
+      "source": "osv:jinja2",
+      "nvd": {
+        "id": "CVE-2014-1402",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:04:51.283"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.00373,
+        "percentile": 0.33048,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:jinja2",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2016-10745",
+      "alias": "GHSA-hj2j-77xm-mc5v",
+      "purl": "pkg:pypi/jinja2",
+      "modified": "2024-09-24T21:04:16.963502Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.8.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:jinja2",
+      "nvd": {
+        "id": "CVE-2016-10745",
+        "status": "Modified",
+        "cvss": {
+          "score": 8.6,
+          "severity": "HIGH",
+          "version": "3.0",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T00:40:16.883"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.03618,
+        "percentile": 0.90051,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:jinja2",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2019-10906",
+      "alias": "GHSA-462w-v97r-4m45",
+      "purl": "pkg:pypi/jinja2",
+      "modified": "2024-09-24T21:03:59.802687Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.10.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:jinja2",
+      "nvd": {
+        "id": "CVE-2019-10906",
+        "status": "Modified",
+        "cvss": {
+          "score": 8.6,
+          "severity": "HIGH",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T02:11:52.250"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.03633,
+        "percentile": 0.90082,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:jinja2",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-1932",
+      "alias": "GHSA-x895-2wrm-hvp7",
+      "purl": "pkg:pypi/pillow",
+      "modified": "2024-10-09T20:24:22.774135Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:pillow",
+      "nvd": {
+        "id": "CVE-2014-1932",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:05:46.367"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.00492,
+        "percentile": 0.43844,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:pillow",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-1933",
+      "alias": "GHSA-r854-96gq-rfg3",
+      "purl": "pkg:pypi/pillow",
+      "modified": "2025-04-13T23:36:22.968033Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.3.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:pillow",
+      "nvd": {
+        "id": "CVE-2014-1933",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:05:46.487"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.00451,
+        "percentile": 0.40859,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:pillow",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-3007",
+      "alias": "GHSA-8m9x-pxwq-j236",
+      "purl": "pkg:pypi/pillow",
+      "modified": "2024-10-09T21:11:12.984800Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.5.0"
+            }
+          ]
+        }
+      ],
+      "source": "osv:pillow",
+      "nvd": {
+        "id": "CVE-2014-3007",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:07:27.913"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.10356,
+        "percentile": 0.9592,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:pillow",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2014-3598",
+      "alias": "GHSA-j6f7-g425-4gmx",
+      "purl": "pkg:pypi/pillow",
+      "modified": "2024-11-29T05:39:23.806220Z",
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.5.3"
+            }
+          ]
+        }
+      ],
+      "source": "osv:pillow",
+      "nvd": {
+        "id": "CVE-2014-3598",
+        "status": "Modified",
+        "cvss": null,
+        "has_configuration": true,
+        "modified": "2026-06-17T00:08:35.700"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02032,
+        "percentile": 0.82027,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:pillow",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2018-16487",
+      "alias": "GHSA-4xc9-xhrj-v574",
+      "purl": "pkg:npm/lodash",
+      "modified": "2025-08-12T21:55:35.778975Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.17.11"
+            }
+          ]
+        }
+      ],
+      "source": "osv:lodash",
+      "nvd": {
+        "id": "CVE-2018-16487",
+        "status": "Modified",
+        "cvss": {
+          "score": 5.6,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T01:44:22.880"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.01491,
+        "percentile": 0.75413,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:lodash",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2018-3721",
+      "alias": "GHSA-fvqr-27wr-82fm",
+      "purl": "pkg:npm/lodash",
+      "modified": "2025-08-12T21:55:16.003066Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.17.5"
+            }
+          ]
+        }
+      ],
+      "source": "osv:lodash",
+      "nvd": {
+        "id": "CVE-2018-3721",
+        "status": "Modified",
+        "cvss": {
+          "score": 6.5,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T01:57:43.360"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02332,
+        "percentile": 0.84372,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:lodash",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2019-1010266",
+      "alias": "GHSA-x5rq-j2xg-h7qm",
+      "purl": "pkg:npm/lodash",
+      "modified": "2026-09-10T03:48:25.206281974Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "4.7.0"
+            },
+            {
+              "fixed": "4.17.11"
+            }
+          ]
+        }
+      ],
+      "source": "osv:lodash",
+      "nvd": {
+        "id": "CVE-2019-1010266",
+        "status": "Modified",
+        "cvss": {
+          "score": 6.5,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T02:09:55.727"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02982,
+        "percentile": 0.87946,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:lodash",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2019-10744",
+      "alias": "GHSA-jf85-cpcp-j695",
+      "purl": "pkg:npm/lodash",
+      "modified": "2026-09-10T03:47:55.238868631Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.17.12"
+            }
+          ]
+        }
+      ],
+      "source": "osv:lodash",
+      "nvd": {
+        "id": "CVE-2019-10744",
+        "status": "Modified",
+        "cvss": {
+          "score": 9.1,
+          "severity": "CRITICAL",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T02:11:35.247"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.05006,
+        "percentile": 0.92607,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:lodash",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2019-10742",
+      "alias": "GHSA-42xw-2xvc-qx8m",
+      "purl": "pkg:npm/axios",
+      "modified": "2023-11-08T04:00:54.287876Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.18.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:axios",
+      "nvd": {
+        "id": "CVE-2019-10742",
+        "status": "Modified",
+        "cvss": {
+          "score": 7.5,
+          "severity": "HIGH",
+          "version": "3.0",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T02:11:35.000"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.06145,
+        "percentile": 0.9377,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:axios",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2020-28168",
+      "alias": "GHSA-4w2v-q235-vp99",
+      "purl": "pkg:npm/axios",
+      "modified": "2026-09-10T03:49:13.774730802Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.21.1"
+            }
+          ]
+        }
+      ],
+      "source": "osv:axios",
+      "nvd": {
+        "id": "CVE-2020-28168",
+        "status": "Modified",
+        "cvss": {
+          "score": 5.9,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T03:10:09.753"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.02359,
+        "percentile": 0.84578,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:axios",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2021-3749",
+      "alias": "GHSA-cph5-m8f7-6c5x",
+      "purl": "pkg:npm/axios",
+      "modified": "2026-09-10T03:49:08.788547249Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.21.2"
+            }
+          ]
+        }
+      ],
+      "source": "osv:axios",
+      "nvd": {
+        "id": "CVE-2021-3749",
+        "status": "Modified",
+        "cvss": {
+          "score": 7.5,
+          "severity": "HIGH",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T04:05:41.550"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.08515,
+        "percentile": 0.95264,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:axios",
+        "epss": "epss0",
+        "nvd": "nvd0",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2024-39338",
+      "alias": "GHSA-8hc4-vh64-cxmj",
+      "purl": "pkg:npm/axios",
+      "modified": "2026-09-10T03:50:17.335771859Z",
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.3.2"
+            },
+            {
+              "fixed": "1.7.4"
+            }
+          ]
+        }
+      ],
+      "source": "osv:axios",
+      "nvd": {
+        "id": "CVE-2024-39338",
+        "status": "Analyzed",
+        "cvss": {
+          "score": 7.5,
+          "severity": "HIGH",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "source": "nvd@nist.gov"
+        },
+        "has_configuration": true,
+        "modified": "2026-06-17T07:41:44.793"
+      },
+      "nvd_source": "nvd0",
+      "epss": {
+        "probability": 0.01207,
+        "percentile": 0.69812,
+        "date": "2026-12-16"
+      },
+      "epss_source": "epss0",
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "as_of": {
+        "osv": "osv:axios",
+        "epss": "epss20",
+        "nvd": "nvd20",
+        "kev": "kev"
+      },
+      "withdrawn": null,
+      "fixes": []
+    },
+    {
+      "id": "CVE-2024-35195",
+      "alias": "GHSA-9wx4-h78v-vm56",
+      "purl": "pkg:pypi/requests",
+      "source": "osv:requests",
+      "as_of": {
+        "osv": "osv:requests",
+        "nvd": "nvd0",
+        "epss": "epss0",
+        "kev": "kev"
+      },
+      "modified": "2026-09-10T03:50:13.740879755Z",
+      "withdrawn": null,
+      "fixes": [],
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.32.0"
+            }
+          ]
+        }
+      ],
+      "nvd": {
+        "id": "CVE-2024-35195",
+        "status": "Deferred",
+        "cvss": {
+          "score": 5.6,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+          "source": "security-advisories@github.com"
+        },
+        "has_configuration": false,
+        "modified": "2026-06-17T07:34:31.230"
+      },
+      "epss": {
+        "probability": 0.0034,
+        "percentile": 0.29183,
+        "date": "2026-12-16"
+      },
+      "kev": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      }
+    }
+  ],
+  "sources": {
+    "osv:requests": {
+      "url": "https://api.osv.dev/v1/query",
+      "retrieved": "2026-12-17T11:40:23.521956+00:00",
+      "sha256": "aa07ec49a75d4f16124dd8479b1e90d4132b236bb0c607fc4efe0ae79337755d",
+      "size": 49191,
+      "status": "ok"
+    },
+    "osv:jinja2": {
+      "url": "https://api.osv.dev/v1/query",
+      "retrieved": "2026-12-17T11:40:24.103340+00:00",
+      "sha256": "f3bb6ebe3ce65a21daa4f2b26fbf59fee2851f433a6402f4eeef8d1cd2559733",
+      "size": 51712,
+      "status": "ok"
+    },
+    "osv:pillow": {
+      "url": "https://api.osv.dev/v1/query",
+      "retrieved": "2026-12-17T11:40:30.049006+00:00",
+      "sha256": "39f0b3920ec966f3fb391c4b04d3ecfdad9b3b4fca9f1c543a496bd8503a5221",
+      "size": 1124188,
+      "status": "ok"
+    },
+    "osv:lodash": {
+      "url": "https://api.osv.dev/v1/query",
+      "retrieved": "2026-12-17T11:40:30.622798+00:00",
+      "sha256": "5f49cc40ee0382ccb04179951f5b36bed4c1ae878d3d521d3ddb8536d3b267b9",
+      "size": 43381,
+      "status": "ok"
+    },
+    "osv:axios": {
+      "url": "https://api.osv.dev/v1/query",
+      "retrieved": "2026-12-17T11:40:32.447610+00:00",
+      "sha256": "30c08411dcf2a0214ad43f9310e6ba86b9f158c98521941fee1409e2a56df775",
+      "size": 521829,
+      "status": "ok"
+    },
+    "nvd0": {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2014-0012,CVE-2014-1402,CVE-2014-1829,CVE-2014-1830,CVE-2014-1932,CVE-2014-1933,CVE-2014-3007,CVE-2014-3598,CVE-2015-2296,CVE-2016-10745,CVE-2018-16487,CVE-2018-18074,CVE-2018-3721,CVE-2019-1010266,CVE-2019-10742,CVE-2019-10744,CVE-2019-10906,CVE-2020-28168,CVE-2021-3749,CVE-2024-35195",
+      "retrieved": "2026-12-17T11:40:34.322417+00:00",
+      "sha256": "76b0b00b0c789a9888cda4cf0971d7c2dd5d98305f6ee0405a7c97df7e197cfd",
+      "size": 106036,
+      "status": "ok"
+    },
+    "epss0": {
+      "url": "https://api.first.org/data/v1/epss?cve=CVE-2014-0012,CVE-2014-1402,CVE-2014-1829,CVE-2014-1830,CVE-2014-1932,CVE-2014-1933,CVE-2014-3007,CVE-2014-3598,CVE-2015-2296,CVE-2016-10745,CVE-2018-16487,CVE-2018-18074,CVE-2018-3721,CVE-2019-1010266,CVE-2019-10742,CVE-2019-10744,CVE-2019-10906,CVE-2020-28168,CVE-2021-3749,CVE-2024-35195",
+      "retrieved": "2026-12-17T11:40:35.170142+00:00",
+      "sha256": "690cbd602631779287a98d08d76aa682370bef471e34389ee2ab03cfb6c07a55",
+      "size": 1962,
+      "status": "ok"
+    },
+    "nvd20": {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds=CVE-2024-39338",
+      "retrieved": "2026-12-17T11:40:40.596876+00:00",
+      "sha256": "bd7c7e3099a4f118d17484b0b7adb75a87ef1f87187b25b4784929599f3727b5",
+      "size": 2984,
+      "status": "ok"
+    },
+    "epss20": {
+      "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-39338",
+      "retrieved": "2026-12-17T11:40:41.543383+00:00",
+      "sha256": "c1f75c1900ddc832d4e9a8bf2786bf537fefc2c43031cf19694f7c0cb42c7196",
+      "size": 203,
+      "status": "ok"
+    },
+    "kev": {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "retrieved": "2026-12-17T11:40:42.257764+00:00",
+      "sha256": "e0db6314adf0ad784753d9afb371cf848a98ecd849be06aa226b7de25ec86ffa",
+      "size": 1980560,
+      "status": "ok"
+    }
+  }
+}

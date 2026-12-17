@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "records": 21,
+  "unchanged": 13,
+  "changes": {
+    "expected": 8,
+    "predicted": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missed": [],
+    "extra": []
+  },
+  "relevant_alerts": {
+    "expected": 7,
+    "predicted": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "missed": [],
+    "extra": []
+  },
+  "replayed_alerts": 7,
+  "duplicate_rows": 0,
+  "prevention": 1.0,
+  "evidence_complete": 7,
+  "evidence_rate": 1.0,
+  "median_ms": 4.0024,
+  "outage": {
+    "failed_requests": 8,
+    "preserved": true,
+    "false_changes": 0,
+    "recovered_sources": [
+      "epss",
+      "kev",
+      "nvd",
+      "osv"
+    ],
+    "recovered_events": [
+      [
+        "CVE-2024-35195",
+        "Added to catalogue"
+      ]
+    ]
+  }
+}

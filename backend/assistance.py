@@ -15,7 +15,7 @@ import discovery
 import intelligence
 import local_ai as ai
 from db import session
-from models import Asset, Evidence
+from models import Asset, Evidence, IntelligenceAlert
 
 router = APIRouter(prefix="/assistance")
 
@@ -27,7 +27,7 @@ class Query(BaseModel):
 
 class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    kind: Literal["ownership","environment","technology","advisory"]
+    kind: Literal["ownership","environment","technology","advisory","change"]
     id: UUID
     explain: bool = False
 
@@ -67,6 +67,17 @@ def search(body: Query, db: Session = Depends(session)):
 def context(body, db):
     key, kind = body.id, body.kind
     missing, conflicts, extra = [], [], []
+    if kind=="change":
+        alert=db.get(IntelligenceAlert,key)
+        if not alert:
+            raise HTTPException(404,"Unknown alert")
+        event=alert.event
+        docs=[ai.document(event[ref],event["origin"],(event[src] or event["source"])["retrieved"],
+              json.dumps([event["advisory"],event["category"],field,event[field]]))
+              for ref,src,field in (("before","prior_source","previous"),("after","source","current"))]
+        reason=f"{event['origin']} · {event['advisory']} · {event['category']} changed from {json.dumps(event['previous'])[:120]} to {json.dumps(event['current'])[:120]}. Review fictional deployment evidence. Compromise is unverified."
+        return dict(classification="Review required",explanation=reason,
+                    missing=["Deployment verification"],conflicts=[]),docs
     if kind in ("ownership","environment"):
         asset = db.get(Asset,key)
         if not asset or not asset.synthetic:
@@ -131,7 +142,7 @@ def review(body: Review, db: Session = Depends(session)):
         actions = ["confirm"]
         if decision["conflicts"]:
             actions.append("resolve")
-        if body.kind=="advisory":
+        if body.kind in ("advisory","change"):
             actions.append("supplier")
         task = (f"Review {body.kind}. Engine: {json.dumps(decision)}. "
                 "Cite every numbered observation including public metadata. "

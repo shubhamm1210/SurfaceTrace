@@ -118,39 +118,43 @@ def exercise(mode, naive=False):
                 continue
             if tech["purl"] != record["purl"]:
                 continue
-            decision = dict(state="Insufficient evidence",matched=[tech["purl"]],
-                missing=[],conflicts=[],fixed=None,method="Historical OSV package exercise",
-                remediation="Review the linked OSV record and confirm a supported release with the maintainer.",
-                reason="The package matches but the release cannot be verified.")
-            results[key]=decision
-            if tech["verification"]=="Conflicting":
-                decision["conflicts"]=[tech["version"],row["otherVersion"]]
-                continue
-            if tech["gaps"]:
-                decision["missing"]=tech["gaps"]
-                continue
-            if record.get("nvd",{}).get("status","").lower() in ("rejected","withdrawn"):
-                decision["missing"]=["Active advisory"]
-                continue
-            ecosystem = tech["purl"].split("/")[0][4:]
-            try:
-                interval,=record["ranges"]
-                require(interval["type"]=={"pypi":"ECOSYSTEM","npm":"SEMVER"}[ecosystem])
-                start,end=interval["events"]
-                require(set(start)=={"introduced"} and set(end)=={"fixed"})
-                low,high=(release(v,ecosystem) for v in (start["introduced"],end["fixed"]))
-                require(low<high)
-                v=release(tech["version"],ecosystem)
-            except (KeyError,ValueError,TypeError):
-                decision["missing"]=["Supported release and single interval"]
-                continue
-            decision["fixed"]=end["fixed"]
-            decision["matched"].append("OSV release interval · inclusive introduction, exclusive fix")
-            if not in_interval(v,low,high):
-                decision.update(state="Unaffected",reason="Outside the recorded upstream package interval.")
-            elif row.get("deployment")=="unconfirmed":
-                decision.update(state="Potentially affected",missing=["Deployment confirmation"],
-                                reason="The release matches but deployment is unconfirmed.")
-            else:
-                decision.update(state="Affected",reason="The synthetic release falls within the upstream package interval. Runtime applicability is unverified.")
+            results[key]=package_decision(row,tech,record)
     return components, results
+
+
+def package_decision(row,tech,record):
+    decision = dict(state="Insufficient evidence",matched=[tech["purl"]],
+        missing=[],conflicts=[],fixed=None,method="Historical OSV package exercise",
+        remediation="Review the linked OSV record and confirm a supported release with the maintainer.",
+        reason="The package matches but the release cannot be verified.")
+    if tech["verification"]=="Conflicting":
+        decision["conflicts"]=[tech["version"],row["otherVersion"]]
+        return decision
+    if tech["gaps"]:
+        decision["missing"]=tech["gaps"]
+        return decision
+    if record.get("withdrawn") or record.get("nvd",{}).get("status","").lower() in ("rejected","withdrawn"):
+        decision["missing"]=["Active advisory"]
+        return decision
+    ecosystem = tech["purl"].split("/")[0][4:]
+    try:
+        interval,=record["ranges"]
+        require(interval["type"]=={"pypi":"ECOSYSTEM","npm":"SEMVER"}[ecosystem])
+        start,end=interval["events"]
+        require(set(start)=={"introduced"} and set(end)=={"fixed"})
+        low,high=(release(v,ecosystem) for v in (start["introduced"],end["fixed"]))
+        require(low<high)
+        v=release(tech["version"],ecosystem)
+    except (KeyError,ValueError,TypeError):
+        decision["missing"]=["Supported release and single interval"]
+        return decision
+    decision["fixed"]=end["fixed"]
+    decision["matched"].append("OSV release interval · inclusive introduction, exclusive fix")
+    if not in_interval(v,low,high):
+        decision.update(state="Unaffected",reason="Outside the recorded upstream package interval.")
+    elif row.get("deployment")=="unconfirmed":
+        decision.update(state="Potentially affected",missing=["Deployment confirmation"],
+                        reason="The release matches but deployment is unconfirmed.")
+    else:
+        decision.update(state="Affected",reason="The synthetic release falls within the upstream package interval. Runtime applicability is unverified.")
+    return decision

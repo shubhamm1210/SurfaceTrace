@@ -1,8 +1,12 @@
-# SurfaceTrace · Phase 5 third-party and supply chain review
+# SurfaceTrace · Phase 6 advisory change review
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Threat intelligence
+
+Open [Threat Intelligence](http://127.0.0.1:5173/threats). **Load cache** initializes the offline history in a new database. **Sync providers** explicitly retrieves the approved public metadata. **Controlled replay** opens a separate synthetic exercise. Inspect Changes or acknowledge an alert in Alerts. See [method, limits and verification](docs/threats.md).
 
 ## Third-party review
 

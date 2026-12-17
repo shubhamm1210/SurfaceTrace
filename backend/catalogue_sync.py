@@ -24,7 +24,7 @@ def now():
 
 def retrieve(client, source, last, package=None, ids=()):
     require(source in ("osv","nvd","epss","kev"))
-    require(len(ids)<=20 and all(IDENTIFIER.fullmatch(i) for i in ids))
+    require((len(ids)<=20 or source=="kev") and all(IDENTIFIER.fullmatch(i) for i in ids))
     url = {"osv":OSV, "kev":URLS["kev"],
            "nvd":"https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds="+",".join(ids),
            "epss":"https://api.first.org/data/v1/epss?cve="+",".join(ids)}[source]
