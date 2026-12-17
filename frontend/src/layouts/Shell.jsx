@@ -58,6 +58,7 @@ export const groups = [
   ],
 ];
 export const implemented = [
+  "/vendors",
   "/technologies",
   "/vulnerabilities",
   "/websites",

@@ -1,0 +1,43 @@
+{
+  "demo": {
+    "Confirmed": "checkout~web web~pay pay~payment accounts~uat staff~hr insights~api cdn~cloud uat~cloud api~cloud uat~crm web~identity crm~identity payment~external uat~d02 uat~d08 d02~d01 d01~d02 web~d01 hr~d03 api~d04 api~d05 d04~d09 external~d09 d05~d07",
+    "Inferred": "web~cdn cloud~dns hr~identity analytics~external",
+    "Unknown": "api~analytics api~external hr~absent",
+    "duplicates": 2,
+    "impact": {
+      "accounts~d02": [
+        "CVE-2016-10745",
+        "CVE-2019-10906"
+      ],
+      "checkout~d02": [
+        "CVE-2016-10745",
+        "CVE-2019-10906"
+      ],
+      "checkout~d09": [
+        "CVE-2020-28168",
+        "CVE-2021-3749"
+      ],
+      "insights~d09": [
+        "CVE-2020-28168",
+        "CVE-2021-3749"
+      ]
+    }
+  },
+  "held": {
+    "Confirmed": "checkout~payment accounts~crm crm~cloud payment~identity payment~cloud insights~analytics cloud~dns payment~d02 crm~d01 d01~d03 d03~d01 cloud~d04 d04~d09 external~d09 analytics~d05",
+    "Inferred": "crm~identity",
+    "Unknown": "staff~hr analytics~external hr~absent",
+    "duplicates": 2,
+    "impact": {
+      "accounts~d09": ["CVE-2020-28168","CVE-2021-3749"],
+      "checkout~d02": [
+        "CVE-2016-10745",
+        "CVE-2019-10906"
+      ],
+      "checkout~d09": [
+        "CVE-2020-28168",
+        "CVE-2021-3749"
+      ]
+    }
+  }
+}

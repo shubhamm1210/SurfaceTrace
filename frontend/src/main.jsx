@@ -11,6 +11,7 @@ import Inventory from "./pages/Inventory";
 import Discovery from "./pages/Discovery";
 import Catalog from "./pages/Catalog";
 import Intelligence from "./pages/Intelligence";
+import Supply from "./pages/Supply";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -38,6 +39,8 @@ function WithEvidence({ assets, path, version, refresh }) {
   return <Page rows={assets.data} records={records.data} />;
 }
 const descriptions = {
+  "/vendors":
+    "Review fictional service dependencies and their links to public advisories.",
   "/technologies":
     "Declared software and supporting evidence from the fictional workspace.",
   "/vulnerabilities":
@@ -69,7 +72,9 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    {["/technologies", "/vulnerabilities"].includes(path) ? (
+                    {path === "/vendors" ? (
+                      <Supply version={version} refresh={refresh} />
+                    ) : ["/technologies", "/vulnerabilities"].includes(path) ? (
                       <Intelligence
                         key={path}
                         software={path === "/technologies"}

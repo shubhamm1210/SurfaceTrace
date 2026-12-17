@@ -34,6 +34,13 @@ class Dependency(Base):
     provider_id: Mapped[UUID] = mapped_column(ForeignKey("asset.id"), index=True)
 
 
+class SupplyRun(Base):
+    __tablename__ = "supply_run"
+    digest: Mapped[str] = mapped_column(String(64), unique=True)
+    organisation_id: Mapped[UUID] = mapped_column(ForeignKey("organisation.id"))
+    snapshot: Mapped[dict] = mapped_column(JSONB)
+
+
 class AuthorisedScope(Base):
     __tablename__ = "authorised_scope"
     __table_args__ = (UniqueConstraint("organisation_id", "asset_id"),

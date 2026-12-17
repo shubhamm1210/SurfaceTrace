@@ -1,8 +1,12 @@
-# SurfaceTrace · Phase 4 local evidence review
+# SurfaceTrace · Phase 5 third-party and supply chain review
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Third-party review
+
+After seeding the original assets, open [Third-Party Risks](http://127.0.0.1:5173/vendors) and choose **Process supply chain**. Select a provider to inspect declarations or open **Impact** and choose **Highlight path**. In **Graph**, search for a node and select it to inspect its connections. See [scope and measurements](docs/supply.md).
 
 ## Local AI assistance
 

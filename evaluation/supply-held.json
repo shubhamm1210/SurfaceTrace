@@ -1,0 +1,117 @@
+{
+  "synthetic": true,
+  "observed": "2026-08-09T10:30:00Z",
+  "services": {
+    "checkout": "Checkout",
+    "accounts": "Customer accounts",
+    "staff": "People operations",
+    "insights": "Reporting"
+  },
+  "assets": {
+    "web": "www.violet.example",
+    "pay": "payments.vendor.example",
+    "uat": "uat.violet.example",
+    "api": "api-dev.violet.example"
+  },
+  "providers": {
+    "cloud": [
+      "Mallow Compute",
+      "Cloud"
+    ],
+    "cdn": [
+      "Orchid Edge",
+      "CDN"
+    ],
+    "dns": [
+      "Aster Names",
+      "DNS"
+    ],
+    "payment": [
+      "Synthetic Vendor",
+      "Payment"
+    ],
+    "crm": [
+      "Iris Desk",
+      "CRM"
+    ],
+    "hr": [
+      "Fern People",
+      "HR"
+    ],
+    "analytics": [
+      "Clover Metrics",
+      "Analytics"
+    ],
+    "identity": [
+      "Linden ID",
+      "Identity"
+    ],
+    "external": [
+      "Briar Exchange",
+      "External API"
+    ]
+  },
+  "links": [
+    "checkout payment contract",
+    "accounts crm contract",
+    "crm cloud contract",
+    "crm identity observation",
+    "payment identity contract",
+    "payment cloud contract",
+    "staff hr missing",
+    "insights analytics contract",
+    "analytics external contract",
+    "analytics external disputed",
+    "payment cloud contract",
+    "cloud dns contract"
+  ],
+  "bom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "dependencies": [
+      {
+        "ref": "payment",
+        "dependsOn": [
+          "d02",
+          "d02"
+        ]
+      },
+      {
+        "ref": "crm",
+        "dependsOn": [
+          "d01"
+        ]
+      },
+      {
+        "ref": "hr",
+        "dependsOn": [
+          "absent"
+        ]
+      },
+      {
+        "ref": "d01",
+        "dependsOn": [
+          "d03"
+        ]
+      },
+      {
+        "ref": "d03",
+        "dependsOn": [
+          "d01"
+        ]
+      }
+    ]
+  },
+  "packages": {
+    "analytics": ["d05"],
+    "cloud": [
+      "d04"
+    ],
+    "d04": [
+      "d09"
+    ],
+    "external": [
+      "d09"
+    ]
+  }
+}

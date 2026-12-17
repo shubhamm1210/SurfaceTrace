@@ -1,0 +1,131 @@
+{
+  "synthetic": true,
+  "observed": "2026-07-12T09:00:00Z",
+  "services": {
+    "checkout": "Checkout",
+    "accounts": "Customer accounts",
+    "staff": "People operations",
+    "insights": "Reporting"
+  },
+  "assets": {
+    "web": "www.violet.example",
+    "pay": "payments.vendor.example",
+    "uat": "uat.violet.example",
+    "api": "api-dev.violet.example"
+  },
+  "providers": {
+    "cloud": [
+      "Mallow Compute",
+      "Cloud"
+    ],
+    "cdn": [
+      "Orchid Edge",
+      "CDN"
+    ],
+    "dns": [
+      "Aster Names",
+      "DNS"
+    ],
+    "payment": [
+      "Synthetic Vendor",
+      "Payment"
+    ],
+    "crm": [
+      "Iris Desk",
+      "CRM"
+    ],
+    "hr": [
+      "Fern People",
+      "HR"
+    ],
+    "analytics": [
+      "Clover Metrics",
+      "Analytics"
+    ],
+    "identity": [
+      "Linden ID",
+      "Identity"
+    ],
+    "external": [
+      "Briar Exchange",
+      "External API"
+    ]
+  },
+  "links": [
+    "checkout web contract",
+    "web pay inventory",
+    "pay payment contract",
+    "accounts uat inventory",
+    "staff hr contract",
+    "insights api inventory",
+    "web cdn observation",
+    "cdn cloud contract",
+    "uat cloud contract",
+    "api cloud contract",
+    "cloud dns observation",
+    "uat crm contract",
+    "hr identity observation",
+    "web identity contract",
+    "crm identity contract",
+    "api analytics missing",
+    "analytics external observation",
+    "api external contract",
+    "api external disputed",
+    "web identity contract",
+    "payment external contract"
+  ],
+  "bom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "dependencies": [
+      {
+        "ref": "uat",
+        "dependsOn": [
+          "d02",
+          "d08"
+        ]
+      },
+      {
+        "ref": "d02",
+        "dependsOn": [
+          "d01",
+          "d01"
+        ]
+      },
+      {
+        "ref": "d01",
+        "dependsOn": [
+          "d02"
+        ]
+      },
+      {
+        "ref": "web",
+        "dependsOn": [
+          "d01"
+        ]
+      },
+      {
+        "ref": "hr",
+        "dependsOn": [
+          "d03",
+          "absent"
+        ]
+      }
+    ]
+  },
+  "packages": {
+    "api": [
+      "d04",
+      "d05"
+    ],
+    "d04": [
+      "d09"
+    ],
+    "external": [
+      "d09"
+    ],
+    "d05": [
+      "d07"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+.chainStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 18px;
+  color: #586681;
+  font-size: 13px;
+}
+.chainStats strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 4px;
+  color: #20283a;
+}
+.chainBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+.chainBar input {
+  border: 1px solid #d6dae4;
+  border-radius: 5px;
+  padding: 9px;
+  min-width: 0;
+}
+.chainBar button[aria-pressed="true"] {
+  background: #5634b4;
+  color: white;
+  border-color: #5634b4;
+}
+.chainGraph > .chainBar,
+.chainGraph > p {
+  padding: 12px 16px;
+  margin: 0;
+}
+.chainGraph > p {
+  padding-top: 0;
+}
+.chainBar select {
+  max-width: 100%;
+}
+.chainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 30%);
+  border-block: 1px solid var(--line);
+}
+.chainGrid section {
+  padding: 16px;
+  max-height: 430px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.chainGrid h2,
+.chainGrid h3 {
+  margin: 12px 0;
+}
+.chainCanvas {
+  height: 430px;
+  background: #f8f9fd;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+  position: relative;
+}
+.chainBar i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+.chainBar span {
+  font-size: 12px;
+}
+.chainProof {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.chainProof summary {
+  cursor: pointer;
+}
+.chainProof pre,
+.chainGraph pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+button.chainPath {
+  white-space: normal;
+  height: auto;
+  text-align: left;
+  line-height: 1.5;
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+}
+@media (max-width: 780px) {
+  .chainStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chainCanvas {
+    height: 340px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chainBar input {
+    width: 100%;
+  }
+  .chainBar select {
+    width: 100%;
+  }
+  .chainBar.tabs {
+    gap: 5px;
+  }
+}
