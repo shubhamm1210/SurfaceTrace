@@ -1,0 +1,27 @@
+{
+ "environments":{
+   "dev.orbit.example":"production",
+   "accept.orbit.example":"uat",
+   "q.orbit.example":"qa",
+   "dev-box.orbit.example":"development",
+   "test.orbit.example":"testing",
+   "lab.orbit.example":"sandbox",
+   "blank.orbit.example":"unknown",
+   "prod-test.orbit.example":"unknown",
+   "isolated.orbit.example":"sandbox"
+ },
+ "operations":{
+   "Courses|GET /courses":["Bearer","Matched"],
+   "Courses|POST /courses":["API key","Matched"],
+   "Courses|GET /info":["none","Documented only"],
+   "Courses|GET /calendar":["Not documented","Observed only"],
+   "Terms|GET /list":["Basic","Matched"],
+   "Terms|GET /years":["Basic or none","Documented only"],
+   "Events|POST /join":["Not documented","Observed only"],
+   "Rooms|ListRooms":["Not documented","Matched"],
+   "Rooms|ReserveRoom":["Not documented","Documented only"],
+   "Library|Query.books":["Not documented","Documented only"],
+   "Library|Mutation.reserve":["Not documented","Documented only"],
+   "Library|Query.reviews":["Not documented","Observed only"]
+ }
+}

@@ -1,0 +1,8 @@
+{"synthetic":true,"source":"gateway","host":"www.violet.example","name":"Accounts","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/api","protocol":"REST","operation":"GET /accounts","authentication":"Bearer"}
+{"synthetic":true,"source":"gateway","host":"www.violet.example","name":"Accounts","at":"2026-04-12T12:00:00Z","version":"2.0","base":"/api","protocol":"REST","operation":"POST /accounts","authentication":"Bearer"}
+{"synthetic":true,"source":"gateway","host":"www.violet.example","name":"Accounts","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/api","protocol":"REST","operation":"GET /limits","authentication":"API key"}
+{"synthetic":true,"source":"gateway","host":"www.violet.example","name":"Accounts","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/api","protocol":"REST","operation":"GET /limits","authentication":"API key"}
+{"synthetic":true,"source":"gateway","host":"uat.violet.example","name":"Statements","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/v1","protocol":"REST","operation":"GET /list","authentication":"Basic"}
+{"synthetic":true,"source":"gateway","host":"api-dev.violet.example","name":"Transfers","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/soap","protocol":"SOAP","operation":"GetTransfer","authentication":"Basic"}
+{"synthetic":true,"source":"gateway","host":"unknown.violet.example","name":"Directory","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/graphql","protocol":"GraphQL","operation":"Query.branches","authentication":"Bearer"}
+{"synthetic":true,"source":"gateway","host":"unknown.violet.example","name":"Directory","at":"2026-04-12T12:00:00Z","version":"1.0","base":"/graphql","protocol":"GraphQL","operation":"Query.hours"}

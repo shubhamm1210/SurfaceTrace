@@ -1,0 +1,104 @@
+{
+  "input_rows": 24,
+  "rejected": [
+    "services.gateway.jsonl line 8: invalid record or missing synthetic asset"
+  ],
+  "websites": 9,
+  "apis": 5,
+  "operations": 12,
+  "classes": {
+    "development": {
+      "support": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "production": {
+      "support": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "qa": {
+      "support": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sandbox": {
+      "support": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    "testing": {
+      "support": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "uat": {
+      "support": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unknown": {
+      "support": 2,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8
+    }
+  },
+  "environment_macro": {
+    "precision": 0.9523809523809524,
+    "recall": 0.9285714285714286,
+    "f1": 0.9238095238095237
+  },
+  "environment_errors": {
+    "isolated.orbit.example": {
+      "expected": "sandbox",
+      "predicted": "unknown"
+    }
+  },
+  "operation_metrics": {
+    "support": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "undocumented": {
+    "support": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "authentication_accuracy": 1.0,
+  "comparison_errors": [],
+  "missing_operations": [],
+  "extra_operations": [],
+  "evidence_completeness": 1.0,
+  "evidence_rows": 22,
+  "duplicates": 1,
+  "replay_added": 0,
+  "replay_operation_delta": 0,
+  "milliseconds": 204.13
+}

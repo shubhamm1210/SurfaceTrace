@@ -14,8 +14,10 @@ from models import Asset, AuthorisedScope, Evidence, Organisation
 from seed import fixtures, ingest
 from discovery import router, decisions
 from attribution import Decision, Classification
+import catalog_api
 
-app = FastAPI(title="SurfaceTrace", version="0.2.0")
+app = FastAPI(title="SurfaceTrace", version="0.3.0")
+app.include_router(catalog_api.router)
 app.include_router(router)
 app.add_middleware(CORSMiddleware, allow_origins=[
     str(origin) for origin in config.frontend_origins if origin != "*"
@@ -39,6 +41,7 @@ def database(db: Session = Depends(session)) -> dict[str, str]:
 
 
 class AssetView(BaseModel):
+    environment_result: catalog_api.Decision | None = None
     attribution: Decision | None = None
     id: UUID
     hostname: str
@@ -56,11 +59,13 @@ def inventory(attribution: Classification | None = None, tracked: bool | None = 
               discovered: bool | None = None, shadow: bool | None = None,
               db: Session = Depends(session)) -> list[AssetView]:
     results = decisions(db)
+    environments = catalog_api.classifications(db)
     rows = db.scalars(select(Asset).options(joinedload(Asset.owner)).order_by(Asset.hostname))
     return [AssetView(id=a.id, hostname=a.hostname, owner_id=a.owner_id,
                       owner=a.owner.name if a.owner else None,
-                      environment=a.environment if a.environment in
-                      {"production", "development", "uat", "staging", "test"} else "unknown",
+                      environment_result=environments.get(a.id),
+                      environment=environments[a.id]["environment"] if a.id in environments else
+                      a.environment if a.environment in {"production","development","uat","qa","sandbox","testing"} else "unknown",
                       attribution=results.get(a.id),
                       ownership=results[a.id].classification if a.id in results else ownership(a),
                       lifecycle="legacy" if a.environment == "legacy" else "unknown",

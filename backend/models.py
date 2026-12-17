@@ -85,3 +85,43 @@ class DiscoveryRun(Base):
     duplicates: Mapped[int] = mapped_column(default=0)
     errors: Mapped[list] = mapped_column(JSONB, default=list)
     evidence_ids: Mapped[list] = mapped_column(JSONB, default=list)
+
+
+class InventoryRun(Base):
+    __tablename__ = "inventory_run"
+    processed: Mapped[int]
+    added: Mapped[int]
+    duplicates: Mapped[int]
+    errors: Mapped[list] = mapped_column(JSONB)
+    status: Mapped[str]
+
+
+class EnvironmentResult(Base):
+    __tablename__ = "environment_result"
+    asset_id: Mapped[UUID] = mapped_column(ForeignKey("asset.id"), unique=True)
+    decision: Mapped[dict] = mapped_column(JSONB)
+
+
+class Website(Base):
+    __tablename__ = "website"
+    __table_args__ = (UniqueConstraint("asset_id", "name"),)
+    asset_id: Mapped[UUID] = mapped_column(ForeignKey("asset.id"))
+    name: Mapped[str]
+    details: Mapped[dict] = mapped_column(JSONB)
+
+
+class ServiceAPI(Base):
+    __tablename__ = "service_api"
+    __table_args__ = (UniqueConstraint("asset_id", "protocol", "base_path", "name"),)
+    asset_id: Mapped[UUID] = mapped_column(ForeignKey("asset.id"))
+    name: Mapped[str]
+    protocol: Mapped[str]
+    base_path: Mapped[str]
+
+
+class ApiOperation(Base):
+    __tablename__ = "api_operation"
+    __table_args__ = (UniqueConstraint("api_id", "operation"),)
+    api_id: Mapped[UUID] = mapped_column(ForeignKey("service_api.id"))
+    operation: Mapped[str]
+    comparison: Mapped[dict] = mapped_column(JSONB)
