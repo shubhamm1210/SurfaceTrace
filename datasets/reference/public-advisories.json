@@ -1,0 +1,101 @@
+{
+  "sources": {
+    "nvd": {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-35195",
+      "retrieved": "2026-12-17T10:22:02.628683+00:00",
+      "bytes": 4193,
+      "sha256": "e4eaa5c761454dc6b7bcf8c2d0c02eced05b800f0d1ddad67614b2a0149761b0",
+      "data": {
+        "id": "CVE-2024-35195",
+        "status": "Deferred",
+        "cvss": {
+          "score": 5.6,
+          "severity": "MEDIUM",
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+          "source": "security-advisories@github.com"
+        },
+        "has_configuration": false,
+        "modified": "2026-06-17T07:34:31.230"
+      },
+      "checksum": "4496160597e59eb094ef91827e786df940a4e48009583a798cd46cada91a51df"
+    },
+    "osv": {
+      "url": "https://api.osv.dev/v1/vulns/GHSA-9wx4-h78v-vm56",
+      "retrieved": "2026-12-17T10:22:03.450411+00:00",
+      "bytes": 3605,
+      "sha256": "1b7348e7aa6485cf475e5ff19e5c127eea47344a2bae44ffc00e8778de7fdfa4",
+      "data": {
+        "id": "GHSA-9wx4-h78v-vm56",
+        "aliases": [
+          "CVE-2024-35195"
+        ],
+        "withdrawn": null,
+        "purl": "pkg:pypi/requests",
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.32.0"
+              }
+            ]
+          }
+        ],
+        "modified": "2026-09-10T03:50:13.740879755Z",
+        "supplier": "https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56"
+      },
+      "checksum": "309ed21a51764b67064027170eb4095b3a78f2f39f89783e7743fd3ddb9ed654"
+    },
+    "epss": {
+      "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-35195",
+      "retrieved": "2026-12-17T10:22:04.393480+00:00",
+      "bytes": 203,
+      "sha256": "d88f2b51c2764c18a4007a1a9c431cd7c9fbd64c1ff429cadb76eb1a7ce62287",
+      "data": {
+        "probability": 0.0034,
+        "percentile": 0.29183,
+        "date": "2026-12-16"
+      },
+      "checksum": "f1c3a830a85cc0c8b43c6e5a20deb651a045fd1e1a8b6a9594a67466f451484b"
+    },
+    "kev": {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "retrieved": "2026-12-17T10:22:05.047317+00:00",
+      "bytes": 1980560,
+      "sha256": "e0db6314adf0ad784753d9afb371cf848a98ecd849be06aa226b7de25ec86ffa",
+      "data": {
+        "listed": false,
+        "released": "2026-12-16T20:17:57.528000+00:00",
+        "added": null,
+        "catalogue": "2026.12.16"
+      },
+      "checksum": "8ac03d7e22bb9369c4933884ecabd09ccd41b10a7a83f5912ec7c7628cc5e032"
+    },
+    "cpe": {
+      "url": "https://services.nvd.nist.gov/rest/json/cpes/2.0?keywordSearch=python%20requests&resultsPerPage=100",
+      "retrieved": "2026-12-17T10:22:30.103907+00:00",
+      "bytes": 59767,
+      "sha256": "d692942544caa17615796e98840ab092e0715df43bf729c96859af42d3c52c42",
+      "data": {
+        "total": 306,
+        "examples": [
+          {
+            "name": "cpe:2.3:a:python-requests:requests:2.1.0:*:*:*:*:*:*:*",
+            "deprecated": true
+          },
+          {
+            "name": "cpe:2.3:a:python-requests:requests:2.3.0:*:*:*:*:*:*:*",
+            "deprecated": true
+          }
+        ]
+      },
+      "checksum": "bd5b3aa871622a4346a1eba615c9763aaa00ca6e6c63c765cb29ef8b0a24ca65"
+    }
+  },
+  "errors": {},
+  "attempted": "2026-12-17T10:22:30.104898+00:00"
+}

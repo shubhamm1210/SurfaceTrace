@@ -1,0 +1,23 @@
+{"host":"alpha.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"Requests"},"version":"2.29.0","review":"CVE-2024-35195","prerequisite":true}
+{"host":"alpha.study.example","synthetic":true,"source":"manifest","at":"2026-05-10T12:00:00Z","declaration":{"dependency":"requests"},"version":"2.29.0","review":"GHSA-9wx4-h78v-vm56"}
+{"host":"beta.study.example","synthetic":true,"source":"manifest","at":"2026-05-10T12:00:00Z","declaration":{"dependency":"requests"},"version":"2.32.0","review":"CVE-2024-35195","prerequisite":true}
+{"host":"gamma.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.32.4","review":"CVE-2024-35195"}
+{"host":"delta.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.9.0","review":"CVE-2024-35195"}
+{"host":"echo.study.example","synthetic":true,"source":"manifest","at":"2026-05-10T12:00:00Z","declaration":{"dependency":"requests"},"version":null,"review":"GHSA-9wx4-h78v-vm56"}
+{"host":"foxtrot.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"python3-requests"},"version":"2.25.0-1+demo2","review":"CVE-2024-35195","distribution":"Debian demo","supplier_statement":"fixed"}
+{"host":"golf.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.28.1","review":"CVE-2024-35195","prerequisite":false}
+{"host":"india.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.31.0","review":"CVE-2024-35195","prerequisite":true}
+{"host":"india.study.example","synthetic":true,"source":"manifest","at":"2026-05-10T12:00:00Z","declaration":{"dependency":"requests"},"version":"2.32.2","review":"GHSA-9wx4-h78v-vm56"}
+{"host":"juliet.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests-toolbelt"},"version":"1.0.0","review":"CVE-2024-35195"}
+{"host":"kilo.study.example","synthetic":true,"source":"framework","at":"2026-05-10T12:00:00Z","declaration":{"framework":"Generic framework"}}
+{"host":"lima.study.example","synthetic":true,"source":"os","at":"2026-05-10T12:00:00Z","declaration":{"distribution":"Debian"},"version":"11"}
+{"host":"mike.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.31.0","review":"CVE-2024-35195","prerequisite":true,"supplier_statement":"fixed"}
+{"host":"november.study.example","synthetic":true,"source":"manifest","at":"2026-05-10T12:00:00Z","declaration":{"dependency":"requests"},"version":"2.32.0rc1","review":"CVE-2024-35195","prerequisite":true}
+{"host":"oscar.study.example","synthetic":true,"source":"application","at":"2026-05-10T12:00:00Z","declaration":{"application":"Requests"},"version":null,"review":"CVE-2024-35195"}
+{"host":"papa.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.30.0","review":"CVE-2024-35195","prerequisite":true}
+{"host":"quebec.study.example","synthetic":true,"source":"image","at":"2026-05-10T12:00:00Z","declaration":{"runtime":"nodejs"},"version":"20"}
+{"host":"romeo.study.example","synthetic":true,"source":"database","at":"2026-05-10T12:00:00Z","declaration":{"engine":"PostgreSQL"},"version":"15"}
+{"host":"sierra.study.example","synthetic":true,"source":"cloud","at":"2026-05-10T12:00:00Z","declaration":{"service":"demo-cloud"}}
+{"host":"tango.study.example","synthetic":true,"source":"http","at":"2026-05-10T12:00:00Z","declaration":{"server":"nginx"}}
+{"host":"uniform.study.example","synthetic":true,"source":"package","at":"2026-05-10T12:00:00Z","declaration":{"package":"requests"},"version":"2.28.0","review":"CVE-2024-35195","prerequisite":true}
+{"host":"victor.study.example","synthetic":true,"source":"application","at":"2026-05-10T12:00:00Z","declaration":{"application":"WordPress"}}

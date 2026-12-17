@@ -1,0 +1,23 @@
+{
+ "alpha":["requests","2.29.0","Affected"],
+ "beta":["requests","2.32.0","Unaffected"],
+ "gamma":["requests","2.32.4","Unaffected"],
+ "delta":["requests","2.9.0","Potentially affected"],
+ "echo":["requests",null,"Insufficient evidence"],
+ "foxtrot":["python3-requests","2.25.0-1+demo2","Insufficient evidence"],
+ "golf":["requests","2.28.1","Unaffected"],
+ "india":["requests",null,"Insufficient evidence"],
+ "juliet":["requests-toolbelt","1.0.0",null],
+ "kilo":[null,null,null],
+ "lima":["debian","11",null],
+ "mike":["requests","2.31.0","Insufficient evidence"],
+ "november":["requests","2.32.0rc1","Insufficient evidence"],
+ "oscar":["requests",null,"Insufficient evidence"],
+ "papa":["requests","2.30.0","Affected"],
+ "quebec":["nodejs","20",null],
+ "romeo":["postgresql","15",null],
+ "sierra":["demo-cloud",null,null],
+ "tango":["nginx",null,null],
+ "uniform":["requests","2.28.0","Affected"],
+ "victor":["wordpress",null,null]
+}

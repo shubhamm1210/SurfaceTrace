@@ -125,3 +125,46 @@ class ApiOperation(Base):
     api_id: Mapped[UUID] = mapped_column(ForeignKey("service_api.id"))
     operation: Mapped[str]
     comparison: Mapped[dict] = mapped_column(JSONB)
+
+
+class AdvisorySnapshot(Base):
+    __tablename__ = "advisory_snapshot"
+    digest: Mapped[str] = mapped_column(String(64), unique=True)
+    sources: Mapped[dict] = mapped_column(JSONB)
+
+
+class Advisory(Base):
+    __tablename__ = "advisory"
+    identifier: Mapped[str] = mapped_column(String(32), unique=True)
+    aliases: Mapped[list] = mapped_column(JSONB)
+
+
+class Product(Base):
+    __tablename__ = "product"
+    canonical: Mapped[str] = mapped_column(unique=True)
+    identity_data: Mapped[dict] = mapped_column(JSONB)
+
+
+class Technology(Base):
+    __tablename__ = "technology"
+    evidence_id: Mapped[UUID] = mapped_column(ForeignKey("evidence.id"), unique=True)
+    product_id: Mapped[UUID | None] = mapped_column(ForeignKey("product.id"), index=True)
+    metadata_record: Mapped[dict] = mapped_column(JSONB)
+
+
+class Applicability(Base):
+    __tablename__ = "applicability"
+    digest: Mapped[str] = mapped_column(String(64), unique=True)
+    technology_id: Mapped[UUID] = mapped_column(ForeignKey("technology.id"), index=True)
+    advisory_id: Mapped[UUID] = mapped_column(ForeignKey("advisory.id"), index=True)
+    snapshot_id: Mapped[UUID] = mapped_column(ForeignKey("advisory_snapshot.id"))
+    finding_id: Mapped[UUID] = mapped_column(ForeignKey("finding.id"))
+    rationale: Mapped[dict] = mapped_column(JSONB)
+
+
+class IntelligenceRun(Base):
+    __tablename__ = "intelligence_run"
+    snapshot_id: Mapped[UUID] = mapped_column(ForeignKey("advisory_snapshot.id"))
+    technology_ids: Mapped[list] = mapped_column(JSONB)
+    decision_ids: Mapped[list] = mapped_column(JSONB)
+    errors: Mapped[list] = mapped_column(JSONB)

@@ -1,0 +1,165 @@
+{
+  "snapshot": "507ae089bbf955c2e0f78390e3312d2cadaeff39b8f2a95bf61b0762e52fc1b0",
+  "rows": 23,
+  "cases": 21,
+  "candidates": 13,
+  "identification": {
+    "support": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "identity_accuracy": 1.0,
+  "verifiable_versions": 14,
+  "exact_version_accuracy": 1.0,
+  "evidence_completeness": 1.0,
+  "A": {
+    "per_class": {
+      "Affected": {
+        "support": 3,
+        "fp": 10,
+        "fn": 0,
+        "precision": 0.23076923076923078,
+        "recall": 1.0,
+        "f1": 0.375
+      },
+      "Unaffected": {
+        "support": 3,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Potentially affected": {
+        "support": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Insufficient evidence": {
+        "support": 6,
+        "fp": 0,
+        "fn": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "macro_f1": 0.09375,
+    "binary": {
+      "support": 3,
+      "fp": 11,
+      "fn": 0,
+      "precision": 0.21428571428571427,
+      "recall": 1.0,
+      "f1": 0.35294117647058826
+    },
+    "false_positive_rate": 0.6111111111111112,
+    "false_negative_rate": 0.0,
+    "uncertain": 0,
+    "candidate_recall": 1.0,
+    "errors": {
+      "beta": {
+        "expected": "Unaffected",
+        "actual": "Affected"
+      },
+      "gamma": {
+        "expected": "Unaffected",
+        "actual": "Affected"
+      },
+      "delta": {
+        "expected": "Potentially affected",
+        "actual": "Affected"
+      },
+      "echo": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      },
+      "foxtrot": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      },
+      "golf": {
+        "expected": "Unaffected",
+        "actual": "Affected"
+      },
+      "india": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      },
+      "juliet": {
+        "expected": null,
+        "actual": "Affected"
+      },
+      "mike": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      },
+      "november": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      },
+      "oscar": {
+        "expected": "Insufficient evidence",
+        "actual": "Affected"
+      }
+    },
+    "milliseconds": 0.106
+  },
+  "B": {
+    "per_class": {
+      "Affected": {
+        "support": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Unaffected": {
+        "support": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Potentially affected": {
+        "support": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Insufficient evidence": {
+        "support": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "macro_f1": 1.0,
+    "binary": {
+      "support": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "uncertain": 7,
+    "candidate_recall": 1.0,
+    "errors": {},
+    "milliseconds": 0.586
+  }
+}

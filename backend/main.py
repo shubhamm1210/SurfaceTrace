@@ -15,8 +15,10 @@ from seed import fixtures, ingest
 from discovery import router, decisions
 from attribution import Decision, Classification
 import catalog_api
+import intelligence
 
-app = FastAPI(title="SurfaceTrace", version="0.3.0")
+app = FastAPI(title="SurfaceTrace", version="0.4.0")
+app.include_router(intelligence.router)
 app.include_router(catalog_api.router)
 app.include_router(router)
 app.add_middleware(CORSMiddleware, allow_origins=[

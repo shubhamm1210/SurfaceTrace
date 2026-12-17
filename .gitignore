@@ -40,3 +40,4 @@ secrets/
 *.token
 test-results/
 playwright-report/
+datasets/reference/public-advisories.local.*
