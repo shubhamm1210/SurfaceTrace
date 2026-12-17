@@ -1,8 +1,19 @@
-# SurfaceTrace · Phase 2
+# SurfaceTrace · Phase 3 teaching console
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
-A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All imports use fictional local observations. No network discovery, active assessment, AI or paid services are involved.
+A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. There is no network discovery, active assessment, AI or paid service.
+
+## Offline software review
+
+After the Compose setup and seed below, open [Technology Inventory](http://127.0.0.1:5173/technologies) or [Vulnerabilities](http://127.0.0.1:5173/vulnerabilities) and select **Run local review**. The exercise processes a pinned fixture and one assigned public advisory. It never scans assets or discovers CVEs against an arbitrary inventory. All decisions relate to fictional systems.
+
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/intelligence/runs -Method Post -ContentType application/json -Body '{"fixture":"software-lab-v1"}'
+Invoke-RestMethod http://127.0.0.1:8000/intelligence/status
+~~~
+
+See [public sources, offline operation, optional refresh, coverage and measured baselines](docs/software-review.md). This product uses data from the NVD API but is not endorsed or certified by the NVD.
 
 ## Website and API inventory
 
@@ -86,6 +97,14 @@ See [.env.example](.env.example). POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_
 |---|---|---|
 | GET | /health | Process liveness |
 | GET | /health/db | SQL probe, returns 503 if unavailable |
+| POST | /intelligence/runs | Process the fixed local exercise |
+| GET | /intelligence/runs | Run history and decision references |
+| GET | /intelligence/technologies | Latest inventory with product, offset and limit |
+| GET | /intelligence/technologies/{tech_id} | Declaration, canonical identity and evidence |
+| GET | /intelligence/vulnerabilities | Reviews by state and optional run_id, offset and limit |
+| GET | /intelligence/vulnerabilities/{decision_id} | Decision, supporting observations and public metadata |
+| GET | /intelligence/advisories/{identifier} | Cached CVE or verified alias |
+| GET | /intelligence/status | Per-provider availability, timestamps, stale flags and sync errors |
 | GET | /assets | Filter by discovered, attribution, tracked and shadow |
 | POST | /inventory/runs | Process services-v1 synchronously |
 | GET | /inventory/runs | Catalogue import counts and errors |

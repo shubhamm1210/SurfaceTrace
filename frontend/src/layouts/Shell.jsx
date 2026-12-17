@@ -7,6 +7,7 @@ import {
   Braces,
   Globe,
   Server,
+  Cpu,
   ShieldAlert,
   Handshake,
   Network,
@@ -34,6 +35,7 @@ export const groups = [
       ["Website Inventory", "/websites", Globe],
       ["API Inventory", "/apis", Braces],
       ["Infrastructure", "/infrastructure", Server],
+      ["Technology Inventory", "/technologies", Cpu],
     ],
   ],
   [
@@ -56,6 +58,8 @@ export const groups = [
   ],
 ];
 export const implemented = [
+  "/technologies",
+  "/vulnerabilities",
   "/websites",
   "/apis",
   "/",

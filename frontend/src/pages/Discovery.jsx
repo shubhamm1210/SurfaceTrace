@@ -84,10 +84,13 @@ export default function Discovery({ history, version, refresh }) {
             Infrastructure
           </Link>
         ) : (
-          <Link to="/discovery">
-            <History />
-            Discovery history
-          </Link>
+          <>
+            <Link to="/technologies">Technologies</Link>
+            <Link to="/discovery">
+              <History />
+              Discovery history
+            </Link>
+          </>
         )}
         <button className="primary" disabled={busy} onClick={run}>
           <Play />

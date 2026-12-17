@@ -10,6 +10,7 @@ import Overview from "./pages/Overview";
 import Inventory from "./pages/Inventory";
 import Discovery from "./pages/Discovery";
 import Catalog from "./pages/Catalog";
+import Intelligence from "./pages/Intelligence";
 function Content({ path, version, refresh }) {
   const assets = useResource("/assets", version);
   if (path === "/assets")
@@ -37,6 +38,10 @@ function WithEvidence({ assets, path, version, refresh }) {
   return <Page rows={assets.data} records={records.data} />;
 }
 const descriptions = {
+  "/technologies":
+    "Declared software and supporting evidence from the fictional workspace.",
+  "/vulnerabilities":
+    "Review fictional application evidence against a public advisory. No live testing.",
   "/apis": "Compare documented operations with the synthetic gateway export.",
   "/websites": "Review service environments and recorded exposure separately.",
   "/": "Asset coverage and original observations across the workspace.",
@@ -64,7 +69,14 @@ function App() {
                       subtitle={descriptions[path]}
                       refresh={refresh}
                     />
-                    {["/websites", "/apis"].includes(path) ? (
+                    {["/technologies", "/vulnerabilities"].includes(path) ? (
+                      <Intelligence
+                        key={path}
+                        software={path === "/technologies"}
+                        version={version}
+                        refresh={refresh}
+                      />
+                    ) : ["/websites", "/apis"].includes(path) ? (
                       <Catalog
                         key={path}
                         sites={path === "/websites"}
@@ -90,7 +102,7 @@ function App() {
                 ) : (
                   <PageHeader
                     title={name}
-                    subtitle="Not implemented in Phase 2."
+                    subtitle="Not implemented in Phase 3."
                   />
                 )
               }

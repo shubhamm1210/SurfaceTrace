@@ -10,6 +10,8 @@ async function startRun(path, fixture) {
   return res.json();
 }
 export const startDiscovery = () => startRun("/discovery/runs", "violet-v1");
+export const startReview = () =>
+  startRun("/intelligence/runs", "software-lab-v1");
 export const processInventory = () =>
   startRun("/inventory/runs", "services-v1");
 async function get(path, signal) {

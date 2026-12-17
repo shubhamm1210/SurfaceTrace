@@ -43,7 +43,7 @@ test("seeded console workflow", async ({ page: p }) => {
   await button("Previous page").click();
   await p.getByLabel("Search records").fill("payments");
   await button("payments.vendor.example").click();
-  await expect(p.locator("pre")).toContainText("third-party");
+  await expect(p.locator("pre").filter({ hasText: "Synthetic Vendor" })).toContainText("third-party");
   await capture("asset-detail");
   await p.keyboard.press("Escape");
   await button("Refresh").click();
@@ -58,8 +58,8 @@ test("seeded console workflow", async ({ page: p }) => {
   await expect(p.locator("pre")).toContainText("www.violet.example");
   await capture("evidence-detail");
   await button("Close").click();
-  await nav("Vulnerabilities").click();
-  await expect(p.getByText("Not implemented in Phase 2.")).toBeVisible();
+  await nav("Third-Party Risks").click();
+  await expect(p.getByText("Not implemented in Phase 3.")).toBeVisible();
   await p.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/", "/assets", "/evidence"]) {
     await p.goto(path);
