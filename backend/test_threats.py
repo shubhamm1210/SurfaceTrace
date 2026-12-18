@@ -2,11 +2,15 @@ import httpx
 import pytest
 
 import threat_feed
-from threat_changes import changes,captured,replay
+from threat_changes import demonstration_changes as changes,captured,replay
 from test_phase0 import client,db
 
 
 def test_replay_and_review(client,db,monkeypatch):
+    from initialize import supply_demo
+    from seed import seed
+    seed(db)
+    supply_demo(db)
     def deny(*args,**kwargs):
         pytest.fail("Unexpected network call")
     monkeypatch.setattr(threat_feed,"retrieve",deny)

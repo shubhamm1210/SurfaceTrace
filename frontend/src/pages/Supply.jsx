@@ -336,8 +336,8 @@ export default function Supply({ version, refresh }) {
       await processSupply();
       refresh();
       notify("Supply chain processed");
-    } catch {
-      notify("Processing unavailable. Check the seeded workspace.");
+    } catch (error) {
+      notify(error.message || "Processing unavailable. Check the seeded workspace.");
     } finally {
       wait(false);
     }

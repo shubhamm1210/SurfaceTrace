@@ -32,6 +32,8 @@ def test_supply_run(client,db):
     post=lambda **kw:client.post(path+"runs",json={"fixture":"supply-v1",**kw})
     assert post().status_code==409
     seed(db)
+    assert post().status_code==409
+    assert client.post("/intelligence/runs",json={"fixture":"components-v1"}).status_code==200
     assert post(url="https://invalid.example").status_code==422
     assert post().json()["id"]==post().json()["id"]
     assert db.scalar(select(func.count()).select_from(SupplyRun))==1

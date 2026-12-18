@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from db import engine
 from models import Base, IntelligenceAlert
 from observations import ROOT
-from threat_changes import captured, changes, replay
+from threat_changes import captured, demonstration_changes as changes, replay
 from threat_feed import collect,baseline
 from threats import save
 

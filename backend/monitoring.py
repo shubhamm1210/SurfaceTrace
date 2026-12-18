@@ -11,8 +11,9 @@ from pydantic import BaseModel,ConfigDict,Field
 from sqlalchemy import select,text
 from sqlalchemy.orm import Session
 
+import pipeline
 import catalog_api,discovery,priorities,threats
-from component_lab import exercise,package_decision
+from component_lab import package_decision
 from db import engine,session
 from models import (Asset,Evidence,MonitorSchedule,MonitorRun,MonitorEvent,IntelligenceAlert,
                     PriorityFinding)
@@ -47,6 +48,8 @@ def lock(db):
 
 @router.post("/settings")
 def configure(body:Settings,db:Session=Depends(session)):
+    if body.enabled:
+        priorities.ready(db)
     lock(db)
     job=config(db)
     if not job:
@@ -61,10 +64,13 @@ def configure(body:Settings,db:Session=Depends(session)):
 
 
 def observe(db,now):
-    feed,graph,_=priorities.sources(db)
+    feed,graph,history=priorities.ready(db)
     rows={}
     def add(kind,key,value,source,stamp):
         rows[kind+":"+key]=observation(value,str(source),stamp)
+    supply_hash = digest(graph)
+    add("Supply", "snapshot", supply_hash, supply_hash, graph["observed"])
+    add("Feed", "snapshot", str(history[-1].id), history[-1].digest, feed["created"])
     owners=discovery.decisions(db)
     environments=catalog_api.classifications(db)
     for a in db.scalars(select(Asset).filter_by(synthetic=True)):
@@ -82,9 +88,9 @@ def observe(db,now):
         if o.synthetic:
             add("API",str(o.id),[o.operation,o.status,o.authentication,o.issues],o.api_id,
                 max((r.at.isoformat() for r in o.observations),default=None))
-    components,_=exercise("demo")
+    components=pipeline.inventory(db).get("products", {})
     for cid,(row,tech) in components.items():
-        add("Component",cid,[tech["purl"],tech["version"],tech["verification"]],digest(row),row["observed"])
+        add("Component",cid,[tech["purl"],tech["version"],tech["verification"]],tech["evidence_id"],row["observed"])
     for edge in graph["edges"]:
         if edge["relation"]!="Advisory":
             add("Dependency",edge["id"],edge["state"],edge["evidence"][0]["id"],graph["observed"])
@@ -143,8 +149,10 @@ def execute(db,mode):
     now=datetime.now(timezone.utc)
     if mode=="Scheduled" and (not settings["enabled"] or datetime.fromisoformat(settings["next"])>now):
         return None
+    if mode != "Controlled replay":
+        priorities.ready(db)
     details=dict(mode=mode,started=now.isoformat(),status="Completed",events=0)
-    run=MonitorRun(synthetic=True,details=details,snapshot={})
+    run=MonitorRun(synthetic=True,created_at=now,details=details,snapshot={})
     db.add(run)
     db.flush()
     synced=False

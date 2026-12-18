@@ -1,7 +1,7 @@
 """Read-only evidence aggregation and manual analyst state for the sealed demo."""
 from datetime import datetime,timezone
 from copy import deepcopy
-import json
+import pipeline
 from typing import Literal
 from uuid import UUID
 
@@ -13,14 +13,11 @@ from sqlalchemy.orm import Session
 import catalog_api
 import discovery
 from attribution import ownership
-from component_lab import exercise,package_decision
+from component_lab import package_decision
 from db import session
-from models import Asset,Evidence,PriorityFinding,SupplyRun
-from observations import ROOT
+from models import Asset,Evidence,PriorityFinding
 from public_advisories import digest
 from risk_policy import POLICY,IMPORTANCE,assess
-from supply import build
-from threat_changes import captured
 from threats import snapshots
 
 router=APIRouter(prefix="/priorities")
@@ -38,22 +35,32 @@ class Review(BaseModel):
 
 def sources(db):
     history=snapshots(db,"public-v1")
-    graph=db.scalar(select(SupplyRun.snapshot).filter_by(synthetic=True).order_by(SupplyRun.created_at.desc()).limit(1))
-    return (history[-1].sources["feed"] if history else captured(),graph or build("demo"),history)
+    graph = pipeline.supply(db) or dict(nodes=[], edges=[], dependencies=[], providers=[])
+    feed = history[-1].sources["feed"] if history else dict(records=[])
+    return feed, graph, history
+
+
+def ready(db):
+    feed, graph, history = sources(db)
+    steps = pipeline.missing(db, graph, feed)
+    pipeline.require(not steps, "Before assessment, " + ", then ".join(steps) + ".")
+    return feed, graph, history
 
 
 def calculate(db):
-    feed,graph,history=sources(db)
-    importance=json.loads((ROOT/"datasets/synthetic/criticality.json").read_text())
+    feed,graph,history=ready(db)
+    importance=graph["register"]
     services={n["id"]:n["label"] for n in graph["nodes"] if n["kind"]=="Service"}
     providers={p["id"]:p["label"] for p in graph["providers"]}
     sites={s.hostname:s for s in catalog_api.websites(db=db) if s.synthetic}
     assets={a.hostname:a for a in db.scalars(select(Asset).filter_by(synthetic=True))}
     attribution=discovery.decisions(db)
     environments=catalog_api.classifications(db)
-    components,_=exercise("demo")
+    inventory = pipeline.inventory(db)
+    components = inventory["products"]
     observations={str(e.id):dict(source=e.source,at=e.observed_at.isoformat(),provenance=e.provenance,
                   original=e.observation) for e in db.scalars(select(Evidence).filter_by(synthetic=True))}
+    supply_hash = digest(graph)
     results={}
 
     def add(host,key,category,action,evidence,ids=(),state="Not applicable",service=None,
@@ -105,7 +112,9 @@ def calculate(db):
                 action="Outside the recorded upstream interval. Retain the evidence and check again if the release changes."
                 category="Unaffected record"
             add(host,[cid,cve],category,action,dict(component=row,technology=tech,decision=decision,
-                public=record,changes=changes),state=state,service=primary and primary["service"],
+                public=record,changes=changes, snapshot_id=str(history[-1].id),
+                supply_hash=supply_hash, baseline=inventory["decisions"].get((cid,cve))),
+                ids=[tech["evidence_id"]],state=state,service=primary and primary["service"],
                 importance_level=level,rating=score,advisory=cve,paths=paths,
                 gaps=decision["missing"]+decision["conflicts"]+tech["gaps"])
     for host,asset in assets.items():
@@ -169,7 +178,8 @@ def queue(db:Session=Depends(session)):
 @router.get("/summary")
 def summary(db:Session=Depends(session)):
     feed,graph,history=sources(db)
-    return dict(websites=len(catalog_api.websites(db=db)),operations=len(catalog_api.operations(db)),
+    return dict(missing=pipeline.missing(db,graph,feed),
+                websites=len(catalog_api.websites(db=db)),operations=len(catalog_api.operations(db)),
                 providers=len(graph["providers"]),advisories=len(feed["records"]),
                 open_reviews=sum(r["status"]!="Resolved" and r["band"]!="Not applicable" for r in queue(db)))
 

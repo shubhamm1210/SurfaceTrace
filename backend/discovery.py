@@ -11,6 +11,7 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from attribution import decide, Decision
+import pipeline
 from db import session
 from models import Asset, DiscoveryRun, Evidence
 from observations import DEMO, APPROVED, approved, parse
@@ -102,7 +103,8 @@ def process(db, run, path=DEMO, reference=APPROVED):
 
 @router.post("/runs", response_model=Outcome)
 def start(body: Request, db: Session = Depends(session)):
-    run = DiscoveryRun(status="running", synthetic=True)
+    pipeline.require_seed(db)
+    run = DiscoveryRun(status="running", synthetic=True, created_at=datetime.now(timezone.utc))
     db.add(run)
     db.commit()
     try:

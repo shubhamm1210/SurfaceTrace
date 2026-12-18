@@ -145,7 +145,7 @@ export default function Monitoring({ refresh, version }) {
       if (!response.ok)
         throw Error(
           response.status === 409
-            ? "Another run is active."
+            ? (await response.json()).detail
             : "Unable to save monitoring change.",
         );
       const result = await response.json();

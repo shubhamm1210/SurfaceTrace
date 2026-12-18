@@ -61,7 +61,7 @@ test("seeded console workflow", async ({ page: p }) => {
   await capture("evidence-detail");
   await button("Close").click();
   await nav("Third-Party Risks").click();
-  await expect(p.getByText("Not implemented in Phase 3.")).toBeVisible();
+  await expect(button("Process supply chain")).toBeVisible();
   await p.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/", "/assets", "/evidence"]) {
     await p.goto(path);

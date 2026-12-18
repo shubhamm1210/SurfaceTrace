@@ -8,7 +8,10 @@ from db import session
 from models import Asset, Dependency, Organisation, SupplyRun
 from intelligence import ensure
 from public_advisories import digest
-from supply import build
+from supply import assemble
+from observations import ROOT
+import json
+import pipeline
 
 router=APIRouter(prefix="/supply",tags=["Synthetic supply chain"])
 
@@ -20,7 +23,12 @@ class Request(BaseModel):
 
 @router.post("/runs")
 def process(body: Request, db: Session=Depends(session)):
-    snapshot=build("demo")
+    pipeline.require_seed(db)
+    inventory = pipeline.inventory(db)
+    pipeline.require(inventory, "Process component inventory before importing the fictional supply chain.")
+    snapshot = assemble("demo", inventory["products"], inventory["decisions"], inventory["records"])
+    snapshot["inventory_hash"] = digest(inventory["products"])
+    snapshot["register"] = json.loads((ROOT/"datasets/synthetic/criticality.json").read_text())
     db.execute(text("SELECT pg_advisory_xact_lock(502605)"))
     assets={a.hostname:a for a in db.scalars(select(Asset).filter_by(synthetic=True))}
     for node in snapshot["nodes"]:
@@ -35,7 +43,8 @@ def process(body: Request, db: Session=Depends(session)):
     for edge in snapshot["edges"]:
         if edge["id"]=="web~pay":
             edge["dependency_id"]=str(link.id)
-    org=db.scalars(select(Organisation).filter_by(name="Synthetic Violet Bank",synthetic=True)).one()
+    org=db.scalar(select(Organisation).filter_by(name="Synthetic Violet Bank",synthetic=True))
+    pipeline.require(org, "Seed the fictional organization before importing dependencies.")
     for provider in snapshot["providers"]:
         record=ensure(db,Organisation,dict(name=provider["label"]),synthetic=True)
         if not record.synthetic:
@@ -56,8 +65,7 @@ def history(db: Session=Depends(session)):
 
 @router.get("/graph")
 def graph(db: Session=Depends(session)):
-    return db.scalar(select(SupplyRun.snapshot).filter_by(synthetic=True)
-                     .order_by(SupplyRun.created_at.desc()).limit(1)) or {}
+    return pipeline.supply(db)
 
 
 @router.get("/providers")

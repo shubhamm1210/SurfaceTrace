@@ -312,8 +312,8 @@ export default function Intelligence({ software, version, refresh }) {
             : "Local review complete",
       );
       refresh();
-    } catch {
-      setMessage("Unable to review. Check the seed data and cached snapshot.");
+    } catch (error) {
+      setMessage(error.message || "Unable to review. Check the seed data and cached snapshot.");
     } finally {
       setBusy(false);
     }

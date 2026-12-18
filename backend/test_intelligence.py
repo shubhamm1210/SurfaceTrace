@@ -106,7 +106,8 @@ def test_provider_validation(tmp_path):
     assert sync(tmp_path/"empty.json",redirect,lambda _:None)["sources"]=={}
 
 
-def test_review_rejects_modified_input(client, tmp_path, monkeypatch):
+def test_review_rejects_modified_input(client, db, tmp_path, monkeypatch):
+    seed(db)
     path = tmp_path/"lab.jsonl"
     path.write_bytes(FIXTURE.read_bytes()+b"\n")
     monkeypatch.setattr("intelligence.FIXTURE", path)

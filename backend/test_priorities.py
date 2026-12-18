@@ -2,7 +2,7 @@ from sqlalchemy import select
 from models import PriorityFinding
 from priorities import calculate,persist,sources
 from risk_policy import assess
-from seed import seed
+from initialize import upstream
 from test_phase0 import db,client
 
 
@@ -17,7 +17,7 @@ def test_policy():
 
 
 def test_risk_workflow(client,db):
-    seed(db)
+    upstream(db)
     path="/priorities"
     assert client.post(path+"/runs",json={"fixture":"violet-v1","host":"example"}).status_code==422
     for _ in range(2):
@@ -34,7 +34,7 @@ def test_risk_workflow(client,db):
 
 
 def test_intelligence_revision(db,monkeypatch):
-    seed(db)
+    upstream(db)
     feed,graph,history=sources(db)
     monkeypatch.setattr("priorities.sources",lambda db:(feed,graph,history))
     persist(db,calculate(db))

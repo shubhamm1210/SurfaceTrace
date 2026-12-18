@@ -67,6 +67,13 @@ export default function Overview({ rows, records }) {
   return (
     <>
       <Metrics rows={rows} />
+      {data?.missing?.length > 0 && (
+        <p className="note" role="status">
+          Fictional workspace setup is incomplete. From the backend directory,
+          run <code>python initialize.py --demo</code> or{" "}
+          {data.missing.join(", then ")}.
+        </p>
+      )}
       {data && (
         <div className="panel priorityCounts">
           {[

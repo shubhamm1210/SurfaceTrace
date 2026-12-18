@@ -177,8 +177,8 @@ export default function Priorities({ version, refresh }) {
         key === "runs" ? r.count + " records assessed" : "Review status saved",
       );
       refresh();
-    } catch {
-      notify("Unable to save. Check the local API.");
+    } catch (error) {
+      notify(error.message || "Unable to save. Check the local API.");
       pick(null);
     } finally {
       wait(false);

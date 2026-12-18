@@ -6,6 +6,7 @@ export async function priorityPost(key, body) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(30000),
   });
+  if (res.status === 409) throw Error((await res.json()).detail);
   if (!res.ok) throw Error();
   return res.json();
 }
@@ -16,6 +17,7 @@ export async function threatPost(path, body) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(420000),
   });
+  if (res.status === 409) throw Error((await res.json()).detail);
   if (!res.ok) throw Error();
   return res.json();
 }
@@ -26,7 +28,8 @@ async function startRun(path, fixture) {
     body: JSON.stringify({ fixture }),
     signal: AbortSignal.timeout(30000),
   });
-  if (!res.ok) throw Error("Import unavailable");
+  if (res.status === 409) throw Error((await res.json()).detail);
+  if (!res.ok) throw Error();
   return res.json();
 }
 export const startDiscovery = () => startRun("/discovery/runs", "violet-v1");

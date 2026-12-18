@@ -177,8 +177,8 @@ export default function Threats({ version, refresh }) {
             : "Snapshot history loaded",
       );
       refresh();
-    } catch {
-      notify("Request failed. Refresh to verify the latest saved state.");
+    } catch (error) {
+      notify(error.message || "Request failed. Refresh to verify the latest saved state.");
     } finally {
       wait(false);
     }

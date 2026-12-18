@@ -4,8 +4,9 @@ from fastapi import APIRouter,Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-import catalog_api,priorities
-from component_lab import exercise,package_decision
+import catalog_api,priorities,pipeline
+from public_advisories import digest
+from component_lab import package_decision
 from db import session
 from models import Asset,Evidence,PriorityFinding
 
@@ -14,7 +15,7 @@ router=APIRouter()
 
 @router.get("/relationships")
 def project(db:Session=Depends(session)):
-    feed,supply,_=priorities.sources(db)
+    feed,supply,history=priorities.sources(db)
     graph=nx.MultiDiGraph()
 
     def node(key,label,kind,**data):
@@ -39,7 +40,7 @@ def project(db:Session=Depends(session)):
         assets[asset.id]=node(key,asset.hostname,"Asset",asset_id=str(asset.id))
         if asset.owner and asset.owner.synthetic:
             owner="org" if asset.owner.name=="Synthetic Violet Bank" else "payment"
-            if graph.nodes[owner]["label"]==asset.owner.name:
+            if owner in graph and graph.nodes[owner]["label"]==asset.owner.name:
                 link(owner,key,"Registered asset",asset.id,asset.created_at,asset.owner.name,"Declared")
         if asset.hostname.endswith(".example"):
             domain=asset.hostname.split(".",1)[1]
@@ -57,11 +58,11 @@ def project(db:Session=Depends(session)):
         if op.synthetic:
             key=node("api-"+str(op.id),op.operation,"API")
             link(assets.get(op.asset_id),key,"Operation",op.id,max(o.at for o in op.observations),op.model_dump(mode="json"))
-    components,_=exercise("demo")
+    components=pipeline.inventory(db).get("products", {})
     for cid,(row,tech) in components.items():
         if cid not in graph:
             node(cid,tech["product"],"Component",observation=row)
-        link(hosts.get(row["host"]),cid,"Technology",cid,row["observed"],row,tech["verification"])
+        link(hosts.get(row["host"]),cid,"Technology",tech["evidence_id"],row["observed"],row,tech["verification"])
     for record in feed["records"]:
         key=node(record["id"],record["id"],"Advisory",alias=record["alias"])
         for cid,(row,tech) in components.items():
@@ -69,11 +70,16 @@ def project(db:Session=Depends(session)):
                 continue
             result=package_decision(row,tech,record)
             decision=node(cid+"-"+key,result["state"],"Decision",observation=result)
-            link(cid,decision,"Applicability",cid,row["observed"],result,result["state"])
-            link(decision,key,"Advisory",record["alias"],record["modified"],record["ranges"],result["state"])
+            link(cid,decision,"Applicability",tech["evidence_id"],row["observed"],result,result["state"])
+            link(decision,key,"Advisory",history[-1].id,record["modified"],record["ranges"],result["state"])
     paths=[]
+    supply_hash = digest(supply)
     for finding in db.scalars(select(PriorityFinding).filter_by(active=True,synthetic=True)):
         item=finding.history[-1]
+        evidence = item["evidence"]
+        if item["advisory"] and (not history or evidence.get("snapshot_id") != str(history[-1].id)
+                                 or evidence.get("supply_hash") != supply_hash):
+            continue
         key=node("risk-"+str(finding.id),item["band"]+" · "+str(finding.id)[:5],"Finding",
                  observation=dict(category=item["category"],status=finding.status,service=item["service"],
                                   advisory=item["advisory"],gaps=item["gaps"]))

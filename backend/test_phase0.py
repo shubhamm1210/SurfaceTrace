@@ -160,7 +160,9 @@ def test_boundaries(bad):
         identity(bad)
 
 
-def test_rollback_is_recorded(client, monkeypatch):
+def test_rollback_is_recorded(client, db, monkeypatch):
+    seed(db)
+    before = client.get("/assets").json()
     import discovery
 
     def fail(db, run):
@@ -172,7 +174,7 @@ def test_rollback_is_recorded(client, monkeypatch):
     monkeypatch.setattr(discovery, "process", fail)
     result = client.post("/discovery/runs", json={"fixture": "violet-v1"}).json()
     assert result["status"] == "failed" and "internal detail" not in str(result)
-    assert client.get("/assets").json() == []
+    assert client.get("/assets").json() == before
     assert client.get("/discovery/runs").json() == [result]
 
 

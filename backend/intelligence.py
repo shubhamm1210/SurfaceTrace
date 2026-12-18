@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, AwareDatetime
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+import pipeline
 from db import session
 from models import (Asset, Product, Technology, Evidence, Advisory, AdvisorySnapshot,
                     IntelligenceRun, Finding, Applicability)
@@ -203,7 +204,9 @@ def import_components(db):
 @router.post("/runs", response_model=Run)
 def start(body: Input, db: Session = Depends(session)):
     db.execute(text("SELECT pg_advisory_xact_lock(70012026)"))
+    pipeline.require_seed(db)
     run = import_components(db) if body.fixture=="components-v1" else import_lab(db, cache())
+    pipeline.require(not run.errors, "Resolve missing fictional assets or invalid software records.")
     db.commit()
     return run
 

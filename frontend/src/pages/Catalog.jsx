@@ -202,8 +202,8 @@ export default function Catalog({ sites, version, refresh }) {
           " errors",
       );
       refresh();
-    } catch {
-      setMessage("Import unavailable. Check the local service and retry.");
+    } catch (error) {
+      setMessage(error.message || "Import unavailable. Check the local service and retry.");
     } finally {
       setBusy(false);
     }

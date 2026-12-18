@@ -6,6 +6,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+import pipeline
 from catalog import process_catalog
 from catalog_formats import Env, Protocol
 from db import session
@@ -95,8 +96,10 @@ class Operation(API):
 @router.post("/runs", response_model=Run)
 def start(body: Request, db: Session = Depends(session)):
     db.execute(text("SELECT pg_advisory_xact_lock(70012026)"))
+    pipeline.require_seed(db)
     try:
         run = process_catalog(db)
+        pipeline.require(run.status == "completed", "Check catalogue records and seed missing fictional assets.")
         db.commit()
         return run
     except (OSError, ValueError):

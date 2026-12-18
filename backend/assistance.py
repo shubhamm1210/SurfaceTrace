@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from attribution import ownership
 import catalog_api
 import discovery
+import pipeline
 import intelligence
 import local_ai as ai
 from db import session
@@ -51,7 +52,7 @@ def library(db):
         Evidence.synthetic.is_(True)).order_by(Evidence.id)))
     docs.extend(ai.document(r["id"], r["alias"], r["modified"],
         f'{r["purl"]} {r["id"]} {r["alias"]} upstream advisory ranges {json.dumps(r["ranges"])}')
-        for r in intelligence.catalogue()["records"])
+        for r in pipeline.inventory(db).get("records", []))
     return docs
 
 

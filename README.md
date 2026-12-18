@@ -1,8 +1,22 @@
-# SurfaceTrace · Phase 8 monitoring and relationships
+# SurfaceTrace · Phase 9B integration and data integrity
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
 A local synthetic asset inventory and attribution console. React and Vite call a FastAPI application backed by PostgreSQL 16, SQLAlchemy 2 and Alembic. All asset observations are fictional. The software review uses a separate public advisory snapshot. The optional AI service runs on the host CPU. There is no network discovery, active assessment or paid API.
+
+## Initialize an offline demonstration
+
+Use a fresh PostgreSQL database and the setup steps below. From the backend directory with the Python dependencies and database settings configured, run the following commands.
+
+~~~powershell
+python -m alembic upgrade head
+python initialize.py --demo
+python -m alembic check
+~~~
+
+The explicit demonstration seeds fictional identities, processes discovery and services, compares component inventory, saves supply dependencies and criticality, loads cached public history, calculates priorities and runs one local monitoring cycle. It leaves scheduling, provider sync and active assessment disabled on a fresh installation. For an empty workspace, apply only the migration.
+
+Each completed stage commits independently. Discovery reports the deliberately invalid value on line 23. Other discovery failures stop initialization. Correct the reported prerequisite and rerun the same command. Repeated imports retain run history and reuse existing evidence. Legacy supply snapshots lack inventory provenance and must be reprocessed. See the [integration verification report](evaluation/phase9b-integration.md).
 
 ## Monitoring and relationships
 
@@ -10,7 +24,7 @@ Seed the workspace and process the earlier local inventories first. In [Continuo
 
 ## Risk prioritisation
 
-After seeding the original inventory, process discovery, service inventory, supply chain and public advisory history for full context. Open [Risk Prioritisation](http://127.0.0.1:5173/priorities) and select **Calculate priorities**. Repeat after changing local evidence. Inspect a row for the policy inputs, service paths, evidence gaps, remediation and analyst workflow. See [policy and benchmark](docs/priorities.md).
+After seeding the original inventory, process discovery, service inventory, component inventory, supply chain and public advisory history for full context. Open [Risk Prioritisation](http://127.0.0.1:5173/priorities) and select **Calculate priorities**. Repeat after changing local evidence. Inspect a row for the policy inputs, service paths, evidence gaps, remediation and analyst workflow. See [policy and benchmark](docs/priorities.md).
 
 ## Threat intelligence
 
@@ -18,7 +32,7 @@ Open [Threat Intelligence](http://127.0.0.1:5173/threats). **Load cache** initia
 
 ## Third-party review
 
-After seeding the original assets, open [Third-Party Risks](http://127.0.0.1:5173/vendors) and choose **Process supply chain**. Select a provider to inspect declarations or open **Impact** and choose **Highlight path**. In **Graph**, search for a node and select it to inspect its connections. See [scope and measurements](docs/supply.md).
+After seeding and comparing component inventory, open [Third-Party Risks](http://127.0.0.1:5173/vendors) and choose **Process supply chain**. Select a provider to inspect declarations or open **Impact** and choose **Highlight path**. In **Graph**, search for a node and select it to inspect its connections. See [scope and measurements](docs/supply.md).
 
 ## Local AI assistance
 
@@ -86,7 +100,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\configure.ps1
 docker compose up -d --build
 docker compose ps
 docker compose exec -T api alembic upgrade head
-docker compose exec -T api python seed.py
+docker compose exec -T api python initialize.py --demo
 docker compose exec -T api alembic check
 docker compose exec -T api python -m pytest -q
 docker compose exec -T web npm run build
@@ -106,7 +120,7 @@ py -3.11 -m venv .venv
 Set-Location backend
 ..\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ..\.venv\Scripts\alembic.exe upgrade head
-..\.venv\Scripts\python.exe seed.py
+..\.venv\Scripts\python.exe initialize.py --demo
 ..\.venv\Scripts\python.exe -m pytest -q
 ..\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1
 ~~~

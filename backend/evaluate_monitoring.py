@@ -16,7 +16,7 @@ from monitoring import execute,lock
 from monitor_delta import replay,compare
 from observations import ROOT
 from relationships import project
-from threat_changes import captured,changes
+from threat_changes import captured,demonstration_changes as changes
 from threat_feed import collect
 
 

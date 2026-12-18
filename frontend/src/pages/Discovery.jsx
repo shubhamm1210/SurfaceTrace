@@ -67,8 +67,8 @@ export default function Discovery({ history, version, refresh }) {
       const result = await startDiscovery();
       select(result);
       refresh();
-    } catch {
-      setIssue(true);
+    } catch (error) {
+      setIssue(error.message || "Unable to confirm the import. Check discovery history before retrying.");
     } finally {
       setBusy(false);
     }
@@ -100,7 +100,7 @@ export default function Discovery({ history, version, refresh }) {
       {busy && <progress aria-label="Processing observations" />}
       {issue && (
         <p role="alert">
-          Unable to confirm the import. Check discovery history before retrying.
+          {issue}
         </p>
       )}
       {!data ? (

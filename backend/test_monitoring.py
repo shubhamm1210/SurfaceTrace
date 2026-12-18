@@ -2,20 +2,22 @@ import pytest
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from db import engine
-from seed import seed
+from initialize import upstream
 from test_phase0 import client,db
 import monitoring
 
 
 def test_initial_and_replay(client,db):
-    seed(db)
+    upstream(db)
     def run(mode):
         return client.post("/monitoring/runs",json={"mode":mode}).json()
     assert not client.get("/monitoring").json()["settings"]["external"]
     assert client.post("/monitoring/runs",json={"mode":"Scheduled"}).status_code==422
     assert client.post("/monitoring/settings",json=dict(seconds=1,enabled=True,external=False)).status_code==422
     assert run("Manual")["status"]=="Completed"
-    assert all(e["kind"]=="Stale" for e in client.get("/monitoring").json()["events"])
+    events = client.get("/monitoring").json()["events"]
+    assert sum(e["origin"] == "Public alert" for e in events) == 1
+    assert all(e["kind"] == "Stale" for e in events if e["origin"] != "Public alert")
     second=run("Manual")
     assert second["events"]==0 and not second["recalculated"]
     assert run("Controlled replay")["events"]==14
@@ -33,7 +35,7 @@ def test_overlapping_workers(db):
 
 
 def test_recovery(client,db,monkeypatch):
-    seed(db)
+    upstream(db)
     with monkeypatch.context() as m:
         m.setattr(monitoring,"observe",lambda *args:1/0)
         assert monitoring.execute(db,"Manual")["status"]=="Failed"
@@ -41,7 +43,7 @@ def test_recovery(client,db,monkeypatch):
 
 
 def test_relationship_graph(client,db):
-    seed(db)
+    upstream(db)
     monitoring.execute(db,"Manual")
     graph=client.get("/relationships").json()
     keys={n["id"] for n in graph["nodes"]}

@@ -15,10 +15,16 @@ LIMIT = 6
 
 
 def build(mode):
+    """Explicit demonstration and evaluation entry point."""
+    products, decisions = exercise("demo")
+    return assemble(mode, products, decisions, catalogue()["records"])
+
+
+def assemble(mode, products, decisions, advisory_records):
+    """Combine explicit supply declarations with the selected inventory."""
     filename, pin = FIXTURES[mode]
     data = json.loads((ROOT/filename).read_text(encoding="utf8"))
     require(digest(data)==pin and data["synthetic"] is True)
-    products, decisions = exercise("demo")
     graph = nx.DiGraph()
     observed = data["observed"]
     claims = defaultdict(dict)
@@ -88,7 +94,7 @@ def build(mode):
     for key in graph:
         graph.nodes[key]["services"]=[data["services"][p["root"]] for p in service_paths if p["target"]==key]
     impacts=[]
-    refs={r["id"]:r for r in catalogue()["records"]}
+    refs={r["id"]:r for r in advisory_records}
     for (component,cve),decision in decisions.items():
         source=refs[cve]
         node(cve,"Advisory",cve,alias=source["alias"],modified=source["modified"],snapshot=PIN)

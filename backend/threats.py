@@ -10,7 +10,8 @@ from db import session
 from models import AdvisorySnapshot, IntelligenceAlert
 from public_advisories import digest
 from threat_feed import baseline, collect
-from threat_changes import changes, captured, replay
+import pipeline
+from threat_changes import demonstration_changes, changes, captured, replay
 
 router=APIRouter(prefix="/threats")
 
@@ -35,8 +36,11 @@ def save(db,data,previous,sequence):
     key=digest(data)
     if db.scalar(select(AdvisorySnapshot.id).filter_by(digest=key)):
         return
-    events=changes(previous,data) if previous else []
     synthetic=data["series"]=="replay-v1"
+    events = []
+    if previous:
+        events = demonstration_changes(previous,data) if synthetic else changes(
+            previous,data,graph=pipeline.require_supply(db),components=pipeline.inventory(db)["products"])
     snap=AdvisorySnapshot(digest=key,synthetic=synthetic,sources=dict(
         series=data["series"],sequence=sequence,feed=data,changes=events))
     db.add(snap)
@@ -59,6 +63,8 @@ def refresh(body,db):
     if not db.scalar(text("SELECT pg_try_advisory_xact_lock(602606)")):
         raise HTTPException(409,"Refresh already running")
     synthetic=body.action=="Controlled replay"
+    if not synthetic:
+        pipeline.require_supply(db)
     series="replay-v1" if synthetic else "public-v1"
     history=snapshots(db,series)
     if not history:

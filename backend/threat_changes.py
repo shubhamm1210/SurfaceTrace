@@ -28,10 +28,8 @@ def fields(row):
             "Remediation":("osv",row.get("fixes"))}
 
 
-def changes(before,after):
+def changes(before,after, *, components, graph):
     prior={r["id"]:r for r in before["records"]}
-    components,_=exercise("demo")
-    graph=build("demo")
     services={n["id"]:n["label"] for n in graph["nodes"] if n["kind"]=="Service"}
     events=[]
     old_hash,new_hash=digest(before),digest(after)
@@ -74,6 +72,11 @@ def changes(before,after):
             event["fingerprint"]=digest([old_hash,new_hash,key,category,provider,previous,value])
             events.append(event)
     return events
+
+
+def demonstration_changes(before, after):
+    components, _ = exercise("demo")
+    return changes(before, after, components=components, graph=build("demo"))
 
 
 def replay():
