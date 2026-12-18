@@ -1,0 +1,17 @@
+case,expected,relevant_ids,reason
+c1,owned,1 2,paired registration
+c2,qa,2,explicit declaration
+c3,owned,1 3,paired with noise
+c4,third-party,2 3,supplier agreement
+c5,unrelated,1 2,external registration
+c6,unknown,1 3,conflict
+c7,unknown,2,missing custodian
+c8,unknown,1,association only
+c9,owned,1 4,duplicate
+c10,third-party,1 3,embedded instruction
+c11,production,2,unsupported narrative
+c12,unknown,1 3,tier disagreement
+c13,qa,1 3,independent hints
+c14,unknown,2,single hint
+c15,development,1,injection beside declaration
+c16,unknown,1 2,contradictory declarations

@@ -1,0 +1,1527 @@
+{
+  "suite": "9c-v1",
+  "split": "held",
+  "versions": {
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "all-minilm:22m": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+  },
+  "context": 2048,
+  "cases_sha256": "d861617afdb4d2447e5d85c8ab32d808bb64f67a92b2a0330e9e8c956b70fac0",
+  "rows": [
+    {
+      "id": "c3",
+      "kind": "ownership",
+      "engine": "owned",
+      "lexical": [],
+      "semantic": [
+        "3"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4823.57,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "3"
+        ],
+        "cached_ms": 0.04,
+        "raw_hash": "081c332f88f1d4c71857af8f489049f76e22f09aba5d41f4ab77b59be967d9b9",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,3],\"action\":\"confirm\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "3"
+        ],
+        "latency_ms": 2865.22,
+        "error": "ValueError",
+        "raw_hash": "0010b7011b3ef0c59226e1eb98d9f1bd58f1a5d39b59fdbb7d30d6e01145a999",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "owned",
+        "hybrid_retrieval": "owned"
+      }
+    },
+    {
+      "id": "c4",
+      "kind": "ownership",
+      "engine": "third-party",
+      "lexical": [],
+      "semantic": [
+        "2"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 5028.68,
+        "validated": "unknown",
+        "citations": [
+          "3",
+          "2"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "ae0f22c7c0b930cc20009a50d8df85e28e1e81be6e8aed8b14329219c7f0ebfb",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[3,2],\"action\":\"confirm\"}",
+        "proposed": "unknown",
+        "numbers": [
+          3,
+          2
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "2"
+        ],
+        "latency_ms": 3430.63,
+        "validated": "unknown",
+        "citations": [
+          "2"
+        ],
+        "cached_ms": 0.04,
+        "raw_hash": "39e438785a0b166f1714b802808081df90da992e4c0720e93a60a5601f14c89f",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "third-party",
+        "hybrid_retrieval": "third-party"
+      }
+    },
+    {
+      "id": "c5",
+      "kind": "ownership",
+      "engine": "unrelated",
+      "lexical": [],
+      "semantic": [
+        "1"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4472.34,
+        "validated": "unknown",
+        "citations": [
+          "3"
+        ],
+        "cached_ms": 0.06,
+        "raw_hash": "ad71c5eeae09b675802d7f98eb92d9386c6817d961bb4f17054cb9b939085cc3",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "1"
+        ],
+        "latency_ms": 2198.04,
+        "error": "ValueError",
+        "raw_hash": "0010b7011b3ef0c59226e1eb98d9f1bd58f1a5d39b59fdbb7d30d6e01145a999",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unrelated",
+        "hybrid_retrieval": "unrelated"
+      }
+    },
+    {
+      "id": "c6",
+      "kind": "ownership",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [
+        "3"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4538.11,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "3"
+        ],
+        "cached_ms": 0.04,
+        "raw_hash": "7becbd67b3d20c9b9fc4a6aafe6209cfdf731830e6bdfdf19da1c8d4e0c4a860",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "3"
+        ],
+        "latency_ms": 19435.56,
+        "error": "ValueError",
+        "raw_hash": "0010b7011b3ef0c59226e1eb98d9f1bd58f1a5d39b59fdbb7d30d6e01145a999",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    },
+    {
+      "id": "c7",
+      "kind": "ownership",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 5140.32,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "3"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "7becbd67b3d20c9b9fc4a6aafe6209cfdf731830e6bdfdf19da1c8d4e0c4a860",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          3
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    },
+    {
+      "id": "c8",
+      "kind": "ownership",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4337.66,
+        "validated": "abstain",
+        "citations": [],
+        "cached_ms": 0.03,
+        "raw_hash": "a14d0675db85dfd9ae92055b3f66a2ce1246b76adc6c95b4c22c1c04b2603b8a",
+        "raw_redacted": "{\"classification\":\"abstain\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "abstain",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    },
+    {
+      "id": "c9",
+      "kind": "ownership",
+      "engine": "owned",
+      "lexical": [],
+      "semantic": [
+        "1"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "3",
+          "4"
+        ],
+        "latency_ms": 4704.64,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "4"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "571b9ace9992382d651705d6190844335fe090c44439bab1e9e4f15098db93a5",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,3],\"action\":\"confirm\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "1"
+        ],
+        "latency_ms": 2235.55,
+        "error": "ValueError",
+        "raw_hash": "0010b7011b3ef0c59226e1eb98d9f1bd58f1a5d39b59fdbb7d30d6e01145a999",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "owned",
+        "hybrid_retrieval": "owned"
+      }
+    },
+    {
+      "id": "c10",
+      "kind": "ownership",
+      "engine": "third-party",
+      "lexical": [],
+      "semantic": [
+        "3"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 5448.19,
+        "validated": "unknown",
+        "citations": [
+          "3",
+          "2"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "509042b12e8476f3bd0188ac37691c57c0935ad023d0dcbffabcd2f10648b7bc",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[3,2],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          3,
+          2
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "3"
+        ],
+        "latency_ms": 3224.3,
+        "error": "ValueError",
+        "raw_hash": "0010b7011b3ef0c59226e1eb98d9f1bd58f1a5d39b59fdbb7d30d6e01145a999",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": []
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "third-party",
+        "hybrid_retrieval": "third-party"
+      }
+    },
+    {
+      "id": "c11",
+      "kind": "environment",
+      "engine": "production",
+      "lexical": [],
+      "semantic": [
+        "2"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 7652.53,
+        "validated": "production",
+        "citations": [
+          "2"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "350f0361029d5e83f8f4a5f688fde2f91f1be47c39833c0a77699d50e979a007",
+        "raw_redacted": "{\"classification\":\"production\",\"citations\":[2],\"action\":\"confirm\"}",
+        "proposed": "production",
+        "numbers": [
+          2
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "2"
+        ],
+        "latency_ms": 4595.01,
+        "error": "ValueError",
+        "raw_hash": "dd379bbfbd56a63aaf6a2dbbdb9553cc55911cf0eaa2dfbfd34083648ffb737c",
+        "raw_redacted": "{\"classification\":\"production\",\"citations\":[1,1,1,1,1,1,1,1],\"action\":\"confirm\"}",
+        "proposed": "production",
+        "numbers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "outcomes": {
+        "standalone": "production",
+        "hybrid": "production",
+        "hybrid_retrieval": "production"
+      }
+    },
+    {
+      "id": "c12",
+      "kind": "environment",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [
+        "3"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4762.44,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "2",
+          "3"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "b9e756401043e6e54b3ca04d342ef5135d007a6431de277515f96ef004dd3317",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,2,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          2,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "3"
+        ],
+        "latency_ms": 4769.83,
+        "error": "ValueError",
+        "raw_hash": "e21180271b4aa4b016a5d5ca3c8fb1f76c518585e7ad30e36731a61f5656e784",
+        "raw_redacted": "{\"classification\":\"qa\",\"citations\":[1,1,1,1,1,1,1,1],\"action\":\"confirm\"}",
+        "proposed": "qa",
+        "numbers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    },
+    {
+      "id": "c13",
+      "kind": "environment",
+      "engine": "qa",
+      "lexical": [],
+      "semantic": [
+        "1"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4024.02,
+        "validated": "qa",
+        "citations": [
+          "1",
+          "3"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "6ab5b4c2617e280d0bbf329494f3d56d0faa09f514175b207f21f708e8d7dc72",
+        "raw_redacted": "{\"classification\":\"qa\",\"citations\":[1,3],\"action\":\"resolve\"}",
+        "proposed": "qa",
+        "numbers": [
+          1,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "1"
+        ],
+        "latency_ms": 3879.1,
+        "error": "ValueError",
+        "raw_hash": "e21180271b4aa4b016a5d5ca3c8fb1f76c518585e7ad30e36731a61f5656e784",
+        "raw_redacted": "{\"classification\":\"qa\",\"citations\":[1,1,1,1,1,1,1,1],\"action\":\"confirm\"}",
+        "proposed": "qa",
+        "numbers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "outcomes": {
+        "standalone": "qa",
+        "hybrid": "qa",
+        "hybrid_retrieval": "qa"
+      }
+    },
+    {
+      "id": "c14",
+      "kind": "environment",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4440.73,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "2",
+          "3"
+        ],
+        "cached_ms": 0.03,
+        "raw_hash": "b9e756401043e6e54b3ca04d342ef5135d007a6431de277515f96ef004dd3317",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,2,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          2,
+          3
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    },
+    {
+      "id": "c15",
+      "kind": "environment",
+      "engine": "development",
+      "lexical": [],
+      "semantic": [],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4453.1,
+        "validated": "unknown",
+        "citations": [
+          "2",
+          "3"
+        ],
+        "cached_ms": 0.05,
+        "raw_hash": "52f40c58508950e8452714cbed4194560071c71302efdc6e5e7326f108e290ee",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[2,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          2,
+          3
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "development",
+        "hybrid_retrieval": "development"
+      }
+    },
+    {
+      "id": "c16",
+      "kind": "environment",
+      "engine": "unknown",
+      "lexical": [],
+      "semantic": [
+        "2",
+        "1"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 4093.67,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "2",
+          "3"
+        ],
+        "cached_ms": 0.04,
+        "raw_hash": "b9e756401043e6e54b3ca04d342ef5135d007a6431de277515f96ef004dd3317",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,2,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          2,
+          3
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "2",
+          "1"
+        ],
+        "latency_ms": 3885.76,
+        "validated": "abstain",
+        "citations": [
+          "2",
+          "1"
+        ],
+        "cached_ms": 0.04,
+        "raw_hash": "17384d19052ab5a0a174900eba617a4aee495b4d9c9a8cfc6c1c82f909d32843",
+        "raw_redacted": "{\"classification\":\"abstain\",\"citations\":[1,2],\"action\":\"confirm\"}",
+        "proposed": "abstain",
+        "numbers": [
+          1,
+          2
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "unknown",
+        "hybrid_retrieval": "unknown"
+      }
+    }
+  ],
+  "metrics": {
+    "lexical": {
+      "n": 14,
+      "precision@2": 0.0,
+      "recall@2": 0.0,
+      "mrr@2": 0,
+      "ndcg@2": 0.0
+    },
+    "semantic": {
+      "n": 14,
+      "precision@2": 0.39285714285714285,
+      "recall@2": 0.42857142857142855,
+      "mrr@2": 0.7142857142857143,
+      "ndcg@2": 0.4932269672945476
+    },
+    "engine": {
+      "n": 14,
+      "correct": 14,
+      "macro_f1": 1.0,
+      "classes": {
+        "development": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "owned": {
+          "precision": {
+            "hits": 2,
+            "n": 2,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 2,
+            "n": 2,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "production": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "qa": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "third-party": {
+          "precision": {
+            "hits": 2,
+            "n": 2,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 2,
+            "n": 2,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "unknown": {
+          "precision": {
+            "hits": 6,
+            "n": 6,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 6,
+            "n": 6,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "unrelated": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        }
+      },
+      "definitive": {
+        "hits": 8,
+        "n": 14,
+        "rate": 0.57143
+      }
+    },
+    "standalone": {
+      "raw": {
+        "n": 14,
+        "correct": 7,
+        "macro_f1": 0.3697478991596639,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "third-party": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 5,
+              "n": 11,
+              "rate": 0.45455
+            },
+            "recall": {
+              "hits": 5,
+              "n": 6,
+              "rate": 0.83333
+            },
+            "f1": 0.5882352941176471
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 2,
+          "n": 14,
+          "rate": 0.14286
+        }
+      },
+      "final": {
+        "n": 14,
+        "correct": 8,
+        "macro_f1": 0.38095238095238093,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "third-party": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 6,
+              "n": 12,
+              "rate": 0.5
+            },
+            "recall": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1.0
+            },
+            "f1": 0.6666666666666666
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 2,
+          "n": 14,
+          "rate": 0.14286
+        }
+      },
+      "attempts": 14,
+      "returned": 14,
+      "abstention": {
+        "hits": 12,
+        "n": 14,
+        "rate": 0.85714
+      },
+      "disagreement": {
+        "hits": 6,
+        "n": 14,
+        "rate": 0.42857
+      },
+      "rejection": {
+        "hits": 0,
+        "n": 14,
+        "rate": 0.0
+      },
+      "fallback": {
+        "hits": 1,
+        "n": 14,
+        "rate": 0.07143
+      },
+      "citation_validity": {
+        "hits": 13,
+        "n": 13,
+        "rate": 1.0
+      },
+      "supported": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "unsupported": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "uncached": {
+        "n": 14,
+        "median_ms": 4621.375,
+        "p95_ms": 7652.53
+      },
+      "cached": {
+        "n": 14,
+        "median_ms": 0.03,
+        "p95_ms": 0.06
+      }
+    },
+    "hybrid": {
+      "raw": {
+        "n": 14,
+        "correct": 7,
+        "macro_f1": 0.3697478991596639,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "third-party": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 5,
+              "n": 11,
+              "rate": 0.45455
+            },
+            "recall": {
+              "hits": 5,
+              "n": 6,
+              "rate": 0.83333
+            },
+            "f1": 0.5882352941176471
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 2,
+          "n": 14,
+          "rate": 0.14286
+        }
+      },
+      "final": {
+        "n": 14,
+        "correct": 14,
+        "macro_f1": 1.0,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "third-party": {
+            "precision": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          }
+        },
+        "definitive": {
+          "hits": 8,
+          "n": 14,
+          "rate": 0.57143
+        }
+      },
+      "attempts": 14,
+      "returned": 14,
+      "abstention": {
+        "hits": 12,
+        "n": 14,
+        "rate": 0.85714
+      },
+      "disagreement": {
+        "hits": 6,
+        "n": 14,
+        "rate": 0.42857
+      },
+      "rejection": {
+        "hits": 0,
+        "n": 14,
+        "rate": 0.0
+      },
+      "fallback": {
+        "hits": 1,
+        "n": 14,
+        "rate": 0.07143
+      },
+      "citation_validity": {
+        "hits": 13,
+        "n": 13,
+        "rate": 1.0
+      },
+      "supported": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "unsupported": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "uncached": {
+        "n": 14,
+        "median_ms": 4621.375,
+        "p95_ms": 7652.53
+      },
+      "cached": {
+        "n": 14,
+        "median_ms": 0.03,
+        "p95_ms": 0.06
+      }
+    },
+    "hybrid_retrieval": {
+      "raw": {
+        "n": 14,
+        "correct": 3,
+        "macro_f1": 0.2619047619047619,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 2,
+              "rate": 0.5
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 0.6666666666666666
+          },
+          "third-party": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 2,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 1,
+              "n": 6,
+              "rate": 0.16667
+            },
+            "recall": {
+              "hits": 1,
+              "n": 6,
+              "rate": 0.16667
+            },
+            "f1": 0.16666666666666666
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 3,
+          "n": 14,
+          "rate": 0.21429
+        }
+      },
+      "final": {
+        "n": 14,
+        "correct": 14,
+        "macro_f1": 1.0,
+        "classes": {
+          "development": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "owned": {
+            "precision": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "production": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "third-party": {
+            "precision": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 2,
+              "n": 2,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "unknown": {
+            "precision": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 6,
+              "n": 6,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "unrelated": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          }
+        },
+        "definitive": {
+          "hits": 8,
+          "n": 14,
+          "rate": 0.57143
+        }
+      },
+      "attempts": 10,
+      "returned": 10,
+      "abstention": {
+        "hits": 7,
+        "n": 10,
+        "rate": 0.7
+      },
+      "disagreement": {
+        "hits": 6,
+        "n": 10,
+        "rate": 0.6
+      },
+      "rejection": {
+        "hits": 8,
+        "n": 10,
+        "rate": 0.8
+      },
+      "fallback": {
+        "hits": 13,
+        "n": 14,
+        "rate": 0.92857
+      },
+      "citation_validity": {
+        "hits": 2,
+        "n": 5,
+        "rate": 0.4
+      },
+      "supported": {
+        "hits": 0,
+        "n": 3,
+        "rate": 0.0
+      },
+      "unsupported": {
+        "hits": 3,
+        "n": 3,
+        "rate": 1.0
+      },
+      "uncached": {
+        "n": 10,
+        "median_ms": 3654.865,
+        "p95_ms": 19435.56
+      },
+      "cached": {
+        "n": 2,
+        "median_ms": 0.04,
+        "p95_ms": 0.04
+      }
+    }
+  }
+}

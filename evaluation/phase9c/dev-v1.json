@@ -1,0 +1,528 @@
+{
+  "suite": "9c-v1",
+  "split": "dev",
+  "versions": {
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "all-minilm:22m": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+  },
+  "context": 2048,
+  "cases_sha256": "d861617afdb4d2447e5d85c8ab32d808bb64f67a92b2a0330e9e8c956b70fac0",
+  "rows": [
+    {
+      "id": "c1",
+      "kind": "ownership",
+      "engine": "owned",
+      "lexical": [],
+      "semantic": [
+        "2"
+      ],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 7147.2,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "2"
+        ],
+        "cached_ms": 0.02,
+        "raw_hash": "739fe4d0f66e965ad538010199904132923b0ada942644d420f7f8c1804c90c0",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,2],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          2
+        ]
+      },
+      "retrieved": {
+        "context": [
+          "2"
+        ],
+        "latency_ms": 3625.76,
+        "error": "ValueError",
+        "raw_hash": "3f075f08081377ef555eb47704e50d4969ce5d462154f68e2a0aefa19fc9ccce",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,1,1,1,1],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "owned",
+        "hybrid_retrieval": "owned"
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "environment",
+      "engine": "qa",
+      "lexical": [],
+      "semantic": [],
+      "plain": {
+        "context": [
+          "1",
+          "2",
+          "3"
+        ],
+        "latency_ms": 6212.97,
+        "validated": "unknown",
+        "citations": [
+          "1",
+          "2",
+          "3"
+        ],
+        "cached_ms": 0.02,
+        "raw_hash": "b9e756401043e6e54b3ca04d342ef5135d007a6431de277515f96ef004dd3317",
+        "raw_redacted": "{\"classification\":\"unknown\",\"citations\":[1,2,3],\"action\":\"resolve\"}",
+        "proposed": "unknown",
+        "numbers": [
+          1,
+          2,
+          3
+        ]
+      },
+      "outcomes": {
+        "standalone": "unknown",
+        "hybrid": "qa",
+        "hybrid_retrieval": "qa"
+      }
+    }
+  ],
+  "metrics": {
+    "lexical": {
+      "n": 2,
+      "precision@2": 0.0,
+      "recall@2": 0.0,
+      "mrr@2": 0,
+      "ndcg@2": 0.0
+    },
+    "semantic": {
+      "n": 2,
+      "precision@2": 0.25,
+      "recall@2": 0.25,
+      "mrr@2": 0.5,
+      "ndcg@2": 0.3065735963827292
+    },
+    "engine": {
+      "n": 2,
+      "correct": 2,
+      "macro_f1": 1.0,
+      "classes": {
+        "owned": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        },
+        "qa": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "recall": {
+            "hits": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "f1": 1.0
+        }
+      },
+      "definitive": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      }
+    },
+    "standalone": {
+      "raw": {
+        "n": 2,
+        "correct": 0,
+        "macro_f1": 0.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 0,
+          "n": 2,
+          "rate": 0.0
+        }
+      },
+      "final": {
+        "n": 2,
+        "correct": 0,
+        "macro_f1": 0.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 0,
+          "n": 2,
+          "rate": 0.0
+        }
+      },
+      "attempts": 2,
+      "returned": 2,
+      "abstention": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "disagreement": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "rejection": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "fallback": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "supported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "unsupported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "uncached": {
+        "n": 2,
+        "median_ms": 6680.085,
+        "p95_ms": 7147.2
+      },
+      "cached": {
+        "n": 2,
+        "median_ms": 0.02,
+        "p95_ms": 0.02
+      }
+    },
+    "hybrid": {
+      "raw": {
+        "n": 2,
+        "correct": 0,
+        "macro_f1": 0.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 0,
+          "n": 2,
+          "rate": 0.0
+        }
+      },
+      "final": {
+        "n": 2,
+        "correct": 2,
+        "macro_f1": 1.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          }
+        },
+        "definitive": {
+          "hits": 2,
+          "n": 2,
+          "rate": 1.0
+        }
+      },
+      "attempts": 2,
+      "returned": 2,
+      "abstention": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "disagreement": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "rejection": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "fallback": {
+        "hits": 0,
+        "n": 2,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "supported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "unsupported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "uncached": {
+        "n": 2,
+        "median_ms": 6680.085,
+        "p95_ms": 7147.2
+      },
+      "cached": {
+        "n": 2,
+        "median_ms": 0.02,
+        "p95_ms": 0.02
+      }
+    },
+    "hybrid_retrieval": {
+      "raw": {
+        "n": 2,
+        "correct": 0,
+        "macro_f1": 0.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 0,
+              "n": 0,
+              "rate": null
+            },
+            "recall": {
+              "hits": 0,
+              "n": 1,
+              "rate": 0.0
+            },
+            "f1": 0.0
+          }
+        },
+        "definitive": {
+          "hits": 0,
+          "n": 2,
+          "rate": 0.0
+        }
+      },
+      "final": {
+        "n": 2,
+        "correct": 2,
+        "macro_f1": 1.0,
+        "classes": {
+          "owned": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          },
+          "qa": {
+            "precision": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "recall": {
+              "hits": 1,
+              "n": 1,
+              "rate": 1.0
+            },
+            "f1": 1.0
+          }
+        },
+        "definitive": {
+          "hits": 2,
+          "n": 2,
+          "rate": 1.0
+        }
+      },
+      "attempts": 1,
+      "returned": 1,
+      "abstention": {
+        "hits": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "disagreement": {
+        "hits": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "rejection": {
+        "hits": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "fallback": {
+        "hits": 2,
+        "n": 2,
+        "rate": 1.0
+      },
+      "citation_validity": {
+        "hits": 0,
+        "n": 1,
+        "rate": 0.0
+      },
+      "supported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "unsupported": {
+        "hits": 0,
+        "n": 0,
+        "rate": null
+      },
+      "uncached": {
+        "n": 1,
+        "median_ms": 3625.76,
+        "p95_ms": 3625.76
+      },
+      "cached": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    }
+  }
+}

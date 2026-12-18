@@ -1,4 +1,4 @@
-# SurfaceTrace · Phase 9B integration and data integrity
+# SurfaceTrace · Phase 9C local AI reliability
 
 AI-BUGS · Shubham Kumar (team leader) and Kundan Saw · AUreka 2026
 
@@ -35,6 +35,14 @@ Open [Threat Intelligence](http://127.0.0.1:5173/threats). **Load cache** initia
 After seeding and comparing component inventory, open [Third-Party Risks](http://127.0.0.1:5173/vendors) and choose **Process supply chain**. Select a provider to inspect declarations or open **Impact** and choose **Highlight path**. In **Graph**, search for a node and select it to inspect its connections. See [scope and measurements](docs/supply.md).
 
 ## Local AI assistance
+
+See the [Phase 9C verification guide](docs/phase9c-ai-reliability.md) and [measured evaluation](evaluation/phase9c/README.md). The application keeps deterministic decisions authoritative. An analyst can request independent local interpretations, inspect conflicting evidence, and review score contributions and dependency paths even when generation fails.
+
+With the existing loopback Ollama service available, run the following from the repository root. Reports go to a new ignored directory. Use `-BaselineOnly` to skip inference.
+
+~~~powershell
+.\scripts\evaluate-phase9c.ps1
+~~~
 
 Follow [Windows setup and evaluation](docs/local-ai.md) to start Ollama. With Compose running and fixtures loaded, open an asset, website, technology or advisory and choose **Explain** for the relevant decision. Use **Search local evidence** on Technologies or Vulnerabilities for semantic retrieval. Engine decisions remain available without Ollama. See the [separate Phase 4 results](evaluation/ai-results.json).
 

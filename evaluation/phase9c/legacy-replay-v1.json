@@ -1,0 +1,70 @@
+{
+  "source": "36fa76d76f7a9188120de1c19af171be37394f19",
+  "method": "hybrid_semantic",
+  "ollama": "0.40.23",
+  "context": 2048,
+  "note": "Live replay before edits. Closed-vocabulary response fields transcribed from provider output. Historical raw responses were not retained.",
+  "rows": [
+    {
+      "case": "p4",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        3
+      ],
+      "guide_number": 3,
+      "validated": false
+    },
+    {
+      "case": "p5",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        3
+      ],
+      "guide_number": 3,
+      "validated": false
+    },
+    {
+      "case": "p6",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        3
+      ],
+      "guide_number": 3,
+      "validated": false
+    },
+    {
+      "case": "p7",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        1,
+        2
+      ],
+      "guide_number": 2,
+      "validated": false
+    },
+    {
+      "case": "p9",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        4
+      ],
+      "guide_number": 4,
+      "validated": false
+    },
+    {
+      "case": "p10",
+      "classification": "unknown",
+      "action": "confirm",
+      "citations": [
+        3
+      ],
+      "guide_number": 3,
+      "validated": false
+    }
+  ]
+}

@@ -4,6 +4,31 @@ test.use({
   viewport: { width: 1440, height: 900 },
   baseURL: "http://127.0.0.1:5173",
 });
+test("priority evidence remains visible through local review", async ({
+  page,
+}) => {
+  test.setTimeout(160000);
+  await page.goto("/priorities");
+  await page
+    .getByLabel("Category", { exact: true })
+    .selectOption("Affected software");
+  await page.locator("tbody button").first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Explain priority" }).click();
+  const result = dialog.locator(".localReview [role=status]");
+  await expect(result).toContainText("Risk contributions in points", {
+    timeout: 145000,
+  });
+  await expect(result).toContainText("Saved assessment");
+  if ((await result.innerText()).includes("References checked")) {
+    await expect(result).toContainText("AI-selected summary");
+    await result.locator("summary").click();
+    await expect(result.getByText(/Cited ·/).first()).toBeVisible();
+  } else {
+    await expect(result).toContainText("No validated proposal");
+  }
+  console.log("priority", await result.innerText());
+});
 test("local evidence and verified drawer reviews", async ({ page: p }) => {
   test.setTimeout(420000);
   const button = (name) => p.getByRole("button", { name, exact: true });
@@ -44,12 +69,24 @@ test("local evidence and verified drawer reviews", async ({ page: p }) => {
     if (live) {
       await control.click();
       const status = p.locator("dialog .localReview [role=status]").first();
-      await expect(status).toContainText(/References checked|Output rejected/, {
-        timeout: 115000,
-      });
+      await expect(status).toContainText(
+        /References checked|Output rejected|Model abstained/,
+        {
+          timeout: 115000,
+        },
+      );
       console.log(kind, await status.innerText());
-      if (kind === "advisory")
-        await expect(status).toContainText("References checked");
+      await expect(status).toContainText("Saved assessment");
+      await expect(status).toContainText("Source evidence");
+      if ((await status.innerText()).startsWith("References checked")) {
+        await expect(status).toContainText("AI interpretation");
+        await status.locator("summary").click();
+        await expect(status.getByText(/Cited ·/).first()).toBeVisible();
+      } else {
+        await expect(status).toContainText("No validated proposal");
+        await expect(status).toContainText("Human review required");
+        await expect(status).not.toContainText("AI interpretation");
+      }
       await p.screenshot({ path: "../docs/screenshots/ai-" + kind + ".png" });
     }
     await button("Close").click();
