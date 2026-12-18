@@ -16,6 +16,7 @@ export function Fields({ items }) {
   );
 }
 export function Original({ record: r }) {
+  const [copy, setCopy] = React.useState("Copy JSON");
   return (
     <section>
       <Fields
@@ -29,7 +30,23 @@ export function Original({ record: r }) {
           Data: dataKind(r),
         }}
       />
-      <h3>Original observation</h3>
+      <div className="sourceHead">
+        <h3>Original observation</h3>
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(
+                JSON.stringify(r.observation, null, 2),
+              );
+              setCopy("Copied");
+            } catch {
+              setCopy("Select JSON below");
+            }
+          }}
+        >
+          {copy}
+        </button>
+      </div>
       <p>As recorded by the source, before inventory classification.</p>
       <pre>{JSON.stringify(r.observation, null, 2)}</pre>
     </section>

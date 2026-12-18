@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useResource } from "../hooks/useResource";
 import { processInventory } from "../services/api";
+import { Link } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
 import { Environment, Fields, Original } from "../components/Details";
@@ -38,7 +39,15 @@ const status = column("status", "Documentation", ({ getValue }) => (
   </span>
 ));
 const apiColumns = [
-  column("operation", "Operation"),
+  {
+    ...column("operation", "Operation"),
+    meta: {
+      subtitle: (r) =>
+        [...new Set(r.observations.map((o) => o.version).filter(Boolean))].join(
+          " · ",
+        ),
+    },
+  },
   column("protocol", "Protocol"),
   column("name", "API"),
   env,
@@ -49,17 +58,27 @@ const apiColumns = [
   )),
 ];
 const siteColumns = [
-  column("name", "Website"),
-  env,
-  column("hostname", "Hostname"),
-  column("service", "Business service"),
-  column("doc", "Documentation"),
-  column("observation", "Exposure", ({ row }) => (
-    <span
-      className={row.original.nonproduction_exposure ? "badge Untracked" : ""}
-    >
-      {row.original.observation}
-    </span>
+  { ...column("name", "Website"), meta: { subtitle: (r) => r.hostname } },
+  column("env", "Environment"),
+  column("observation", "Exposure"),
+  column("service", "Service", ({ row }) => (
+    <>
+      {row.original.service}
+      <small className="subline">{row.original.doc}</small>
+    </>
+  )),
+  column("products", "Technologies"),
+  column("last_seen", "Last seen", ({ row }) => (
+    <time title={utc(row.original.last_seen)}>
+      {utc(row.original.last_seen).slice(0, 10)}
+      <small className="subline">
+        {row.original.evidence.length} evidence{" "}
+        {row.original.evidence.length === 1 ? "record" : "records"}
+      </small>
+    </time>
+  )),
+  column("action", "Review", ({ getValue }) => (
+    <span className={getValue() === "—" ? "" : "reviewFlag"}>{getValue()}</span>
   )),
 ];
 function Summary({ sites, data }) {
@@ -108,7 +127,10 @@ function Summary({ sites, data }) {
 }
 function Inspector({ row: r, sites, close }) {
   const records = useResource("/evidence?asset_id=" + r.asset_id);
-  const decision = useResource("/inventory/environments/" + r.asset_id);
+  const decision = useResource(
+    sites && "/inventory/environments/" + r.asset_id,
+  );
+  const operations = useResource(sites && "/inventory/operations");
   const ids = sites ? r.evidence : r.observations.map((o) => o.evidence);
   return (
     <Modal
@@ -117,7 +139,22 @@ function Inspector({ row: r, sites, close }) {
       close={close}
     >
       <h2>{r.name}</h2>
-      <Assistance key={r.asset_id} kind="environment" id={r.asset_id} />
+      <div className="related">
+        <Link to={"/assets?record=" + r.asset_id}>Asset details</Link>
+        <Link to={"/evidence?q=" + r.hostname}>Evidence ({ids.length})</Link>
+        {operations.data?.some((o) => o.asset_id === r.asset_id) && (
+          <Link to={"/apis?q=" + r.hostname}>API operations</Link>
+        )}
+        {r.products && r.products !== "—" && (
+          <Link to={"/technologies?q=" + r.hostname}>Technologies</Link>
+        )}
+      </div>
+      {r.nonproduction_exposure && (
+        <p className="notice">
+          External exposure on a non-production site. Confirm the intended
+          audience with the service owner.
+        </p>
+      )}
       <Fields
         items={{
           Asset: r.hostname,
@@ -162,6 +199,7 @@ function Inspector({ row: r, sites, close }) {
           ))}
         </>
       )}
+      <Assistance key={r.asset_id} kind="environment" id={r.asset_id} />
       {sites &&
         (decision.data ? (
           <Environment decision={decision.data} />
@@ -184,6 +222,10 @@ export default function Catalog({ sites, version, refresh }) {
     sites ? "/inventory/websites" : "/inventory/operations",
     version,
   );
+  const technology = useResource(
+    sites && "/intelligence/technologies?limit=500",
+    version,
+  );
   const [selected, select] = useState(null),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
@@ -203,7 +245,10 @@ export default function Catalog({ sites, version, refresh }) {
       );
       refresh();
     } catch (error) {
-      setMessage(error.message || "Import unavailable. Check the local service and retry.");
+      setMessage(
+        error.message ||
+          "Import unavailable. Check the local service and retry.",
+      );
     } finally {
       setBusy(false);
     }
@@ -213,6 +258,24 @@ export default function Catalog({ sites, version, refresh }) {
     env: label(r.environment),
     ...(sites
       ? {
+          products: technology.error
+            ? "Unavailable"
+            : !technology.data
+              ? "Loading…"
+              : [
+                  ...new Set(
+                    technology.data
+                      .filter((t) => t.asset_id === r.asset_id)
+                      .map((t) => t.product),
+                  ),
+                ].join(", ") || "—",
+          action: r.nonproduction_exposure
+            ? "Check access"
+            : r.documented === false
+              ? "Check docs"
+              : r.exposure === "unknown"
+                ? "Verify exposure"
+                : "—",
           doc:
             r.documented == null
               ? "Unknown"
@@ -258,6 +321,7 @@ export default function Catalog({ sites, version, refresh }) {
               sites
                 ? {
                     env: options("env", "Environment"),
+                    action: options("action", "Review"),
                     doc: options("doc", "Documentation"),
                     observation: options("observation", "Exposure"),
                   }

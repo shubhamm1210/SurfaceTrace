@@ -35,13 +35,13 @@ const assets = [
   col("relation", "Ownership"),
   col("tracking", "Tracking", badge),
   review,
+  col("life", "Lifecycle"),
   col("assessment", "Active assessment", () => (
     <span className="denied">
       <ShieldOff />
       Denied
     </span>
   )),
-  kind,
 ];
 const evidence = [
   col("hostname", "Asset"),

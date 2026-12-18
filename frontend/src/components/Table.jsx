@@ -15,7 +15,41 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { matches } from "../utils/data";
+import { useLocation } from "react-router-dom";
 import { State } from "./Common";
+const signals = new Set([
+  "env",
+  "relation",
+  "status",
+  "verification",
+  "outcome",
+  "band",
+  "protocol",
+  "listing",
+  "origin",
+  "observation",
+]);
+function Cell({ cell }) {
+  const value = cell.getValue();
+  const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+  if (
+    !signals.has(cell.column.id) ||
+    typeof value !== "string" ||
+    value.length > 28
+  )
+    return content;
+  const tone =
+    /conflict|critical|failed|^Listed$|^High$|^External$|untracked/i.test(value)
+      ? "attention"
+      : /unknown|partial|review required|potential|replay|stale/i.test(value)
+        ? "watch"
+        : /completed|^production$|^owned$|resolved|internal|declared/i.test(
+              value,
+            )
+          ? "good"
+          : "standard";
+  return <span className={"signal " + tone}>{content}</span>;
+}
 function Filters({ query, search, options, filters, filter, clear }) {
   return (
     <div className="filters">
@@ -87,8 +121,13 @@ function Pagination({ table, total }) {
   );
 }
 export function Table({ rows, columns, options = {}, inspect }) {
-  const [q, search] = useState(""),
-    [filters, filter] = useState({});
+  const params = new URLSearchParams(useLocation().search);
+  const [q, search] = useState(() => params.get("q") || ""),
+    [filters, filter] = useState(() =>
+      Object.fromEntries(
+        [...params].filter(([key]) => Object.hasOwn(options, key)),
+      ),
+    );
   const data = useMemo(
     () => rows.filter((r) => matches(r, q, filters)),
     [rows, q, filters],
@@ -102,7 +141,7 @@ export function Table({ rows, columns, options = {}, inspect }) {
     getRowId: (r) => r.id,
   });
   return (
-    <section className="panel">
+    <section className="panel dataGrid">
       <Filters
         query={q}
         search={search}
@@ -153,11 +192,23 @@ export function Table({ rows, columns, options = {}, inspect }) {
             {table.getRowModel().rows.map((row) => (
               <tr key={row.id} onClick={() => inspect(row.original)}>
                 {row.getVisibleCells().map((c, i) => (
-                  <td key={c.id}>
+                  <td key={c.id} data-column={c.column.id}>
                     {i === 0 ? (
-                      <button className="link">{c.getValue()}</button>
+                      <>
+                        <button className="link">{c.getValue()}</button>
+                        {typeof row.original.observation === "string" && (
+                          <small className="mobileExposure">
+                            {row.original.observation}
+                          </small>
+                        )}
+                        {c.column.columnDef.meta?.subtitle?.(row.original) && (
+                          <small className="subline">
+                            {c.column.columnDef.meta.subtitle(row.original)}
+                          </small>
+                        )}
+                      </>
                     ) : (
-                      flexRender(c.column.columnDef.cell, c.getContext())
+                      <Cell cell={c} />
                     )}
                   </td>
                 ))}

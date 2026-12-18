@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
-import cytoscape from "cytoscape";
+const LazyGraph = React.lazy(() =>
+  import("cytoscape").then(({ default: cytoscape }) => ({
+    default: (props) => <Canvas {...props} cytoscape={cytoscape} />,
+  })),
+);
 import { Link } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
@@ -52,7 +56,18 @@ function Evidence({ data, edge }) {
   );
 }
 
-export function Graph({ data, path, focus, setFocus }) {
+export function Graph(props) {
+  if (!props.data.nodes.length)
+    return (
+      <State>Process the fictional inventory to inspect relationships.</State>
+    );
+  return (
+    <React.Suspense fallback={<State loading />}>
+      <LazyGraph {...props} />
+    </React.Suspense>
+  );
+}
+function Canvas({ data, path, focus, setFocus, cytoscape }) {
   const holder = useRef(),
     instance = useRef();
   const [query, search] = useState(""),
@@ -145,8 +160,8 @@ export function Graph({ data, path, focus, setFocus }) {
             "text-valign": "center",
             "text-wrap": "wrap",
             "text-max-width": 128,
-            "font-size": 12,
-            "font-family": "Arial",
+            "font-size": 15,
+            "font-family": "Inter Variable",
           },
         },
         {
@@ -226,6 +241,18 @@ export function Graph({ data, path, focus, setFocus }) {
             ))}
         </select>
         <button onClick={() => instance.current.fit(undefined, 42)}>Fit</button>
+        <button
+          onClick={() => {
+            change("");
+            go(
+              data.nodes.find((n) => n.id === "checkout")?.id ||
+                data.nodes[0].id,
+            );
+            instance.current.fit(undefined, 42);
+          }}
+        >
+          Reset
+        </button>
         {path.length > 0 && (
           <button onClick={() => go(selected)}>Exit path</button>
         )}
@@ -337,7 +364,9 @@ export default function Supply({ version, refresh }) {
       refresh();
       notify("Supply chain processed");
     } catch (error) {
-      notify(error.message || "Processing unavailable. Check the seeded workspace.");
+      notify(
+        error.message || "Processing unavailable. Check the seeded workspace.",
+      );
     } finally {
       wait(false);
     }
@@ -414,15 +443,25 @@ export default function Supply({ version, refresh }) {
               </button>
             ))}
           </div>
+          {tab === "Providers" && location.search.includes("focus=shared") && (
+            <Link to="/vendors">
+              Shared providers only · Show all providers
+            </Link>
+          )}
           {tab === "Providers" ? (
             <Table
               key="providers"
-              rows={providers}
+              rows={
+                new URLSearchParams(location.search).get("focus") === "shared"
+                  ? providers.filter((p) => p.concentration > 1)
+                  : providers
+              }
               inspect={pick}
               columns={cols({
                 label: "Provider",
                 category: "Category",
                 verification: "Verification",
+                concentration: "Services",
                 serviceList: "Business services",
                 date: "Observed",
               })}

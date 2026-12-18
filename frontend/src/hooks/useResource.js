@@ -3,6 +3,7 @@ import { load } from "../services/api";
 export function useResource(path, version) {
   const [result, set] = useState({});
   useEffect(() => {
+    if (!path) return;
     const controller = new AbortController();
     set({});
     load(path, controller.signal)

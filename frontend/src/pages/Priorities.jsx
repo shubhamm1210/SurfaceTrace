@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
 import { Fields } from "../components/Details";
@@ -127,6 +128,10 @@ function Detail({ id, close, change, busy }) {
               </a>
             </>
           )}
+          <div className="related">
+            <Link to={"/evidence?q=" + item.host}>Source evidence</Link>
+            <Link to="/graph">Relationship graph</Link>
+          </div>
           <h2>Dependency evidence</h2>
           {item.paths.length ? (
             item.paths.map((p) => (
@@ -163,6 +168,7 @@ function Detail({ id, close, change, busy }) {
 }
 export default function Priorities({ version, refresh }) {
   const { data, error } = useResource("/priorities", version);
+  const location = useLocation();
   const [selected, pick] = useState(() =>
       new URLSearchParams(location.search).get("record"),
     ),
@@ -186,6 +192,7 @@ export default function Priorities({ version, refresh }) {
   }
   if (!data || error)
     return <State loading={!error} error={error} retry={refresh} />;
+  const focus = new URLSearchParams(location.search).get("focus");
   const rows = data.map((r) => ({
     ...r,
     label: r.advisory || r.host,
@@ -213,14 +220,33 @@ export default function Priorities({ version, refresh }) {
         <>
           <section className="panel priorityCounts">
             {bands.map((b) => (
-              <div key={b}>
+              <Link
+                key={b}
+                to={"/priorities?band=" + encodeURIComponent(b)}
+                className={"band " + b}
+              >
                 {b}
                 <strong>{rows.filter((r) => r.band === b).length}</strong>
-              </div>
+              </Link>
             ))}
           </section>
+          {location.search && <Link to="/priorities">Show all priorities</Link>}
           <Table
-            rows={rows}
+            key={location.search}
+            rows={
+              focus === "pending"
+                ? rows.filter(
+                    (r) =>
+                      r.status !== "Resolved" && r.band !== "Not applicable",
+                  )
+                : focus === "urgent"
+                  ? rows.filter(
+                      (r) =>
+                        ["Critical", "High"].includes(r.band) &&
+                        r.status !== "Resolved",
+                    )
+                  : rows
+            }
             inspect={(r) => pick(r.id)}
             columns={Object.entries({
               label: "Record",
@@ -230,9 +256,16 @@ export default function Priorities({ version, refresh }) {
               category: "Category",
               applicability: "Applicability",
               status: "Review",
-            }).map(([accessorKey, header]) => ({ accessorKey, header }))}
+            }).map(([accessorKey, header]) => ({
+              accessorKey,
+              header,
+              meta:
+                accessorKey === "label"
+                  ? { subtitle: (r) => (r.advisory ? r.host : null) }
+                  : undefined,
+            }))}
             options={{
-              band: option("band", "Priority"),
+              band: ["Priority", bands],
               category: option("category", "Category"),
               service: option("service", "Business service"),
               applicability: option("applicability", "Applicability"),

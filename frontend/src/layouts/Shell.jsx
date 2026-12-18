@@ -16,7 +16,6 @@ import {
   Activity,
   History,
   Files,
-  Settings2,
   PanelLeft,
   ChevronRight,
   Building2,
@@ -29,7 +28,7 @@ import { useResource } from "../hooks/useResource";
 import { Status } from "../components/Common";
 export const groups = [
   [
-    "Workspace",
+    "Inventory",
     [
       ["Overview", "/", LayoutDashboard],
       ["Asset Inventory", "/assets", Boxes],
@@ -40,7 +39,7 @@ export const groups = [
     ],
   ],
   [
-    "Intelligence",
+    "Risk & intelligence",
     [
       ["Vulnerabilities", "/vulnerabilities", ShieldAlert],
       ["Third-Party Risks", "/vendors", Handshake],
@@ -55,7 +54,6 @@ export const groups = [
       ["Continuous Monitoring", "/monitoring", Activity],
       ["Discovery History", "/discovery", History],
       ["Evidence Explorer", "/evidence", Files],
-      ["Scope & Settings", "/scope", Settings2],
     ],
   ],
 ];
@@ -110,7 +108,13 @@ function Sidebar({ compact, toggle, close }) {
           </section>
         ))}
       </nav>
-      <button className="collapse" aria-label="Toggle sidebar" onClick={toggle}>
+      <button
+        className="collapse"
+        aria-expanded={!compact}
+        title={compact ? "Expand navigation" : "Collapse navigation"}
+        aria-label="Toggle sidebar"
+        onClick={toggle}
+      >
         <PanelLeft />
         <span>Collapse sidebar</span>
       </button>
@@ -127,9 +131,14 @@ function Breadcrumbs({ page }) {
   );
 }
 export default function Shell({ children, version }) {
-  const [compact, set] = useState(false),
+  const [compact, set] = useState(() => {
+      const saved = localStorage.getItem("st.sidebar");
+      return saved
+        ? saved === "compact"
+        : window.matchMedia("(min-width:901px) and (max-width:1100px)").matches;
+    }),
     [open, show] = useState(false);
-  const path = useLocation().pathname;
+  const { pathname: path, search } = useLocation();
   const page = groups
     .flatMap(([g, items]) => items.map(([n, p]) => [g, n, p]))
     .find((x) => x[2] === path) || ["Workspace", "Page unavailable"];
@@ -140,7 +149,14 @@ export default function Shell({ children, version }) {
       className={"shell " + (compact ? "compact " : "") + (open ? "open" : "")}
     >
       {open && <div className="shade" onClick={() => show(false)} />}
-      <Sidebar toggle={() => set(!compact)} close={() => show(false)} />
+      <Sidebar
+        compact={compact}
+        toggle={() => {
+          localStorage.setItem("st.sidebar", compact ? "expanded" : "compact");
+          set(!compact);
+        }}
+        close={() => show(false)}
+      />
       <div className="workspace">
         <header>
           <button
@@ -158,7 +174,9 @@ export default function Shell({ children, version }) {
           <Status icon={Plug} name="API" result={api} />
           <Status icon={Database} name="Database" result={db} />
         </header>
-        <main>{children}</main>
+        <main data-page={path} key={path + search}>
+          {children}
+        </main>
       </div>
     </div>
   );

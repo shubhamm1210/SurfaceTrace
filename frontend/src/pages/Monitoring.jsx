@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useResource } from "../hooks/useResource";
 import { Table } from "../components/Table";
 import { Modal, State } from "../components/Common";
@@ -123,6 +123,8 @@ function Schedule({ settings: s, send, busy }) {
 }
 
 export default function Monitoring({ refresh, version }) {
+  const [params] = useSearchParams();
+  const observed = params.get("scope") === "observed";
   const { data, error } = useResource("/monitoring", version);
   const [tab, select] = useState("Timeline"),
     [row, pick] = useState(null),
@@ -177,6 +179,7 @@ export default function Monitoring({ refresh, version }) {
               : "Unchanged",
       }))
     : data.events
+        .filter((e) => !observed || e.origin !== "Controlled replay")
         .filter((e) => tab === "Timeline" || e.relevant)
         .map((e) => ({ ...e, date: time(e.created) }));
   const option = (key, label) => [
@@ -185,6 +188,25 @@ export default function Monitoring({ refresh, version }) {
   ];
   return (
     <>
+      <div className="runSummary">
+        <strong>
+          {latest
+            ? "Last successful run · " + time(latest.finished)
+            : "No completed run"}
+        </strong>
+        <span>{latest?.mode}</span>
+        <span>
+          {
+            data.events.filter(
+              (e) =>
+                e.kind === "Stale" &&
+                e.status === "Open" &&
+                e.origin !== "Controlled replay",
+            ).length
+          }{" "}
+          open freshness warnings
+        </span>
+      </div>
       <Schedule settings={data.settings} send={send} busy={busy} />
       <div className="chainBar monitorActions">
         <button
@@ -214,6 +236,7 @@ export default function Monitoring({ refresh, version }) {
           </button>
         ))}
       </div>
+      {observed && <Link to="/monitoring">Include controlled replay</Link>}
       <Table
         key={tab}
         rows={rows}

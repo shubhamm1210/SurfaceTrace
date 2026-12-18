@@ -179,6 +179,24 @@ function Inspector({ row: r, software, close }) {
           />
         </>
       )}
+      <div className="related">
+        <Link to={"/evidence?q=" + r.host}>Asset evidence</Link>
+        {software && t.relationships?.length > 0 && (
+          <Link
+            to={
+              "/vulnerabilities?q=" +
+              r.host +
+              "&product=" +
+              encodeURIComponent(r.product)
+            }
+          >
+            Review advisories
+          </Link>
+        )}
+        {!software && (
+          <Link to={"/priorities?q=" + r.advisory}>Risk findings</Link>
+        )}
+      </div>
       <h2>Normalised identity</h2>
       <Fields
         items={{
@@ -313,7 +331,10 @@ export default function Intelligence({ software, version, refresh }) {
       );
       refresh();
     } catch (error) {
-      setMessage(error.message || "Unable to review. Check the seed data and cached snapshot.");
+      setMessage(
+        error.message ||
+          "Unable to review. Check the seed data and cached snapshot.",
+      );
     } finally {
       setBusy(false);
     }

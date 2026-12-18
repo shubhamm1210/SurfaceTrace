@@ -6,6 +6,8 @@ A local synthetic asset inventory and attribution console. React and Vite call a
 
 ## Initialize an offline demonstration
 
+See the [Phase 9C console review and Windows verification steps](docs/phase9c-console.md) for browser screenshots, measured build sizes and isolated Compose checks.
+
 Use a fresh PostgreSQL database and the setup steps below. From the backend directory with the Python dependencies and database settings configured, run the following commands.
 
 ~~~powershell

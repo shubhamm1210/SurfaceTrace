@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { BookOpen, Search, FileText } from "lucide-react";
 import { useResource } from "../hooks/useResource";
 
 async function post(path, body) {
@@ -22,6 +24,28 @@ export function Assistance({ kind, id }) {
   const [result, set] = useState(null);
   const [busy, wait] = useState(false);
   const ai = result?.recommendation;
+  const sources = React.useRef(null);
+  function reveal(key) {
+    const group = sources.current;
+    group.open = true;
+    const source = Array.from(group.querySelectorAll("[data-ref]")).find(
+      (n) => n.dataset.ref === key,
+    );
+    if (source) {
+      source.focus();
+      source.scrollIntoView({ block: "nearest" });
+    }
+  }
+  const reference = (key) => (
+    <button
+      className="reference"
+      type="button"
+      onClick={() => reveal(key)}
+      title={key}
+    >
+      Source {key.slice(0, 8)}
+    </button>
+  );
   async function inspect() {
     wait(true);
     try {
@@ -34,19 +58,24 @@ export function Assistance({ kind, id }) {
   }
   return (
     <section className="localReview" style={{ overflowWrap: "anywhere" }}>
-      <strong>Local review · {kind}</strong>
-      <p>
-        {data?.available
-          ? data.model + " · Available"
-          : error || data
-            ? "Model unavailable · engine retained"
-            : "Checking model…"}
-      </p>
-      <button disabled={busy} onClick={inspect}>
-        {busy ? "Reviewing…" : "Explain " + kind}
-      </button>
-      {result && (
-        <div role="status">
+      <div className="reviewHead">
+        <BookOpen />
+        <div>
+          <strong>Analyst review · {kind}</strong>
+          <p>
+            {data?.available
+              ? data.model + " · Available"
+              : error || data
+                ? "Model unavailable · engine retained"
+                : "Checking model…"}
+          </p>
+        </div>
+        <button disabled={busy} onClick={inspect}>
+          {busy ? "Reviewing…" : "Explain " + kind}
+        </button>
+      </div>
+      {!busy && result && (
+        <div role="status" className="assessment">
           <p>
             {result.status}{" "}
             {result.latency_ms != null && " · " + result.latency_ms + " ms"}{" "}
@@ -74,13 +103,13 @@ export function Assistance({ kind, id }) {
               )}
               {result.facts?.map((fact) => (
                 <p key={fact.id}>
-                  {fact.text} <small>Source {fact.id.slice(0, 8)}</small>
+                  {fact.text} {reference(fact.id)}
                 </p>
               ))}
               {result.summary ? (
                 <p>
-                  <b>AI-selected summary</b> · {result.summary.text} [
-                  {result.summary.evidence_id.slice(0, 8)}]{" "}
+                  <b>AI-selected summary</b> · {result.summary.text}{" "}
+                  {reference(result.summary.evidence_id)}{" "}
                   {result.summary.action}
                 </p>
               ) : ai ? (
@@ -90,6 +119,11 @@ export function Assistance({ kind, id }) {
                   </p>
                   <p>
                     {ai.explanation} {ai.review_action}
+                    {ai.evidence_ids.map((key) => (
+                      <React.Fragment key={key}>
+                        {reference(key)}
+                      </React.Fragment>
+                    ))}
                   </p>
                   {result.focus && (
                     <p>
@@ -105,7 +139,12 @@ export function Assistance({ kind, id }) {
                 </>
               ) : (
                 <p>
-                  No validated proposal. The saved assessment remains in effect.
+                  No validated proposal.{" "}
+                  {result.status === "Model abstained"
+                    ? "The model declined to classify this evidence."
+                    : result.status === "Output rejected"
+                      ? "The response failed the structure or citation checks."
+                      : "The deterministic assessment remains available."}
                 </p>
               )}
               {result.review_required && (
@@ -114,10 +153,10 @@ export function Assistance({ kind, id }) {
                   before acting.
                 </p>
               )}
-              <details>
+              <details ref={sources}>
                 <summary>Source evidence ({result.documents.length})</summary>
                 {result.documents.map((d) => (
-                  <p key={d.id}>
+                  <p key={d.id} data-ref={d.id} tabIndex={-1}>
                     <b>
                       {(ai?.evidence_ids.includes(d.id) ||
                         result.summary?.evidence_id === d.id) &&
@@ -155,7 +194,10 @@ export function EvidenceSearch() {
   }
   return (
     <details className="panel sourceStatus localReview">
-      <summary>Search local evidence</summary>
+      <summary>
+        <Search /> <span>Search local evidence</span>
+        <small>Observations and advisories</small>
+      </summary>
       <p>
         Search fictional workspace evidence and cached public advisories.
         Similarity alone does not verify a claim.
@@ -172,6 +214,7 @@ export function EvidenceSearch() {
         />
         <button disabled={busy}>{busy ? "Searching…" : "Find evidence"}</button>
       </form>
+      {busy && <p role="status">Searching the saved inventory…</p>}
       {results?.length === 0 && (
         <p role="alert">
           No relevant evidence found. Try a specific asset or product.
@@ -184,11 +227,25 @@ export function EvidenceSearch() {
       )}
       {results?.map((d) => (
         <article key={d.id}>
-          <strong>{d.id}</strong> · {d.method} · {d.observed}
-          <p>{d.text}</p>
-          <small>
-            {d.source} · SHA-256 {d.sha256}
-          </small>
+          <div className="resultTitle">
+            <FileText />
+            <strong>{d.asset || d.id}</strong>
+            <small>{d.source.split(":")[0]}</small>
+            <span>{d.method}</span>
+          </div>
+          <p className="snippet">{d.text}</p>
+          <small>{d.observed}</small>
+          <details>
+            <summary>Inspect source</summary>
+            <p>
+              {d.id} · {d.source}
+            </p>
+            <p>{d.text}</p>
+            <small>SHA-256 {d.sha256}</small>
+            {!d.id.startsWith("CVE-") && (
+              <Link to={"/evidence?q=" + d.id}>Open evidence record</Link>
+            )}
+          </details>
         </article>
       ))}
     </details>

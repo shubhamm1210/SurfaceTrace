@@ -38,6 +38,12 @@ function Run({ run, close }) {
           </React.Fragment>
         ))}
       </dl>
+      {run.status === "partial" && (
+        <p className="notice">
+          Valid observations were retained. Review the rejected input below
+          before retrying.
+        </p>
+      )}
       <h2>Processing errors</h2>
       {run.errors.length ? (
         run.errors.map((e, i) => (
@@ -68,7 +74,10 @@ export default function Discovery({ history, version, refresh }) {
       select(result);
       refresh();
     } catch (error) {
-      setIssue(error.message || "Unable to confirm the import. Check discovery history before retrying.");
+      setIssue(
+        error.message ||
+          "Unable to confirm the import. Check discovery history before retrying.",
+      );
     } finally {
       setBusy(false);
     }
@@ -98,11 +107,7 @@ export default function Discovery({ history, version, refresh }) {
         </button>
       </section>
       {busy && <progress aria-label="Processing observations" />}
-      {issue && (
-        <p role="alert">
-          {issue}
-        </p>
-      )}
+      {issue && <p role="alert">{issue}</p>}
       {!data ? (
         <State loading error={error} retry={refresh} />
       ) : !data.length ? (
