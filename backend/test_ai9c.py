@@ -29,6 +29,18 @@ def test_passages_cover_multibyte_tail(monkeypatch):
     assert any("finalcontradiction" in s for s in embedded)
 
 
+def test_long_record_keeps_all_declarations_and_provenance():
+    text = "begin: owner α " + "例 " * 1500 + "middle: disputed " + "🔎 " * 1500 + "end: revoked"
+    parts = list(retrieval.passages(text))
+    assert "".join(parts) == text
+    assert all(0 < len(p.encode()) <= 192 for p in parts)
+    original = ai.document("persisted", "inventory", "2026-12-18", text)
+    duplicate = dict(original, id="copy")
+    assert list(retrieval.unique([original, duplicate])) == [original]
+    for term in ("owner", "disputed", "revoked"):
+        assert retrieval.search(term, [original, duplicate]) == [dict(original, similarity=1.0)]
+
+
 def test_independent_proposal_budget_and_cache(monkeypatch):
     prompts = []
     def generate(prompt, schema):
@@ -84,6 +96,7 @@ def test_scope_and_fallback(client, db, monkeypatch):
         assert client.post("/assistance/search",json=dict(terms=query,mode="auto")).json() == []
     rows = client.post("/assistance/search",json=dict(terms="violet",mode="auto")).json()
     assert rows and all(r["method"] == "Lexical fallback" and r["source"] for r in rows)
+    assert all(r["asset"].endswith(".violet.example") and r["asset"] != target.hostname for r in rows)
 
 
 def test_conflict_disagreement_abstention_and_priority(client,db,monkeypatch):

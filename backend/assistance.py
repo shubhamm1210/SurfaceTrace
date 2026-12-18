@@ -57,9 +57,9 @@ def workspace():
 
 
 def library(db):
-    records = db.scalars(select(Evidence).join(Asset).where(
+    records = db.execute(select(Evidence, Asset.hostname).join(Asset).where(
         *workspace(), Evidence.synthetic).order_by(Evidence.id))
-    docs = [observation(e) for e in records]
+    docs = [dict(observation(e), asset=hostname) for e, hostname in records]
     docs.extend(ai.document(r["id"], r["alias"], r["modified"],
         f'{r["purl"]} {r["id"]} {r["alias"]} upstream advisory ranges {json.dumps(r["ranges"])}')
         for r in pipeline.inventory(db).get("records", []))
